@@ -1,0 +1,118 @@
+name: Test & Deploy Not Your Bible Chat to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  test:
+    name: Run automated tests & syntax checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Syntax check JS modules
+        run: |
+          node --check lib/common.mjs
+          node --check lib/safety.mjs
+          node --check netlify/functions/status.mjs
+          node --check netlify/functions/chat.mjs
+          node --check netlify/functions/checkout.mjs
+          node --check netlify/functions/claim.mjs
+          node --check netlify/functions/login-request.mjs
+          node --check netlify/functions/login-verify.mjs
+          node --check netlify/functions/metrics.mjs
+          node --check netlify/functions/portal.mjs
+          node --check netlify/functions/restore.mjs
+          node --check netlify/functions/sync.mjs
+          node --check netlify/functions/webhook.mjs
+          node --check scripts/check-launch.mjs
+          node --check public/app.js
+          node --check public/dashboard-data.js
+          node --check public/bible-data.js
+          node --check public/bible-books.js
+          node --check public/visuals.js
+          node --check www/app.js
+          node --check www/bible.js
+          node --check www/content.js
+          node --check www/landing.js
+          node --check www/landing-i18n.js
+          node --check www/visuals.js
+          node --check www/editorial-data.js
+          node --check www/editorial-render.js
+          node --check www/sw.js
+          node --check public/sw.js
+          node --check mobile/sw.js
+          node --check mobile/js/app.js
+          node --check mobile/js/i18n.js
+          node --check mobile/js/content.js
+          node --check tests/e2e-browser.mjs
+      - name: Verify single-source-of-truth surface sync
+        run: npm run sync:surfaces:check
+      - name: Run backend test suite
+        run: npm test
+      - name: Run launch readiness check
+        run: npm run check:launch
+
+  e2e:
+    name: Browser E2E (375 / 768 / 1024 / 1440px, Sync & Offline)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - name: Install Playwright Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Run browser E2E suite
+        run: npm run test:e2e
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: [test, e2e]
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+      - name: Add Bible data to the www artifact (single source of truth is public/)
+        run: |
+          cp -r public/bible www/bible
+          cp -r public/media www/media
+          cp public/bible-data.js public/bible-books.js www/
+      - name: Upload www artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "www"
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

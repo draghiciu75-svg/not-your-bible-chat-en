@@ -1,0 +1,3127 @@
+/* ==========================================================================
+   NOT YOUR BIBLE CHAT — EDITORIAL LANDING VISUAL SYSTEM
+   Warm ivory surfaces, deep-navy typography and restrained brass accents.
+   Distinct brand styling shared with the web app, PWA and mobile experience.
+   Scoped cleanly to #landingShell & .ob-backdrop.
+   ========================================================================== */
+
+:root {
+  /* Mapped directly to canonical shared/brand-tokens.css (--nybc-*) */
+  --tbc-bg: var(--nybc-bg, #f6f2e9);
+  --tbc-bg-warm: var(--nybc-bg-warm, #fbf8f2);
+  --tbc-bg-soft: var(--nybc-bg-alt, #eee8dd);
+  --tbc-paper: var(--nybc-surface, #fffdf8);
+  --tbc-obsidian: var(--nybc-navy, #172638);
+  --tbc-obsidian-2: var(--nybc-navy-2, #263b53);
+  --tbc-ink: var(--nybc-ink, #172638);
+  --tbc-muted: var(--nybc-muted, #637184);
+  --tbc-subtle: var(--nybc-subtle, #7d8794);
+  --tbc-gold: var(--nybc-brass, #b99a65);
+  --tbc-gold-bright: var(--nybc-brass-bright, #c9ad7d);
+  --tbc-gold-soft: var(--nybc-brass-soft, #f1e8d8);
+  --tbc-gold-ink: var(--nybc-ink, #172638);
+  --tbc-orange: var(--nybc-terracotta, #a96f52);
+  --tbc-orange-soft: #f5eae3;
+  --tbc-emerald: var(--nybc-sage, #718b7b);
+  --tbc-cyan-100: #e2eceb;
+  --tbc-amber-100: var(--nybc-brass-soft, #f1e8d8);
+  --tbc-border: var(--nybc-line, #e5ded2);
+  --tbc-border-strong: #d5cbbb;
+  --tbc-radius: 20px;
+  --tbc-radius-sm: 12px;
+  --tbc-shadow-sm: var(--nybc-shadow-sm, 0 2px 10px rgba(23, 38, 56, 0.05));
+  --tbc-shadow-md: var(--nybc-shadow-md, 0 14px 36px -12px rgba(23, 38, 56, 0.14));
+  --tbc-shadow-lg: var(--nybc-shadow-lg, 0 28px 64px -18px rgba(16, 26, 40, 0.28));
+  --tbc-ease: var(--nybc-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --font-sans: var(--nybc-sans, "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  --font-serif: var(--nybc-serif, "Fraunces", Georgia, "Times New Roman", serif);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.mode-landing {
+  background: var(--tbc-bg);
+  color: var(--tbc-ink);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+}
+
+body.mode-landing #appLayout,
+body.mode-landing #appShell,
+body.mode-landing .mobile-tabbar {
+  display: none !important;
+}
+
+body.mode-app #landingShell {
+  display: none !important;
+}
+
+#landingShell {
+  position: relative;
+  min-height: 100vh;
+  background: var(--tbc-bg);
+  color: var(--tbc-ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+#landingShell *,
+#landingShell *::before,
+#landingShell *::after {
+  box-sizing: border-box;
+}
+
+.tbc-wrap {
+  max-width: 1060px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.tbc-narrow {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- Buttons (TheBibleChat Signature Shapes) ---------- */
+.tbc-btn-dark,
+.tbc-btn-gold,
+.tbc-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s var(--tbc-ease), background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+/* High-contrast dark rounded-xl CTA ("Get started ->") */
+.tbc-btn-dark {
+  background: var(--tbc-obsidian);
+  color: #ffffff;
+  border: 1.5px solid var(--tbc-obsidian);
+  border-radius: 14px;
+  padding: 15px 32px;
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 24px -8px rgba(17, 19, 24, 0.35);
+}
+
+.tbc-btn-dark:hover {
+  background: #222631;
+  border-color: #222631;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -10px rgba(17, 19, 24, 0.42);
+}
+
+/* Signature golden-amber pill CTA */
+.tbc-btn-gold {
+  background: var(--tbc-gold);
+  color: var(--tbc-gold-ink);
+  border: 1.5px solid var(--tbc-gold);
+  border-radius: 999px;
+  padding: 11px 24px;
+  font-size: 0.92rem;
+  box-shadow: 0 6px 16px -6px rgba(245, 195, 66, 0.55);
+}
+
+.tbc-btn-gold:hover {
+  background: var(--tbc-gold-bright);
+  border-color: var(--tbc-gold-bright);
+  transform: translateY(-1.5px);
+  box-shadow: 0 10px 22px -6px rgba(245, 195, 66, 0.65);
+}
+
+/* Clean outline/ghost pill button */
+.tbc-btn-ghost {
+  background: #ffffff;
+  color: var(--tbc-ink);
+  border: 1.5px solid var(--tbc-border-strong);
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+}
+
+.tbc-btn-ghost:hover {
+  border-color: var(--tbc-obsidian);
+  background: var(--tbc-bg-soft);
+  transform: translateY(-1px);
+}
+
+/* ---------- 1. TWO-ROW STICKY WHITE NAVBAR ---------- */
+.tbc-nav {
+  position: sticky;
+  top: 0;
+  z-index: 90;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.tbc-nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  height: 64px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.tbc-nav-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tbc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--tbc-ink);
+  flex-shrink: 0;
+}
+
+.tbc-brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  object-fit: cover;
+  object-position: 56% 15%;
+  border: 1px solid var(--tbc-border);
+  box-shadow: var(--tbc-shadow-sm);
+}
+
+.tbc-brand-stack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.tbc-brand-name {
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 1.04rem;
+  letter-spacing: -0.03em;
+  color: var(--tbc-ink);
+  white-space: nowrap;
+}
+
+.tbc-brand-sub {
+  font-size: 0.67rem;
+  font-weight: 600;
+  color: var(--tbc-subtle);
+  letter-spacing: 0.01em;
+}
+
+/* Second centered icon+label bar (TheBibleChat signature) */
+.tbc-nav-subrow {
+  border-top: 1px solid #f3f4f6;
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.tbc-nav-links {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tbc-nav-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: #374151;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+
+.tbc-nav-links a svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  flex: none;
+  opacity: 0.72;
+}
+
+.tbc-nav-links a:hover,
+.tbc-nav-links a.active-sec {
+  color: var(--tbc-orange);
+  background: var(--tbc-orange-soft);
+}
+
+.tbc-nav-links a:hover svg,
+.tbc-nav-links a.active-sec svg {
+  opacity: 1;
+}
+
+.tbc-nav-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.tbc-lang-pill {
+  display: inline-flex;
+  background: #f3f4f6;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+}
+
+.tbc-lang-btn {
+  border: none;
+  background: transparent;
+  color: var(--tbc-muted);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tbc-lang-btn.active {
+  background: #ffffff;
+  color: var(--tbc-ink);
+  box-shadow: 0 1px 4px rgba(17, 19, 24, 0.1);
+}
+
+.tbc-nav .tbc-btn-ghost {
+  padding: 8px 16px;
+  font-size: 0.84rem;
+  border-color: transparent;
+  background: transparent;
+}
+
+.tbc-nav .tbc-btn-ghost:hover {
+  background: #f3f4f6;
+  border-color: transparent;
+}
+
+.tbc-nav .tbc-btn-gold {
+  padding: 9px 20px;
+  font-size: 0.85rem;
+}
+
+.tbc-mob-toggle {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px solid var(--tbc-border);
+  background: #ffffff;
+  color: var(--tbc-ink);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.tbc-mob-drawer {
+  display: none;
+  padding: 14px 20px 20px;
+  background: #ffffff;
+  border-top: 1px solid var(--tbc-border);
+  box-shadow: var(--tbc-shadow-md);
+}
+
+.tbc-mob-drawer.open {
+  display: grid;
+  gap: 4px;
+}
+
+.tbc-mob-drawer a {
+  text-decoration: none;
+  color: var(--tbc-ink);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.tbc-mob-drawer a:hover {
+  background: var(--tbc-bg-soft);
+  color: var(--tbc-orange);
+}
+
+.tbc-mob-drawer-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--tbc-border);
+}
+
+.tbc-scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2.5px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--tbc-gold), var(--tbc-orange));
+  transition: width 0.08s linear;
+}
+
+/* ---------- 2. CENTERED HERO (THEBIBLECHAT.COM SIGNATURE) ---------- */
+.tbc-hero {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(28px, 4.2vw, 48px) 0 clamp(52px, 6.5vw, 84px);
+  background: #ffffff;
+}
+
+.tbc-hero-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.tbc-hero-copy {
+  text-align: center;
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tbc-hero h1 {
+  order: 1;
+  font-family: var(--font-sans);
+  font-size: clamp(2.1rem, 4.4vw, 3.45rem);
+  font-weight: 800;
+  line-height: 1.07;
+  letter-spacing: -0.04em;
+  color: var(--tbc-ink);
+  margin: 0 0 14px;
+  max-width: 780px;
+}
+
+.tbc-hero-sub {
+  order: 2;
+  font-size: clamp(0.98rem, 1.35vw, 1.1rem);
+  font-weight: 600;
+  line-height: 1.5;
+  color: #52525b;
+  max-width: 660px;
+  margin: 0 auto 14px;
+}
+
+/* Laurel Wreath Credibility Badge (Centered under subtitle like 4.9/5 badge) */
+.tbc-cred-pill {
+  order: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 6px 18px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: none;
+  color: var(--tbc-ink);
+  font-size: 0.86rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.tbc-laurel-leaf {
+  width: 24px;
+  height: 44px;
+  color: #d1d5db;
+  flex: none;
+}
+
+.tbc-laurel-leaf.right {
+  transform: scaleX(-1);
+}
+
+.tbc-laurel-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  line-height: 1.25;
+}
+
+.tbc-cred-stars {
+  color: var(--tbc-gold);
+  letter-spacing: 2px;
+  font-size: 0.96rem;
+}
+
+.tbc-cred-main {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--tbc-ink);
+}
+
+.tbc-cred-sub-line {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--tbc-subtle);
+}
+
+.tbc-cred-sep {
+  display: none;
+}
+
+.tbc-hero-cta-row {
+  order: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.tbc-hero-cta-row .tbc-btn-dark {
+  padding: 16px 36px;
+  font-size: 1.08rem;
+  border-radius: 14px;
+}
+
+.tbc-hero-cta-row .tbc-btn-ghost {
+  padding: 15px 24px;
+  font-size: 0.95rem;
+  border-radius: 14px;
+}
+
+.tbc-hero-platforms {
+  order: 5;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  margin-top: 2px;
+  margin-bottom: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #f9fafb;
+  border: 1px solid #f1f5f9;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--tbc-muted);
+}
+
+.tbc-hero-platforms a {
+  text-decoration: none;
+  color: var(--tbc-ink);
+  transition: color 0.16s ease;
+}
+
+.tbc-hero-platforms a:hover {
+  color: var(--tbc-orange);
+}
+
+.tbc-hero-platforms .sep {
+  opacity: 0.35;
+}
+
+.tbc-hero-trust {
+  order: 6;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 18px;
+  padding: 0;
+  margin: 12px 0 0;
+  list-style: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--tbc-muted);
+}
+
+.tbc-hero-trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tbc-hero-trust li::before {
+  content: "✓";
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--tbc-amber-100);
+  color: var(--tbc-orange);
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.tbc-hero-micro {
+  order: 7;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--tbc-subtle);
+  margin: 16px 0 0;
+}
+
+/* Centered Phone Stage with Cyan-to-Amber Radial Aura & Flanking Float Cards */
+.tbc-hero-stage {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 12px 0 4px;
+}
+
+.tbc-phone-aura {
+  position: absolute;
+  inset: -28px 6%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 36% 42%, rgba(165, 243, 252, 0.85) 0%, transparent 56%),
+    radial-gradient(circle at 66% 48%, rgba(253, 230, 138, 0.85) 0%, transparent 56%);
+  filter: blur(44px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tbc-device-frame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 410px;
+  background: #111318;
+  border-radius: 40px;
+  padding: 11px;
+  box-shadow:
+    0 32px 72px -18px rgba(17, 19, 24, 0.36),
+    0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+  transition: transform 0.35s var(--tbc-ease);
+}
+
+.tbc-device-screen {
+  background: #ffffff;
+  border-radius: 30px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: var(--tbc-ink);
+}
+
+.tbc-device-top {
+  background: #17171c;
+  color: #ffffff;
+  padding: 10px 16px 13px;
+}
+
+.tbc-device-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 10px;
+}
+
+.tbc-device-island {
+  width: 78px;
+  height: 18px;
+  border-radius: 999px;
+  background: #000000;
+}
+
+.tbc-device-appbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tbc-device-app-id {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tbc-device-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 56% 15%;
+  border: 1.5px solid var(--tbc-gold);
+}
+
+.tbc-device-title {
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.tbc-device-sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.67rem;
+  color: #d1d5db;
+  white-space: nowrap;
+}
+
+.tbc-online-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.24);
+}
+
+.tbc-tone-toggle {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.12);
+  padding: 2px;
+  border-radius: 999px;
+  gap: 2px;
+}
+
+.tbc-tone-opt {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tbc-tone-opt.active {
+  background: var(--tbc-gold);
+  color: #111318;
+}
+
+.tbc-device-chat {
+  padding: 15px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 292px;
+  min-height: 292px;
+  max-height: 292px;
+  overflow-y: auto;
+  background: #ffffff;
+}
+.tbc-device-chip-row {
+  height: 76px;
+  min-height: 76px;
+  max-height: 76px;
+  align-content: flex-start;
+  overflow: hidden;
+}
+
+.tbc-bubble {
+  border-radius: 16px;
+  padding: 10px 13px;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  animation: tbcFadeUp 0.28s var(--tbc-ease) both;
+}
+
+@keyframes tbcFadeUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+.tbc-bubble-user {
+  align-self: flex-end;
+  max-width: 88%;
+  background: #111318;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+  font-weight: 500;
+}
+
+.tbc-bubble-ai {
+  align-self: flex-start;
+  max-width: 96%;
+  background: #fafafa;
+  color: #1f2937;
+  border: 1px solid #e5e7eb;
+  border-bottom-left-radius: 4px;
+}
+
+.tbc-bubble-tag {
+  display: block;
+  font-size: 0.64rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tbc-orange);
+  margin-bottom: 4px;
+}
+
+.tbc-device-prompts {
+  padding: 10px 14px 12px;
+  background: #f9fafb;
+  border-top: 1px solid #f1f5f9;
+  display: grid;
+  gap: 6px;
+}
+
+.tbc-device-prompts-lbl {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tbc-subtle);
+}
+
+.tbc-device-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tbc-device-chip {
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: var(--tbc-ink);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tbc-device-chip:hover {
+  border-color: var(--tbc-obsidian);
+  background: #fef9c3;
+}
+
+.tbc-device-chip.active {
+  background: var(--tbc-obsidian);
+  color: #ffffff;
+  border-color: var(--tbc-obsidian);
+}
+
+.tbc-device-cta {
+  padding: 10px 14px 14px;
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
+}
+
+.tbc-device-cta button {
+  width: 100%;
+  padding: 11px 16px;
+  font-size: 0.84rem;
+}
+
+.tbc-stage-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 18px;
+  position: relative;
+  z-index: 2;
+}
+
+.tbc-stage-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--tbc-ink);
+  box-shadow: var(--tbc-shadow-md);
+}
+
+/* ---------- Generic Section Typography (TheBibleChat Editorial Scale) ---------- */
+.tbc-sec {
+  padding: clamp(64px, 7.5vw, 96px) 0;
+  background: #ffffff;
+}
+
+.tbc-sec-warm {
+  background: #ffffff;
+  border-top: 1px solid #f3f4f6;
+}
+
+.tbc-sec-head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 48px;
+}
+
+.tbc-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--tbc-amber-100);
+  color: #9a3412;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.tbc-h2 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.85rem, 3.6vw, 2.45rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: var(--tbc-ink);
+  margin: 0 0 12px;
+}
+
+.tbc-sub {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--tbc-subtle);
+  margin: 0 auto;
+  max-width: 620px;
+}
+
+/* ---------- 3. FOUR ALTERNATING FEATURE SHOWCASES ---------- */
+.tbc-feat-stack {
+  display: grid;
+  gap: clamp(52px, 6.5vw, 80px);
+}
+
+.tbc-feat-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: clamp(28px, 5vw, 60px);
+  align-items: center;
+}
+
+.tbc-feat-row.reverse .tbc-feat-text {
+  order: 2;
+}
+
+.tbc-feat-num {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tbc-orange);
+  margin-bottom: 10px;
+}
+
+.tbc-feat-text h3 {
+  font-family: var(--font-sans);
+  font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  color: var(--tbc-ink);
+  margin: 0 0 12px;
+}
+
+.tbc-feat-text p {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--tbc-muted);
+  margin: 0 0 18px;
+}
+
+.tbc-feat-bullets {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 22px;
+  display: grid;
+  gap: 8px;
+  font-size: 0.9rem;
+  color: var(--tbc-ink);
+  font-weight: 600;
+}
+
+.tbc-feat-bullets li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.tbc-feat-bullets li::before {
+  content: "✓";
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fef3c7;
+  color: var(--tbc-orange);
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+/* Signature thick black-bordered feature illustration/demo cards */
+.tbc-demo-card {
+  background: #ffffff;
+  border: 2px solid #111318;
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 14px 36px -10px rgba(17, 19, 24, 0.08);
+  display: grid;
+  gap: 12px;
+  position: relative;
+}
+
+.tbc-demo-card-warm {
+  background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+}
+
+.tbc-demo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--tbc-orange);
+}
+
+.tbc-neo-pill {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1.5px solid #111318;
+  background: #ffffff;
+  color: var(--tbc-ink);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s var(--tbc-ease);
+}
+
+.tbc-neo-pill:hover {
+  border-color: var(--tbc-orange);
+  background: var(--tbc-orange-soft);
+  transform: translateX(3px);
+}
+
+.tbc-neo-pill.correct {
+  background: #ecfdf5;
+  border-color: #10b981;
+  color: #065f46;
+}
+
+.tbc-mood-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tbc-mood-btn {
+  border: 1.5px solid #d1d5db;
+  background: #ffffff;
+  color: var(--tbc-ink);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.tbc-mood-btn.active {
+  background: var(--tbc-obsidian);
+  color: #ffffff;
+  border-color: var(--tbc-obsidian);
+}
+
+.tbc-mood-reply {
+  background: #ffffff;
+  border: 1.5px solid #e5e7eb;
+  border-left: 4px solid var(--tbc-gold);
+  border-radius: 14px;
+  padding: 14px 16px;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  color: var(--tbc-ink);
+}
+
+.tbc-breath-cue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--tbc-muted);
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  padding: 9px 13px;
+  border-radius: 12px;
+}
+
+/* Interactive Private Journal Preview */
+.tbc-journal-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tbc-journal-author img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 56% 15%;
+  border: 2px solid var(--tbc-gold);
+}
+
+.tbc-journal-prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tbc-journal-prompt-btn {
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  color: var(--tbc-ink);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.tbc-journal-prompt-btn:hover {
+  border-color: var(--tbc-orange);
+  background: var(--tbc-orange-soft);
+  color: var(--tbc-orange);
+}
+
+.tbc-journal-input {
+  width: 100%;
+  min-height: 82px;
+  resize: vertical;
+  border-radius: 14px;
+  border: 1.5px solid #d1d5db;
+  background: #f9fafb;
+  color: var(--tbc-ink);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  padding: 11px 13px;
+}
+
+.tbc-journal-input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--tbc-obsidian);
+  box-shadow: 0 0 0 3px rgba(245, 195, 66, 0.25);
+}
+
+.tbc-journal-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+  color: var(--tbc-subtle);
+}
+
+/* ---------- 4. THEMATIC LENSES BAND (CYAN-TO-AMBER GRADIENT LIKE THEBIBLECHAT) ---------- */
+.tbc-lenses-band {
+  background: linear-gradient(135deg, var(--tbc-cyan-100) 0%, var(--tbc-amber-100) 100%);
+  color: var(--tbc-ink);
+  padding: clamp(64px, 7.5vw, 96px) 0;
+}
+
+.tbc-lenses-band .tbc-eyebrow {
+  background: rgba(255, 255, 255, 0.75);
+  color: #9a3412;
+  border: 1px solid rgba(234, 88, 12, 0.2);
+}
+
+.tbc-lenses-band .tbc-h2 {
+  color: var(--tbc-ink);
+}
+
+.tbc-lenses-band .tbc-h2 .accent {
+  color: var(--tbc-orange);
+}
+
+.tbc-lenses-band .tbc-sub {
+  color: #4b5563;
+}
+
+/* Signature horizontal tabs with orange bottom underline */
+.tbc-lens-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  margin-bottom: 34px;
+  border-bottom: 1px solid rgba(17, 19, 24, 0.12);
+  padding-bottom: 0;
+}
+
+.tbc-lens-tab {
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: #4b5563;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 10px 14px 12px;
+  border-radius: 0;
+  cursor: pointer;
+  margin-bottom: -1px;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.tbc-lens-tab:hover {
+  color: var(--tbc-ink);
+}
+
+.tbc-lens-tab.active {
+  color: var(--tbc-orange);
+  border-bottom-color: var(--tbc-orange);
+}
+
+.tbc-lens-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* Dark phone-styled anchor card paired with bold-bordered white prompt bubbles */
+.tbc-lens-verse-card {
+  background: #111318;
+  color: #ffffff;
+  border: 2px solid #111318;
+  border-radius: 26px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: var(--tbc-shadow-lg);
+}
+
+.tbc-lens-verse-text {
+  font-family: var(--font-sans);
+  font-size: clamp(1.12rem, 1.9vw, 1.36rem);
+  font-weight: 700;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+.tbc-lens-bubbles {
+  display: grid;
+  gap: 12px;
+  align-content: center;
+}
+
+.tbc-lenses-band .tbc-neo-pill {
+  background: #ffffff;
+  border: 2px solid #111318;
+  color: var(--tbc-ink);
+  padding: 16px 20px;
+  font-size: 0.95rem;
+  border-radius: 18px;
+  box-shadow: 0 8px 20px -8px rgba(17, 19, 24, 0.12);
+}
+
+.tbc-lenses-band .tbc-neo-pill:hover {
+  background: #ffffff;
+  border-color: var(--tbc-orange);
+  color: var(--tbc-orange);
+  transform: translateX(4px);
+}
+
+/* ---------- 5. EDITORIAL LIBRARY & POPULAR COMMUNITY Q&A ---------- */
+.tbc-lib-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 30px;
+}
+
+.tbc-lib-filter {
+  border: 1.5px solid #e5e7eb;
+  background: #ffffff;
+  color: var(--tbc-muted);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.tbc-lib-filter:hover {
+  border-color: var(--tbc-obsidian);
+  color: var(--tbc-ink);
+}
+
+.tbc-lib-filter.active {
+  background: var(--tbc-obsidian);
+  color: #ffffff;
+  border-color: var(--tbc-obsidian);
+}
+
+.tbc-lib-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.tbc-lesson-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--tbc-shadow-sm);
+  transition: transform 0.22s var(--tbc-ease), box-shadow 0.22s var(--tbc-ease), border-color 0.2s ease;
+}
+
+.tbc-lesson-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--tbc-shadow-md);
+  border-color: #d1d5db;
+}
+
+.tbc-lesson-card:hover .tbc-lesson-body h3 {
+  color: var(--tbc-orange);
+}
+
+.tbc-lesson-thumb {
+  position: relative;
+  overflow: hidden;
+  height: 136px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tbc-lesson-thumb::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(17, 19, 24, 0.52) 0%, rgba(17, 19, 24, 0.06) 65%);
+  pointer-events: none;
+}
+
+.tbc-lesson-thumb > * {
+  position: relative;
+  z-index: 1;
+}
+
+.tbc-lesson-readtime {
+  background: rgba(17, 19, 24, 0.45);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.tbc-lesson-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.tbc-lesson-body h3 {
+  font-family: var(--font-sans);
+  font-size: 1.08rem;
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--tbc-ink);
+  margin: 0 0 8px;
+  transition: color 0.16s ease;
+}
+
+.tbc-lesson-body p {
+  font-size: 0.88rem;
+  line-height: 1.56;
+  color: var(--tbc-muted);
+  margin: 0 0 16px;
+  flex: 1;
+}
+
+.tbc-lesson-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--tbc-subtle);
+  padding-top: 12px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.tbc-lesson-foot strong {
+  color: var(--tbc-orange);
+}
+
+/* Founder Video + Community Q&A Strip */
+.tbc-story-split {
+  margin-top: 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.tbc-video-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: var(--tbc-shadow-md);
+}
+
+.tbc-video-card video,
+.tbc-video-card .tbc-mission-cover {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 630;
+  max-height: 360px;
+  border-radius: 16px;
+  background: #172638;
+  display: block;
+  object-fit: cover;
+}
+
+/* Editorial Community Q&A list with clean horizontal dividers */
+.tbc-qa-compact {
+  display: grid;
+  gap: 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+.tbc-qa-acc {
+  background: #ffffff;
+  border: none;
+  border-bottom: 1px solid #e5e7eb;
+  border-radius: 0;
+  padding: 16px 4px;
+  box-shadow: none;
+}
+
+.tbc-qa-acc summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 800;
+  font-size: 0.98rem;
+  color: var(--tbc-ink);
+  transition: color 0.15s ease;
+}
+
+.tbc-qa-acc summary:hover {
+  color: var(--tbc-orange);
+}
+
+.tbc-qa-acc summary::-webkit-details-marker {
+  display: none;
+}
+
+.tbc-qa-acc summary::after {
+  content: "+";
+  font-size: 1.2rem;
+  color: var(--tbc-orange);
+  flex: none;
+}
+
+.tbc-qa-acc[open] summary::after {
+  content: "−";
+}
+
+.tbc-qa-acc p {
+  margin: 10px 0 8px;
+  font-size: 0.91rem;
+  line-height: 1.6;
+  color: var(--tbc-muted);
+}
+
+.tbc-read-more {
+  color: var(--tbc-orange);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tbc-read-more:hover {
+  text-decoration: underline;
+}
+
+/* ---------- 6. PRICING COMPARISON ---------- */
+.tbc-free-strip {
+  max-width: 920px;
+  margin: 0 auto 28px;
+  background: #fafafa;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 18px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+}
+
+.tbc-free-strip strong {
+  color: var(--tbc-ink);
+  font-size: 0.95rem;
+}
+
+.tbc-free-strip span {
+  font-size: 0.86rem;
+  color: var(--tbc-muted);
+}
+
+.tbc-curr-row {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+
+.tbc-curr-btn {
+  border: 1.5px solid #e5e7eb;
+  background: #ffffff;
+  color: var(--tbc-muted);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.tbc-curr-btn.active {
+  background: var(--tbc-obsidian);
+  color: #ffffff;
+  border-color: var(--tbc-obsidian);
+}
+
+.tbc-tier-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  align-items: stretch;
+}
+
+.tbc-tier-card {
+  position: relative;
+  background: #ffffff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 22px;
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  box-shadow: var(--tbc-shadow-sm);
+}
+
+.tbc-tier-card.best {
+  background: #111318;
+  color: #ffffff;
+  border: 2px solid var(--tbc-gold);
+  box-shadow: var(--tbc-shadow-lg);
+  transform: translateY(-6px);
+}
+
+.tbc-tier-badge {
+  position: absolute;
+  top: -13px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--tbc-gold);
+  color: #111318;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.tbc-tier-name {
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--tbc-orange);
+  margin-bottom: 8px;
+}
+
+.tbc-tier-card.best .tbc-tier-name {
+  color: var(--tbc-gold);
+}
+
+.tbc-tier-price {
+  font-family: var(--font-sans);
+  font-size: 2.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--tbc-ink);
+  margin-bottom: 8px;
+}
+
+.tbc-tier-card.best .tbc-tier-price {
+  color: #ffffff;
+}
+
+.tbc-tier-card.best .tbc-tier-price span {
+  color: #d1d5db !important;
+}
+
+.tbc-tier-sub {
+  font-size: 0.84rem;
+  color: var(--tbc-muted);
+  margin-bottom: 18px;
+}
+
+.tbc-tier-card.best .tbc-tier-sub {
+  color: #d1d5db;
+}
+
+.tbc-tier-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 0.88rem;
+  color: var(--tbc-muted);
+}
+
+.tbc-tier-card.best .tbc-tier-list {
+  color: #e5e7eb;
+}
+
+.tbc-tier-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+}
+
+.tbc-tier-list li::before {
+  content: "✓";
+  color: var(--tbc-emerald);
+  font-weight: 800;
+  flex: none;
+}
+
+.tbc-tier-card.best .tbc-tier-list li::before {
+  color: var(--tbc-gold);
+}
+
+.tbc-pricing-safety {
+  margin-top: 28px;
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--tbc-muted);
+}
+
+/* ---------- 7. BOTTOM CYAN-TO-AMBER BANNER (ZERO OVERFLOW) ---------- */
+.tbc-final-banner {
+  width: 100%;
+  background: linear-gradient(90deg, var(--tbc-cyan-100) 0%, var(--tbc-amber-100) 100%);
+  padding: clamp(60px, 7.5vw, 88px) 0;
+  text-align: center;
+}
+
+.tbc-store-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.tbc-store-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: #111318;
+  color: #ffffff;
+  border: 1px solid #111318;
+  text-decoration: none;
+  box-shadow: var(--tbc-shadow-sm);
+  transition: transform 0.18s var(--tbc-ease), background-color 0.18s ease;
+}
+
+.tbc-store-badge:hover {
+  background: #232733;
+  transform: translateY(-2px);
+}
+
+.tbc-store-badge svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--tbc-gold);
+}
+
+.tbc-store-badge span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.tbc-store-badge small {
+  font-size: 0.65rem;
+  font-weight: 600;
+  opacity: 0.78;
+}
+
+.tbc-store-badge strong {
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.tbc-store-badge.alt {
+  background: #ffffff;
+  color: var(--tbc-ink);
+  border: 1.5px solid #111318;
+}
+
+.tbc-store-badge.alt svg {
+  color: var(--tbc-orange);
+}
+
+.tbc-store-badge.alt:hover {
+  background: #fffbeb;
+}
+
+/* ---------- 8. FAQ + ELEVATED WHITE NEWSLETTER CARD ---------- */
+.tbc-faq-list {
+  max-width: 820px;
+  margin: 0 auto;
+  display: grid;
+  gap: 0;
+  border-top: 1px solid #e5e7eb;
+}
+
+.tbc-news-card {
+  max-width: 780px;
+  margin: 0 auto;
+  background: #ffffff;
+  color: var(--tbc-ink);
+  border: 1px solid #e5e7eb;
+  border-radius: 24px;
+  padding: clamp(28px, 4.5vw, 48px);
+  text-align: center;
+  box-shadow: var(--tbc-shadow-lg);
+}
+
+.tbc-news-card .tbc-h2 {
+  color: var(--tbc-ink);
+  font-size: clamp(1.45rem, 2.6vw, 1.95rem);
+}
+
+.tbc-news-card .tbc-sub {
+  color: var(--tbc-subtle);
+  font-size: 0.96rem;
+}
+
+.tbc-news-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.tbc-news-form input {
+  flex: 1 1 260px;
+  max-width: 340px;
+  padding: 13px 18px;
+  border-radius: 12px;
+  border: 1.5px solid #e5e7eb;
+  background: #f3f4f6;
+  color: var(--tbc-ink);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+}
+
+.tbc-news-form input:focus {
+  outline: none;
+  background: #ffffff;
+  border-color: var(--tbc-obsidian);
+}
+
+.tbc-news-form input::placeholder {
+  color: #9ca3af;
+}
+
+/* ---------- 9. CLEAN WHITE 4-COLUMN FOOTER ---------- */
+.tbc-footer {
+  background: #ffffff;
+  border-top: 1px solid #f1f5f9;
+  padding: 56px 0 36px;
+  color: var(--tbc-subtle);
+}
+
+.tbc-footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 32px;
+}
+
+.tbc-footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tbc-footer-socials a {
+  text-decoration: none;
+  color: var(--tbc-ink);
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.tbc-footer-socials a:hover {
+  border-color: var(--tbc-orange);
+  color: var(--tbc-orange);
+}
+
+.tbc-footer-cols {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.tbc-footer-cols h4 {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--tbc-ink);
+  margin: 0 0 12px;
+}
+
+.tbc-footer-cols ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 9px;
+}
+
+.tbc-footer-cols a {
+  text-decoration: none;
+  color: var(--tbc-subtle);
+  font-size: 0.86rem;
+  font-weight: 500;
+}
+
+.tbc-footer-cols a:hover {
+  color: var(--tbc-orange);
+}
+
+.tbc-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 22px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 0.82rem;
+}
+
+.tbc-back-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 80;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1.5px solid #111318;
+  background: #ffffff;
+  color: var(--tbc-ink);
+  box-shadow: var(--tbc-shadow-md);
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: all 0.22s var(--tbc-ease);
+}
+
+.tbc-back-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+/* ---------- Reveal Motion ---------- */
+.tbc-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s var(--tbc-ease), transform 0.6s var(--tbc-ease);
+}
+
+.tbc-reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Onboarding Modal ---------- */
+.ob-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(17, 19, 24, 0.56);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.ob-backdrop.open {
+  display: flex;
+}
+
+.ob-modal {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 26px 24px 28px;
+  box-shadow: var(--tbc-shadow-lg);
+}
+
+.ob-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.ob-progress-track {
+  flex: 1;
+  height: 6px;
+  background: #f3f4f6;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.ob-progress-fill {
+  height: 100%;
+  background: var(--tbc-gold);
+  transition: width 0.28s var(--tbc-ease);
+}
+
+.ob-close {
+  border: 1px solid var(--tbc-border);
+  background: #ffffff;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.ob-step {
+  display: none;
+}
+
+.ob-step.active {
+  display: block;
+}
+
+.ob-step h3 {
+  font-family: var(--font-sans);
+  font-size: 1.42rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0 0 6px;
+}
+
+.ob-step p {
+  font-size: 0.92rem;
+  color: var(--tbc-muted);
+  margin: 0 0 18px;
+}
+
+.ob-options {
+  display: grid;
+  gap: 10px;
+}
+
+.ob-opt {
+  width: 100%;
+  text-align: left;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1.5px solid #e5e7eb;
+  background: #ffffff;
+  color: var(--tbc-ink);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.ob-opt:hover {
+  border-color: var(--tbc-obsidian);
+  background: #fef9c3;
+}
+
+/* ---------- Responsive Adaptation (Tablet & Mobile 390px) ---------- */
+@media (max-width: 960px) {
+  .tbc-nav-subrow,
+  .tbc-nav .tbc-btn-ghost {
+    display: none;
+  }
+  .tbc-mob-toggle {
+    display: inline-flex;
+  }
+  .tbc-feat-row,
+  .tbc-lens-stage,
+  .tbc-story-split {
+    grid-template-columns: 1fr;
+  }
+  .tbc-feat-row.reverse .tbc-feat-text {
+    order: 0;
+  }
+  .tbc-lib-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .tbc-tier-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+  .tbc-tier-card.best {
+    transform: none;
+  }
+  .tbc-footer-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .tbc-wrap,
+  .tbc-narrow {
+    padding: 0 16px;
+  }
+  .tbc-nav-inner {
+    height: 58px;
+    padding: 0 14px;
+    gap: 8px;
+  }
+  .tbc-brand-sub,
+  .tbc-nav .tbc-btn-gold {
+    display: none;
+  }
+  .tbc-brand-name {
+    font-size: 0.96rem;
+  }
+  .tbc-brand-icon {
+    width: 30px;
+    height: 30px;
+  }
+  .tbc-lang-btn {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+  }
+  .tbc-hero {
+    padding-top: 28px;
+    padding-bottom: 44px;
+  }
+  .tbc-hero-cta-row {
+    width: 100%;
+  }
+  .tbc-hero-cta-row .tbc-btn-dark,
+  .tbc-hero-cta-row .tbc-btn-ghost {
+    width: 100%;
+  }
+  .tbc-hero-platforms {
+    border-radius: 14px;
+    width: 100%;
+    gap: 8px 14px;
+  }
+  .tbc-hero-platforms .sep {
+    display: none;
+  }
+  .tbc-lib-grid,
+  .tbc-tier-grid,
+  .tbc-footer-cols {
+    grid-template-columns: 1fr;
+  }
+  .tbc-lens-tabs {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .tbc-lens-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .tbc-lens-tab {
+    flex: none;
+  }
+  .tbc-demo-card {
+    padding: 18px;
+  }
+  .tbc-store-badge {
+    flex: 1 1 calc(50% - 6px);
+    justify-content: center;
+  }
+  .tbc-back-top {
+    width: 38px;
+    height: 38px;
+    right: 12px;
+    bottom: 12px;
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tbc-reveal,
+  .tbc-bubble,
+  .tbc-sticky-bar {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- Accessibility Focus Ring ---------- */
+#landingShell :is(a, button, input, select, textarea, summary):focus-visible {
+  outline: 3px solid rgba(234, 88, 12, 0.48);
+  outline-offset: 2px;
+}
+
+/* ---------- Navbar Search / ⌘K Trigger & Command Palette Modal ---------- */
+.tbc-cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: var(--tbc-ink);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.tbc-cmd-btn:hover {
+  background: #f9fafb;
+  border-color: var(--tbc-obsidian);
+}
+.tbc-cmd-btn kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #f3f4f6;
+  color: #4b5563;
+  border: 1px solid #e5e7eb;
+}
+
+.tbc-cmd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  background: rgba(17, 19, 24, 0.54);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: none;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(56px, 10vh, 110px) 16px 24px;
+}
+.tbc-cmd-overlay.open {
+  display: flex;
+}
+.tbc-cmd-dialog {
+  width: 100%;
+  max-width: 560px;
+  background: #ffffff;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 20px;
+  box-shadow: var(--tbc-shadow-lg);
+  overflow: hidden;
+}
+.tbc-cmd-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f5f9;
+  color: var(--tbc-muted);
+}
+.tbc-cmd-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: 0.96rem;
+  color: var(--tbc-ink);
+  outline: none;
+}
+.tbc-cmd-close {
+  border: 1px solid #e5e7eb;
+  background: #f9fafb;
+  color: var(--tbc-muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 4px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.tbc-cmd-body {
+  max-height: min(60vh, 380px);
+  overflow-y: auto;
+  padding: 10px;
+  display: grid;
+  gap: 4px;
+}
+.tbc-cmd-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--tbc-ink);
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.tbc-cmd-item:hover {
+  background: var(--tbc-orange-soft);
+  color: var(--tbc-orange);
+}
+.tbc-cmd-item strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.tbc-cmd-item span {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--tbc-subtle);
+  margin-top: 2px;
+}
+.tbc-cmd-item small {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--tbc-subtle);
+  white-space: nowrap;
+}
+.tbc-cmd-empty {
+  padding: 20px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--tbc-subtle);
+}
+
+/* ---------- Clickable Crisis Helpline Pills ---------- */
+.tbc-safety-box {
+  max-width: 820px;
+  margin: 28px auto 0;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: #fafafa;
+  border: 1px solid #e5e7eb;
+  text-align: center;
+}
+.tbc-safety-box .tbc-pricing-safety {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+.tbc-safety-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.tbc-safety-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  color: var(--tbc-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.tbc-safety-pill:hover {
+  border-color: var(--tbc-orange);
+  background: var(--tbc-orange-soft);
+  color: var(--tbc-orange);
+}
+
+/* ---------- Smart Sticky Bottom Conversion Bar ---------- */
+.tbc-sticky-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 85;
+  transform: translate(-50%, 140%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 8px 18px;
+  border-radius: 999px;
+  background: rgba(17, 19, 24, 0.94);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--tbc-shadow-lg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  max-width: calc(100vw - 24px);
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: transform 0.35s var(--tbc-ease);
+}
+.tbc-sticky-bar.show {
+  transform: translate(-50%, 0);
+}
+.tbc-sticky-bar .tbc-btn-gold {
+  padding: 8px 16px;
+  font-size: 0.82rem;
+}
+.tbc-sticky-close {
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.tbc-sticky-close:hover {
+  color: #ffffff;
+}
+
+@media (max-width: 680px) {
+  .tbc-cmd-btn span,
+  .tbc-cmd-btn kbd {
+    display: none;
+  }
+  .tbc-cmd-btn {
+    padding: 8px;
+  }
+  .tbc-sticky-bar {
+    bottom: 12px;
+    padding: 7px 8px 7px 14px;
+    font-size: 0.78rem;
+  }
+  .tbc-sticky-bar span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tbc-back-top {
+    bottom: 68px;
+  }
+}
+
+
+/* BLOG HUB — updates, app guides and reflective writing */
+.tbc-blog-hub { background:linear-gradient(180deg,#fbf8f2 0%,#fff 100%); }
+.tbc-blog-filters { display:flex; flex-wrap:wrap; justify-content:center; gap:9px; margin:0 auto 28px; }
+.tbc-blog-filter { border:1px solid #e5e1d8; border-radius:999px; padding:9px 15px; background:#fff; color:var(--tbc-muted); font:700 .82rem var(--font-sans); cursor:pointer; transition:background .18s ease,color .18s ease,border-color .18s ease; }
+.tbc-blog-filter:hover,.tbc-blog-filter.active { background:var(--tbc-obsidian); color:#fff; border-color:var(--tbc-obsidian); }
+.tbc-blog-filter:focus-visible,.tbc-blog-card a:focus-visible,.tbc-blog-signoff a:focus-visible { outline:3px solid #d99b42; outline-offset:3px; }
+.tbc-blog-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+.tbc-blog-card { display:flex; flex-direction:column; min-width:0; overflow:hidden; background:#fff; border:1px solid #e7e5e4; border-radius:20px; color:inherit; box-shadow:var(--tbc-shadow-sm); transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease; }
+.tbc-blog-card:hover { transform:translateY(-4px); box-shadow:var(--tbc-shadow-md); border-color:#d6d3d1; }
+.tbc-blog-art { min-height:148px; padding:17px 18px; display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; position:relative; isolation:isolate; color:#fff; }
+.tbc-blog-art:after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(135deg,rgba(0,0,0,.03),rgba(0,0,0,.38)); }
+.tbc-blog-art span { display:inline-flex; padding:6px 9px; border:1px solid rgba(255,255,255,.35); border-radius:999px; background:rgba(0,0,0,.16); font-size:.68rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; }
+.tbc-blog-art time { font-size:.76rem; font-weight:650; color:rgba(255,255,255,.88); }
+.tbc-blog-body { display:flex; flex:1; flex-direction:column; padding:19px 20px 18px; }
+.tbc-blog-body h3 { margin:0 0 9px; font:700 1.18rem/1.28 var(--font-serif); color:var(--tbc-ink); }
+.tbc-blog-body p { margin:0 0 18px; color:var(--tbc-muted); font-size:.9rem; line-height:1.62; }
+.tbc-blog-meta { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; padding-top:13px; border-top:1px solid #f1f0ed; font-size:.76rem; color:var(--tbc-muted); }
+.tbc-blog-meta a { color:var(--tbc-orange); font-size:.8rem; font-weight:800; text-decoration:none; }
+.tbc-blog-meta a:hover { text-decoration:underline; }
+.tbc-blog-signoff { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:48px; padding:28px 30px; border-radius:22px; background:#17191d; color:#fff; }
+.tbc-blog-signoff .tbc-eyebrow { color:#e7b65b; }
+.tbc-blog-signoff h3 { margin:7px 0 7px; font:700 clamp(1.35rem,2.2vw,1.8rem)/1.2 var(--font-serif); }
+.tbc-blog-signoff p { margin:0; color:#c6c8ce; font-size:.9rem; line-height:1.6; }
+.tbc-blog-signoff .tbc-btn-gold { flex:0 0 auto; text-decoration:none; text-align:center; }
+@media(max-width:960px){.tbc-blog-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.tbc-blog-signoff{align-items:flex-start;flex-direction:column;}}
+@media(max-width:680px){.tbc-blog-grid{grid-template-columns:1fr;}.tbc-blog-art{min-height:125px}.tbc-blog-body{padding:17px}.tbc-blog-signoff{padding:22px 18px;margin-top:34px;border-radius:18px}.tbc-blog-signoff .tbc-btn-gold{width:100%;}}
+@media(prefers-reduced-motion:reduce){.tbc-blog-card,.tbc-blog-filter{transition:none}.tbc-blog-card:hover{transform:none}}
+
+/* COMMUNITY QUESTIONS */
+.tbc-questions-hub{background:#fff}.tbc-questions-tools{display:grid;gap:15px;margin:0 auto 18px;max-width:980px}
+.tbc-questions-search input{width:100%;min-height:48px;padding:12px 16px;border:1px solid #dedbd4;border-radius:13px;background:#fff;color:var(--tbc-ink);font:500 .95rem var(--font-sans);outline:none}
+.tbc-questions-search input:focus{border-color:#9c8052;box-shadow:0 0 0 3px rgba(156,128,82,.13)}
+.tbc-questions-filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.tbc-question-filter{border:1px solid #e5e1d8;border-radius:999px;padding:8px 13px;background:#fff;color:var(--tbc-muted);font:700 .8rem var(--font-sans);cursor:pointer}
+.tbc-question-filter.active,.tbc-question-filter:hover{background:var(--tbc-obsidian);border-color:var(--tbc-obsidian);color:#fff}
+.tbc-questions-count{max-width:980px;margin:0 auto 12px;color:var(--tbc-muted);font-size:.8rem}.tbc-questions-list{max-width:980px;margin:0 auto;display:grid;gap:10px}
+.tbc-question-item{border:1px solid #e8e5df;border-radius:15px;background:#fff;overflow:hidden}.tbc-question-item[open]{border-color:#d4c8b3;box-shadow:0 8px 24px rgba(35,31,25,.045)}
+.tbc-question-item summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:15px;padding:18px 20px;cursor:pointer;list-style:none}.tbc-question-item summary::-webkit-details-marker{display:none}
+.tbc-question-item summary:after{content:"+";font-size:1.35rem;color:#9a7744}.tbc-question-item[open] summary:after{content:"−"}
+.tbc-question-title{display:block;color:var(--tbc-ink);font:700 1.02rem/1.4 var(--font-serif)}.tbc-question-tag{display:block;margin-bottom:6px;color:#987746;font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
+.tbc-question-answer{padding:0 20px 19px;color:var(--tbc-muted);font-size:.91rem;line-height:1.75}.tbc-question-answer p{margin:0}
+.tbc-questions-empty{padding:25px;text-align:center;border:1px dashed #d8d2c8;border-radius:15px;color:var(--tbc-muted)}
+.tbc-questions-cta{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:38px auto 0;max-width:980px;padding:26px 28px;border-radius:20px;background:#191b1e;color:#fff}
+.tbc-questions-cta .tbc-eyebrow{color:#e7b65b}.tbc-questions-cta h3{margin:6px 0;font:700 1.5rem/1.2 var(--font-serif)}.tbc-questions-cta p{margin:0;color:#c6c8ce;font-size:.9rem;line-height:1.55}.tbc-questions-cta .tbc-btn-gold{flex:0 0 auto;text-decoration:none}
+.tbc-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:680px){.tbc-question-item summary{padding:15px}.tbc-question-answer{padding:0 15px 16px}.tbc-questions-cta{align-items:flex-start;flex-direction:column;padding:21px 18px}.tbc-questions-cta .tbc-btn-gold{width:100%;text-align:center}}
+
+.tbc-question-full-link{display:inline-flex;margin-top:8px;color:#a16207;font-size:.88rem;font-weight:800;text-decoration:none}.tbc-question-full-link:hover{text-decoration:underline;text-underline-offset:3px}
+
+
+/* =========================================================
+   LIVING EDITORIAL MOTION — pastel atmosphere & micro-interactions
+   Added without removing the existing landing/app styles.
+   ========================================================= */
+#landingShell .tbc-hero {
+  isolation: isolate;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse at 9% 18%, rgba(245, 220, 196, .34), transparent 34%),
+    radial-gradient(ellipse at 88% 22%, rgba(208, 225, 238, .48), transparent 32%),
+    linear-gradient(180deg, #fffdfa 0%, #fbfaf7 56%, #fff 100%);
+}
+#landingShell .tbc-hero::before,
+#landingShell .tbc-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: 999px;
+  filter: blur(2px);
+  opacity: .7;
+}
+#landingShell .tbc-hero::before {
+  width: min(42vw, 560px); aspect-ratio: 1;
+  top: 4%; left: -13%;
+  background: radial-gradient(circle, rgba(247, 220, 197, .42), rgba(247, 220, 197, 0) 68%);
+  animation: tbcGlowDrift 16s ease-in-out infinite alternate;
+}
+#landingShell .tbc-hero::after {
+  width: min(48vw, 620px); aspect-ratio: 1;
+  right: -15%; bottom: -8%;
+  background: radial-gradient(circle, rgba(207, 225, 238, .48), rgba(207, 225, 238, 0) 68%);
+  animation: tbcGlowDrift 19s ease-in-out infinite alternate-reverse;
+}
+#landingShell .tbc-motion-scene { position: relative; }
+#landingShell .tbc-phone-aura {
+  animation: tbcAuraPulse 7s ease-in-out infinite;
+  transform-origin: center;
+}
+#landingShell .tbc-device-frame {
+  transform-style: preserve-3d;
+  transition: transform .42s cubic-bezier(.2,.75,.25,1), box-shadow .42s ease;
+  will-change: transform;
+}
+#landingShell .tbc-device-frame:hover {
+  box-shadow: 0 34px 90px rgba(34, 29, 24, .20), 0 0 0 1px rgba(255,255,255,.82);
+}
+#landingShell .tbc-floating-notes {
+  position: absolute;
+  inset: 5% -5% 8%;
+  z-index: 4;
+  pointer-events: none;
+}
+#landingShell .tbc-float-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 210px;
+  padding: 11px 15px;
+  border: 1px solid rgba(255,255,255,.86);
+  border-radius: 16px;
+  background: rgba(255,255,255,.78);
+  color: #29251f;
+  box-shadow: 0 14px 36px rgba(43, 38, 31, .10);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+  animation: tbcFloat 6.5s ease-in-out infinite;
+}
+#landingShell .tbc-float-card::before {
+  content: "";
+  width: 8px; height: 8px; flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--tbc-float-dot, #c59b5b);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--tbc-float-dot, #c59b5b) 14%, transparent);
+}
+#landingShell .tbc-float-card:nth-child(1) { top: 13%; left: -4%; --tbc-float-dot: #c59b5b; }
+#landingShell .tbc-float-card:nth-child(2) { top: 48%; right: -7%; --tbc-float-dot: #8aa9bd; animation-delay: -2.1s; }
+#landingShell .tbc-float-card:nth-child(3) { bottom: 8%; left: -1%; --tbc-float-dot: #b89ab9; animation-delay: -4s; }
+#landingShell .tbc-btn-gold,
+#landingShell .tbc-btn-dark,
+#landingShell .tbc-btn-ghost,
+#landingShell button.tbc-neo-pill,
+#landingShell .tbc-nav-links a,
+#landingShell .tbc-demo-card,
+#landingShell .tbc-news-card,
+#landingShell .tbc-tier-card,
+#landingShell .tbc-qa-row {
+  transition: transform .24s ease, box-shadow .24s ease, background-color .24s ease, border-color .24s ease;
+}
+#landingShell .tbc-btn-gold:hover,
+#landingShell .tbc-btn-dark:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(49, 39, 26, .18);
+}
+#landingShell .tbc-btn-ghost:hover,
+#landingShell .tbc-neo-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 9px 22px rgba(40, 35, 29, .09);
+}
+#landingShell .tbc-nav-links a:hover { transform: translateY(-2px); }
+#landingShell .tbc-demo-card:hover,
+#landingShell .tbc-news-card:hover,
+#landingShell .tbc-tier-card:hover,
+#landingShell .tbc-qa-row:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 18px 42px rgba(40, 35, 29, .10);
+}
+#landingShell .tbc-stage-pill {
+  animation: tbcFloat 7s ease-in-out infinite;
+}
+#landingShell .tbc-stage-pill:nth-child(2) { animation-delay: -3.2s; }
+#landingShell :focus-visible {
+  outline: 3px solid rgba(188, 145, 83, .55);
+  outline-offset: 3px;
+}
+@keyframes tbcFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(-.6deg); }
+}
+@keyframes tbcAuraPulse {
+  0%, 100% { opacity: .72; transform: scale(.98); }
+  50% { opacity: 1; transform: scale(1.045); }
+}
+@keyframes tbcGlowDrift {
+  from { transform: translate3d(-1.5%, -1%, 0) scale(.96); }
+  to { transform: translate3d(2%, 2.5%, 0) scale(1.06); }
+}
+@media (max-width: 760px) {
+  #landingShell .tbc-floating-notes { inset: 0 -2% 5%; }
+  #landingShell .tbc-float-card { max-width: 164px; padding: 9px 11px; font-size: 10px; }
+  #landingShell .tbc-float-card:nth-child(1) { top: 7%; left: -2%; }
+  #landingShell .tbc-float-card:nth-child(2) { top: 42%; right: -2%; }
+  #landingShell .tbc-float-card:nth-child(3) { bottom: 4%; left: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #landingShell .tbc-hero::before,
+  #landingShell .tbc-hero::after,
+  #landingShell .tbc-phone-aura,
+  #landingShell .tbc-float-card,
+  #landingShell .tbc-stage-pill { animation: none !important; }
+  #landingShell .tbc-device-frame,
+  #landingShell .tbc-btn-gold,
+  #landingShell .tbc-btn-dark,
+  #landingShell .tbc-btn-ghost,
+  #landingShell .tbc-demo-card,
+  #landingShell .tbc-news-card,
+  #landingShell .tbc-tier-card,
+  #landingShell .tbc-qa-row { transition: none !important; }
+}
+
+/* ==========================================================================
+   STAGE 2 REDESIGN — SINGLE-ROW NAVBAR, SPLIT EDITORIAL HERO,
+   INTERACTIVE AI PREVIEW & MOBILE ERGONOMICS (Warm Ivory · Deep Navy · Brass)
+   ========================================================================== */
+
+/* 1. Single-row translucent ivory glass navbar */
+.tbc-nav {
+  background: rgba(246, 242, 233, 0.88) !important;
+  backdrop-filter: blur(18px) saturate(1.45);
+  -webkit-backdrop-filter: blur(18px) saturate(1.45);
+  border-bottom: 1px solid rgba(23, 38, 56, 0.09) !important;
+}
+.tbc-nav-inner {
+  max-width: 1220px;
+  height: 68px;
+  gap: 14px;
+}
+.tbc-brand-name {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.08rem;
+  letter-spacing: -0.025em;
+}
+.tbc-nav-center {
+  padding: 0;
+  gap: 2px;
+  flex-wrap: nowrap;
+}
+.tbc-nav-center a {
+  color: var(--tbc-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 999px;
+  position: relative;
+}
+.tbc-nav-center a:hover,
+.tbc-nav-center a.active-sec {
+  color: var(--tbc-ink) !important;
+  background: rgba(23, 38, 56, 0.06) !important;
+}
+.tbc-lang-pill {
+  background: rgba(23, 38, 56, 0.06);
+  border-color: rgba(23, 38, 56, 0.10);
+}
+.tbc-lang-btn.active {
+  background: var(--tbc-paper);
+  color: var(--tbc-ink);
+  box-shadow: 0 2px 6px rgba(23, 38, 56, 0.10);
+}
+.tbc-nav .tbc-btn-ghost {
+  color: var(--tbc-ink);
+  font-weight: 700;
+}
+.tbc-nav .tbc-btn-ghost:hover {
+  background: rgba(23, 38, 56, 0.07);
+}
+.tbc-nav .tbc-btn-gold {
+  background: var(--tbc-obsidian);
+  border-color: var(--tbc-obsidian);
+  color: #fffdf8;
+  box-shadow: 0 8px 20px -8px rgba(23, 38, 56, 0.45);
+}
+.tbc-nav .tbc-btn-gold:hover {
+  background: var(--tbc-obsidian-2);
+  border-color: var(--tbc-obsidian-2);
+}
+.tbc-scroll-progress {
+  background: linear-gradient(90deg, var(--tbc-obsidian), var(--tbc-gold));
+}
+.tbc-mob-drawer {
+  background: var(--tbc-paper);
+  border-top: 1px solid var(--tbc-border);
+}
+.tbc-mob-drawer a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tbc-mob-toggle {
+  min-width: 44px;
+  min-height: 44px;
+  background: var(--tbc-paper);
+}
+
+/* 2. Editorial 2-column split Hero on Warm Ivory */
+.tbc-hero {
+  background:
+    radial-gradient(62% 58% at 88% 10%, rgba(185, 154, 101, 0.16), transparent 64%),
+    radial-gradient(54% 52% at 6% 96%, rgba(38, 59, 83, 0.09), transparent 62%),
+    var(--tbc-bg) !important;
+  padding: clamp(34px, 5vw, 64px) 0 clamp(56px, 7vw, 92px) !important;
+}
+.tbc-hero .tbc-wrap {
+  max-width: 1160px;
+}
+.tbc-hero-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  align-items: start;
+  gap: clamp(28px, 4.5vw, 56px);
+}
+.tbc-hero-copy {
+  text-align: left !important;
+  align-items: flex-start !important;
+  margin: 0 !important;
+  max-width: 580px;
+}
+.tbc-cred-pill {
+  order: 0 !important;
+  background: var(--tbc-paper) !important;
+  border: 1px solid var(--tbc-border) !important;
+  padding: 6px 14px !important;
+  margin-bottom: 18px !important;
+  box-shadow: var(--tbc-shadow-sm);
+}
+.tbc-laurel-leaf {
+  width: 18px !important;
+  height: 30px !important;
+  color: var(--tbc-gold) !important;
+}
+.tbc-laurel-core {
+  flex-direction: row !important;
+  gap: 7px !important;
+  font-size: 0.78rem;
+}
+.tbc-cred-main {
+  font-size: 0.84rem !important;
+}
+.tbc-hero h1 {
+  order: 1 !important;
+  font-family: var(--font-serif) !important;
+  font-weight: 700 !important;
+  font-size: clamp(2.15rem, 4.1vw, 3.35rem) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.032em !important;
+  color: var(--tbc-ink);
+  margin: 0 0 16px !important;
+}
+.tbc-hero-sub {
+  order: 2 !important;
+  color: var(--tbc-muted) !important;
+  font-weight: 500 !important;
+  font-size: clamp(1rem, 1.3vw, 1.12rem) !important;
+  line-height: 1.62 !important;
+  margin: 0 0 24px !important;
+  max-width: 540px;
+}
+.tbc-hero-cta-row {
+  order: 3;
+  justify-content: flex-start !important;
+  gap: 12px;
+}
+.tbc-hero-platforms {
+  order: 4;
+  justify-content: flex-start !important;
+  margin-top: 14px;
+}
+.tbc-hero-trust {
+  order: 5;
+  justify-content: flex-start !important;
+  text-align: left;
+  margin-top: 18px;
+}
+.tbc-hero-micro {
+  order: 6;
+  text-align: left;
+  color: var(--tbc-muted);
+}
+
+/* 3. Interactive AI Conversation Preview polish */
+.tbc-hero-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.tbc-phone-aura {
+  background: radial-gradient(circle at 50% 45%, rgba(185, 154, 101, 0.28), rgba(23, 38, 56, 0.14) 52%, transparent 72%) !important;
+}
+.tbc-device-frame {
+  border-color: #172638 !important;
+  background: linear-gradient(160deg, #263b53, #101a28) !important;
+  box-shadow: 0 34px 72px -20px rgba(16, 26, 40, 0.36), 0 0 0 1px rgba(255, 253, 248, 0.16) inset !important;
+}
+.tbc-device-screen {
+  background: var(--tbc-bg) !important;
+}
+.tbc-device-top {
+  background: rgba(255, 253, 248, 0.96) !important;
+  color: var(--tbc-ink) !important;
+  border-bottom: 1px solid var(--tbc-border) !important;
+}
+.tbc-device-status {
+  color: var(--tbc-muted) !important;
+}
+.tbc-device-title {
+  color: var(--tbc-ink) !important;
+}
+.tbc-device-sub {
+  color: var(--tbc-muted) !important;
+}
+.tbc-tone-toggle {
+  background: rgba(23, 38, 56, 0.08) !important;
+  border: 1px solid var(--tbc-border);
+}
+.tbc-tone-opt {
+  color: var(--tbc-ink-soft) !important;
+}
+.tbc-tone-opt.active {
+  background: var(--tbc-ink) !important;
+  color: #fffdf8 !important;
+}
+.tbc-bubble-user {
+  background: linear-gradient(145deg, #263b53, #172638) !important;
+  color: #fffdf8 !important;
+  border-radius: 18px 18px 5px 18px !important;
+  box-shadow: 0 8px 18px -10px rgba(23, 38, 56, 0.45);
+}
+.tbc-bubble-ai {
+  background: var(--tbc-paper) !important;
+  color: var(--tbc-ink) !important;
+  border: 1px solid var(--tbc-border) !important;
+  border-radius: 18px 18px 18px 5px !important;
+  line-height: 1.56 !important;
+  box-shadow: var(--tbc-shadow-sm);
+}
+.tbc-bubble-tag {
+  background: var(--tbc-gold-soft) !important;
+  color: var(--tbc-ink) !important;
+}
+.tbc-bubble-enter {
+  animation: tbcDemoIn 0.24s var(--tbc-ease) both;
+}
+@keyframes tbcDemoIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.tbc-demo-typing {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 5px;
+  padding: 13px 16px !important;
+  min-width: 64px;
+}
+.tbc-demo-typing i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tbc-muted);
+  display: block;
+  animation: tbcDemoDot 1.1s infinite ease-in-out;
+}
+.tbc-demo-typing i:nth-child(2) { animation-delay: 0.14s; }
+.tbc-demo-typing i:nth-child(3) { animation-delay: 0.28s; }
+@keyframes tbcDemoDot {
+  0%, 60%, 100% { opacity: 0.35; transform: translateY(0); }
+  30% { opacity: 1; transform: translateY(-4px); }
+}
+.tbc-device-chip.active {
+  background: var(--tbc-obsidian) !important;
+  color: #fffdf8 !important;
+  border-color: var(--tbc-obsidian) !important;
+}
+
+/* Desktop "Resources" dropdown menu (Articles, Podcast, Questions) */
+.tbc-nav-drop {
+  position: relative;
+}
+.tbc-nav-drop > summary {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--tbc-ink);
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  user-select: none;
+  transition: color 0.16s ease, background-color 0.16s ease;
+}
+.tbc-nav-drop > summary::-webkit-details-marker { display: none; }
+.tbc-nav-drop > summary:hover,
+.tbc-nav-drop[open] > summary {
+  color: var(--tbc-ink);
+  background: var(--tbc-gold-soft);
+}
+.tbc-nav-drop > summary svg {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.18s var(--tbc-ease);
+}
+.tbc-nav-drop[open] > summary svg {
+  transform: rotate(180deg);
+}
+.tbc-nav-drop-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  min-width: 196px;
+  padding: 8px;
+  border-radius: 16px;
+  background: var(--tbc-paper);
+  border: 1px solid var(--tbc-border);
+  box-shadow: var(--tbc-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  z-index: 60;
+}
+.tbc-nav-drop-menu a {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px !important;
+  border-radius: 11px !important;
+  font-size: 0.85rem !important;
+  font-weight: 600;
+  color: var(--tbc-ink) !important;
+}
+.tbc-nav-drop-menu a:hover {
+  background: var(--tbc-bg-soft) !important;
+  color: var(--tbc-obsidian) !important;
+}
+
+/* Responsive breakpoint: collapse desktop center links cleanly at 1180px so 1080–1200px never crowds */
+@media (max-width: 1180px) {
+  .tbc-nav-center { display: none !important; }
+  .tbc-mob-toggle { display: inline-flex !important; }
+}
+@media (max-width: 960px) {
+  .tbc-hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px;
+  }
+  .tbc-hero-copy {
+    text-align: center !important;
+    align-items: center !important;
+    margin: 0 auto !important;
+  }
+  .tbc-hero-cta-row,
+  .tbc-hero-platforms,
+  .tbc-hero-trust {
+    justify-content: center !important;
+  }
+  .tbc-hero-micro {
+    text-align: center;
+  }
+}
+@media (max-width: 640px) {
+  .tbc-nav-inner { padding: 0 14px; height: 60px; }
+  .tbc-brand-sub,
+  .tbc-cmd-btn span,
+  .tbc-cmd-btn kbd,
+  .tbc-nav .tbc-btn-ghost { display: none !important; }
+  .tbc-nav .tbc-btn-gold { padding: 9px 14px; font-size: 0.82rem; min-height: 40px; }
+  .tbc-hero-cta-row { flex-direction: column; width: 100%; max-width: 340px; }
+  .tbc-hero-cta-row > button { width: 100%; min-height: 48px; }
+}
+
+/* ===== Store-grade UX Polish: CTA hierarchy, Phone Journey/Bottom Nav, Quiz Live & Mood Check-in ===== */
+.tbc-hero-cta-row .tbc-btn-dark {
+  background: linear-gradient(145deg, #213650, #132133) !important;
+  color: #fffdf8 !important;
+  border: 1px solid rgba(185, 154, 101, 0.35) !important;
+  box-shadow: 0 14px 30px -12px rgba(23, 38, 56, 0.55), 0 1px 0 rgba(255, 255, 255, 0.14) inset !important;
+  padding: 16px 34px !important;
+  font-size: 1.04rem !important;
+  font-weight: 800 !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+.tbc-hero-cta-row .tbc-btn-dark:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 38px -12px rgba(23, 38, 56, 0.62), 0 0 0 2px rgba(185, 154, 101, 0.28) !important;
+}
+.tbc-hero-cta-row .tbc-btn-ghost {
+  background: transparent !important;
+  color: var(--tbc-ink-soft) !important;
+  border: 1px solid var(--tbc-border) !important;
+  box-shadow: none !important;
+  padding: 14px 22px !important;
+  font-size: 0.92rem !important;
+  font-weight: 650 !important;
+}
+.tbc-hero-cta-row .tbc-btn-ghost:hover {
+  background: rgba(23, 38, 56, 0.04) !important;
+  color: var(--tbc-ink) !important;
+  border-color: rgba(23, 38, 56, 0.24) !important;
+}
+
+/* Demo Phone: Today's Journey mini progress bar + native bottom tab bar */
+.tbc-device-journey {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-top: 10px;
+}
+.tbc-device-journey span {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(23, 38, 56, 0.12);
+}
+.tbc-device-journey span.done {
+  background: linear-gradient(90deg, var(--tbc-gold, #b99a65), #d0b27e);
+}
+.tbc-device-bnav {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 8px 14px 10px;
+  background: rgba(255, 253, 248, 0.96);
+  border-top: 1px solid var(--tbc-border);
+}
+.tbc-db-ico {
+  display: grid;
+  place-items: center;
+  height: 30px;
+  border-radius: 10px;
+  color: var(--tbc-muted);
+}
+.tbc-db-ico svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tbc-db-ico.active {
+  background: var(--tbc-gold-soft, #f1e8d8);
+  color: var(--tbc-ink, #172638);
+}
+
+/* Mini Quiz Live: visual progress bar + emerald/coral states */
+.tbc-quiz-card { padding: 26px !important; }
+.tbc-quiz-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(23, 38, 56, 0.08);
+  overflow: hidden;
+  margin: 2px 0 4px;
+}
+.tbc-quiz-bar > span {
+  display: block;
+  width: 0%;
+  height: 100%;
+  border-radius: 999px;
+  background: #10b981;
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease;
+}
+.tbc-quiz-bar > span[data-state="wrong"] { background: #d97706; }
+.tbc-neo-pill.wrong {
+  background: #fef2f2 !important;
+  border-color: #ef4444 !important;
+  color: #991b1b !important;
+}
+#tbcQuizFeedback[data-state="wrong"] { color: #b45309 !important; }
+#tbcQuizFeedback[data-state="correct"] { color: #059669 !important; }
+
+/* Landing Mood Check-in: larger tactile pills + smooth reply reveal */
+.tbc-mood-tabs { gap: 10px !important; }
+.tbc-mood-btn {
+  min-height: 44px;
+  padding: 10px 16px !important;
+  font-size: 0.88rem !important;
+  border: 1.5px solid rgba(23, 38, 56, 0.14) !important;
+  box-shadow: 0 2px 8px -4px rgba(23, 38, 56, 0.14);
+}
+.tbc-mood-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--tbc-gold, #b99a65) !important;
+}
+.tbc-mood-btn.active {
+  background: var(--tbc-obsidian, #172638) !important;
+  color: #fffdf8 !important;
+  border-color: var(--tbc-obsidian, #172638) !important;
+  box-shadow: 0 0 0 3px rgba(185, 154, 101, 0.25), 0 8px 18px -10px rgba(23, 38, 56, 0.45);
+}
+.tbc-mood-reply {
+  border-radius: 16px !important;
+  padding: 16px 18px !important;
+  border: 1px solid rgba(185, 154, 101, 0.32) !important;
+  transition: background-color 220ms ease, border-color 220ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tbc-quiz-bar > span, .tbc-mood-btn, .tbc-hero-cta-row .tbc-btn-dark { transition: none !important; transform: none !important; }
+}
