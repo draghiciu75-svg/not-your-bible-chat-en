@@ -402,7 +402,7 @@
       ["tbcFaq", 'a[href="#tbcFaq"]']
     ].filter(([id]) => document.getElementById(id));
     const anchor = document.getElementById("nybcStore") || document.getElementById("tbcHero");
-    if (!defs.length || !anchor) return;
+    if (defs.length < 2 || !anchor) return;
     const bar = document.createElement("nav");
     bar.id = "nybcTabs";
     bar.className = "nybc-tabs";
