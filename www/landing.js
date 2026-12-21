@@ -797,7 +797,7 @@
       heroTrust: [
         "3 tones: Self-Irony · Gentle · Counseling",
         "5 free AI chats daily · 0 ads",
-        "Private, guilt-free · Web, iOS & Android"
+        "Web app — add to iPhone & Android home screen"
       ],
       deviceStatus: "Online 24/7 · Live Demo",
       tonePlayful: "😏 Witty",
