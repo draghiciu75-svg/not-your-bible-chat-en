@@ -465,7 +465,7 @@
       hubTitle: "Grow in peace and honesty with every tap",
       hubSub: "Everything you need for a calm 3-minute daily rhythm in one focused, ad-free app.",
       featTitle: "Discover \"Not your bible chat\"’s Top Features",
-      featSub: "Combining the effortless UX of modern Bible Chat apps with the warmth and honesty of a real theologian.",
+      featSub: "A calm, easy daily space with the warmth and honesty of a real theologian.",
       featBridge: "Get answers to your deepest questions →",
       lessonsTitle: "Explore Constantin’s Guides & Reflections",
       lessonsSub: "Short, grounded reading on church-hurt, anxiety, doubt, grief, and real-life boundaries.",

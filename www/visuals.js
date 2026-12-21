@@ -435,7 +435,6 @@
     const nav = document.querySelector(".tbc-nav");
     if (nav) new MutationObserver(syncLabels).observe(nav, { subtree: true, childList: true, characterData: true });
     anchor.insertAdjacentElement("afterend", bar);
-    document.documentElement.classList.add("nybc-tabbed");
 
     const ids = defs.map((d) => d[0]);
     const resolvePanelId = (rawId) => {
@@ -463,11 +462,7 @@
         const targetLeft = Math.max(0, b.offsetLeft - (inner.clientWidth - b.offsetWidth) / 2);
         inner.scrollTo({ left: targetLeft, behavior: REDUCED_MOTION || !scroll ? "auto" : "smooth" });
       }
-      if (scroll) {
-        const navH = (nav && nav.offsetHeight) || 64;
-        const top = bar.getBoundingClientRect().top + window.scrollY - navH;
-        if (window.scrollY > top || changed) window.scrollTo({ top: Math.max(0, top), behavior: REDUCED_MOTION ? "auto" : "smooth" });
-      }
+      if (scroll) document.getElementById(id).scrollIntoView({ behavior: REDUCED_MOTION ? "auto" : "smooth", block: "start" });
       window.dispatchEvent(new Event("scroll"));
       return true;
     }
@@ -493,10 +488,13 @@
     const fromHash = (scroll) => { const panelId = resolvePanelId(location.hash.slice(1)); if (panelId) show(panelId, scroll); };
     window.addEventListener("hashchange", () => fromHash(false));
     show(resolvePanelId(location.hash.slice(1)) || ids[0], false);
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) show(en.target.id, false); });
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    ids.forEach((id) => spy.observe(document.getElementById(id)));
   }
 
   function run() {
-    injectHeroStrip();
     injectStoreStrip();
     initTabs();
     injectFeaturePhotos();

@@ -373,7 +373,7 @@
         ctaTrial: "Start 7-day free trial →"
       },
       faq: {
-        q1: "How is \"Not your bible chat\" different from mainstream Bible Chat apps?",
+        q1: "How is \"Not your bible chat\" different from other Bible apps?",
         a1Html: "\"Not your bible chat\" is crafted directly by <strong>Constantin Ziegler</strong> (M.A. Theology, Friedensau · 20+ years counseling), with real room for doubt, warm humor, zero guilt, and genuine connection to the human community <a href=\"https://draghiciu75-svg.github.io/not-your-church-en/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"Not your church\"</a>.",
         q2: "Can I use the app for free?",
         a2: "Yes! Daily reflection, emotion-based verses, core library, Bible quiz, 60-second breath exercise, private journal, and 5 live AI chats every day are always free — with zero ads.",
@@ -394,7 +394,7 @@
         c1l3: "Features & Bible Quiz",
         c1l4: "Topic Lenses",
         c1l5: "Pro Plans (7-day free trial)",
-        col2: "SEO Guides",
+        col2: "Guides",
         c2l1: "Healing from church-hurt",
         c2l2: "2 a.m. anxiety",
         c2l3: "When God feels silent",

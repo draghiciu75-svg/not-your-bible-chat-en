@@ -451,7 +451,22 @@ dialog.nybc-photo-lightbox img {
 .nybc-tab.is-active { color: #fff; background: var(--tbc-obsidian, #172638); }
 .nybc-tab:focus-visible { outline: 2px solid var(--tbc-gold, #b99a65); outline-offset: 2px; }
 @media (min-width: 900px) { .nybc-tabs-inner { justify-content: center; } }
-html.nybc-tabbed .nybc-panel { display: none; }
-html.nybc-tabbed .nybc-panel.nybc-on { display: block; animation: nybcPanelIn .45s cubic-bezier(.2,.7,.2,1) both; }
 @keyframes nybcPanelIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { html.nybc-tabbed .nybc-panel.nybc-on { animation: none; } }
+@media (prefers-reduced-motion: reduce) { 
+/* All sections are visible; keep anchor targets clear of the two sticky bars. */
+.nybc-panel, #tbcVerses { scroll-margin-top: 124px; }
+
+.nybc-mission { padding: 56px 0 8px; text-align: center; }
+.nybc-mission .tbc-wrap > p { max-width: 640px; margin: 12px auto 0; color: var(--tbc-muted, #637184); line-height: 1.7; }
+.nybc-mission .nybc-mission-kicker { margin: 0 auto 10px; font-weight: 700; color: var(--tbc-ink, #172638); }
+.nybc-verses { text-align: center; }
+.nybc-verse-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 28px; text-align: left; }
+.nybc-verse { display: flex; flex-direction: column; gap: 10px; padding: 22px; border-radius: 20px; background: #fff; border: 1px solid rgba(23,38,56,.1); color: #172638; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.nybc-verse:hover, .nybc-verse:focus-visible { transform: translateY(-3px); box-shadow: 0 18px 36px -22px rgba(23,38,56,.45); }
+.nybc-verse-tag { font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #8a6738; }
+.nybc-verse blockquote { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: 1.08rem; line-height: 1.55; flex: 1; }
+.nybc-verse cite { font-style: normal; font-size: .85rem; color: #637184; }
+.nybc-verse-go { font-weight: 700; font-size: .88rem; }
+.nybc-verse-credit { margin-top: 14px; font-size: .78rem; color: var(--tbc-muted, #637184); }
+.tbc-blog-signoff h3 { color: #fff; }
+.tbc-blog-signoff p { color: rgba(255,255,255,.78); }
