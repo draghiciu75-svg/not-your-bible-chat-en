@@ -1839,6 +1839,10 @@
       if (typeof applyLanguage === "function") applyLanguage(targetLang);
       updateChatSafetyBar();
     }
+    if (rawTopic === "all") {
+      switchTab("explore");
+      return;
+    }
     const key = TOPIC_ALIASES[rawTopic] || rawTopic;
     const chatBtn = document.querySelector('.side-nav-btn[data-tab="chat"], .m-tab-btn[data-tab="chat"]');
     if (chatBtn) chatBtn.click();

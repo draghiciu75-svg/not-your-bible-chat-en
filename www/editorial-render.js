@@ -48,16 +48,31 @@
   const entry = map.get(slug) || list[0];
   if (!entry) return;
 
+  const SLUG_IMAGES = {
+    "church-hurt": "../img/editorial/healing.webp",
+    "anxiety-and-peace": "../img/editorial/ocean.webp",
+    "when-god-seems-silent": "../img/editorial/stars.webp",
+    "doubt-and-faith": "../img/editorial/mountain.webp",
+    "grief-and-loss": "../img/editorial/rain.webp",
+    "forgiveness-and-boundaries": "../img/editorial/sunrise.webp"
+  };
+
   const v = entry[type].en;
   const $ = (id) => document.getElementById(id);
   document.documentElement.lang = "en";
   document.title = v.title + " | Not Your Bible Chat";
-  $("title").textContent = v.title;
-  $("dek").textContent = v.dek;
-  $("kind").textContent = type === "article" ? "Blog" : "Podcast";
-  $("readtime").textContent = type === "article" ? "5 min read" : "Editorial script";
+  if ($("title")) $("title").textContent = v.title;
+  if ($("dek")) $("dek").textContent = v.dek;
+  if ($("crumbTitle")) $("crumbTitle").textContent = v.title;
+  if ($("kind")) $("kind").textContent = type === "article" ? "Blog" : "Podcast";
+  if ($("readtime")) $("readtime").textContent = type === "article" ? "5 min read" : "Editorial script";
   const dateEl = $("pubdate");
   if (dateEl && entry.date) dateEl.textContent = entry.date;
+  const heroImg = $("heroImg");
+  if (heroImg) {
+    heroImg.src = entry.image || SLUG_IMAGES[entry.slug] || "../img/editorial/bible.webp";
+    heroImg.alt = v.title;
+  }
 
   const body = $("bodycopy");
   body.innerHTML = "";
@@ -71,6 +86,7 @@
   if (type === "article") {
     if (Array.isArray(v.refs) && v.refs.length) {
       const h = document.createElement("h2");
+      h.id = "references";
       h.textContent = "References";
       body.appendChild(h);
       const ul = document.createElement("ul");
@@ -86,6 +102,33 @@
       });
       body.appendChild(ul);
     }
+
+    const cta = document.createElement("a");
+    cta.className = "b-app-cta";
+    const topicParam = entry.slug.replace(/-/g, "_");
+    cta.href = "../index.html?app=1&topic=" + encodeURIComponent(topicParam) + "&lang=en";
+    cta.textContent = "Talk this through in Not Your Bible Chat →";
+    body.appendChild(cta);
+
+    // Populate inline Table of Contents from any <h2> headings in the article
+    const tocBox = $("tocBox");
+    const tocList = $("tocList");
+    if (tocBox && tocList) {
+      const headings = [...body.querySelectorAll("h2")];
+      if (headings.length) {
+        tocList.innerHTML = "";
+        headings.forEach((h, idx) => {
+          if (!h.id) h.id = "section-" + (idx + 1);
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = "#" + h.id;
+          a.textContent = h.textContent;
+          li.appendChild(a);
+          tocList.appendChild(li);
+        });
+        tocBox.hidden = false;
+      }
+    }
   } else {
     const p = document.createElement("p");
     p.className = "note";
@@ -94,6 +137,8 @@
   }
 
   document.querySelectorAll("[data-lang]").forEach((a) => { a.hidden = true; });
-  $("back").href = "./";
-  $("back").textContent = type === "article" ? "← Blog" : "← Podcast";
+  if ($("back")) {
+    $("back").href = "./";
+    if (type !== "article") $("back").textContent = "← Podcast";
+  }
 })();

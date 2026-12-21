@@ -1,4 +1,261 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blog | Not Your Bible Chat</title><link rel="stylesheet" href="../brand-tokens.css"><style>*{box-sizing:border-box}body{margin:0;background:#faf9f6;color:#26231f;font-family:'Plus Jakarta Sans',system-ui,sans-serif}.nav{position:sticky;top:0;background:#ffffffed;border-bottom:1px solid #eae5dc}.navin{max-width:1080px;margin:auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}.nav a{color:#28251f;text-decoration:none;font-weight:750}.langs{display:flex;gap:8px}.langs a{font-size:.8rem;border:1px solid #e5dfd4;padding:7px 10px;border-radius:20px}.langs a.active{background:#28251f;color:white}.hero{max-width:900px;margin:45px auto 20px;padding:0 24px}.art{height:190px;border-radius:22px;margin-bottom:28px;background:radial-gradient(circle at 22% 30%,#e9cda6 0 10%,transparent 35%),radial-gradient(circle at 75% 55%,#a7c3c0 0 12%,transparent 38%),linear-gradient(125deg,#243e3a,#987653);position:relative}.art:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff90;border-radius:50%;left:30%;top:-10px;box-shadow:0 0 0 28px #ffffff12,0 0 0 56px #ffffff0c}.eyebrow{text-transform:uppercase;letter-spacing:.16em;color:#9b7848;font-weight:800;font-size:.72rem}.hero h1{font:700 clamp(2.4rem,6vw,4.2rem)/1.08 'Fraunces',Georgia,serif;margin:13px 0}.dek{font-size:1.13rem;line-height:1.75;color:#68635b;max-width:760px}.meta{display:flex;gap:18px;flex-wrap:wrap;color:#777168;font-size:.84rem;margin:20px 0}.content{max-width:760px;margin:auto;padding:10px 24px 80px;font:1.06rem/1.85 'Fraunces',Georgia,serif}.content p{margin:0 0 22px}.content h2{font:700 1.65rem 'Fraunces',Georgia,serif;margin:36px 0 12px}.content a{color:#87612e}.content li{margin:10px 0}.note{padding:18px;border-left:3px solid #b18b56;background:#f1ece3;font:.95rem/1.65 'Plus Jakarta Sans',system-ui,sans-serif}.foot{text-align:center;border-top:1px solid #eae5dc;padding:28px;color:#777}.wrap{max-width:1080px;margin:48px auto;padding:0 24px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{background:white;border:1px solid #e9e3d9;border-radius:18px;overflow:hidden;text-decoration:none;color:inherit}.card .art{height:120px;border-radius:0;margin:0}.card div:last-child{padding:18px}.card h2{font:700 1.2rem 'Fraunces',Georgia,serif}.card p{color:#706a61;line-height:1.6}.card strong{color:#8a6738}@media(max-width:750px){.grid{grid-template-columns:1fr}.art{height:145px}.hero{margin-top:28px}}</style>  <link rel="canonical" href="https://draghiciu75-svg.github.io/not-your-bible-chat-en/blog/" />
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://formspree.io; base-uri 'self'; form-action 'self' https://formspree.io; object-src 'none'" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Blog | Not Your Bible Chat</title>
+  <meta name="description" content="Six articles. Questions without ready-made answers — honest reflections on faith, church hurt, doubt, grief, and boundaries." />
+  <link rel="icon" href="../icon.svg" type="image/svg+xml" />
+  <link rel="canonical" href="https://draghiciu75-svg.github.io/not-your-bible-chat-en/blog/" />
   <link rel="alternate" hreflang="en" href="https://draghiciu75-svg.github.io/not-your-bible-chat-en/blog/" />
   <link rel="alternate" hreflang="x-default" href="https://draghiciu75-svg.github.io/not-your-bible-chat-en/blog/" />
-</head><body><header class="nav"><div class="navin"><a href="../">Not Your Bible Chat</a><nav class="langs"><a href="../podcast/">Podcast</a></nav></div></header><main class="wrap"><div class="eyebrow">Not Your Bible Chat · Editorial</div><h1 id="heading" style="font:700 clamp(2.5rem,6vw,4rem) 'Fraunces',Georgia,serif">Ideas worth your time.</h1><p id="intro" class="dek">Six articles. Questions without ready-made answers.</p><div class="grid" id="grid"></div></main><script src="../editorial-data.js"></script><script>(async()=>{const grid=document.getElementById("grid");let localArts=[],remoteArts=[];try{localArts=JSON.parse(localStorage.getItem("nybc_custom_articles")||"[]")||[]}catch(_){}if(location.protocol.startsWith("http")){try{const r=await fetch("../cloud-content.json?v="+Date.now(),{cache:"no-store"});if(r.ok){const d=await r.json();if(Array.isArray(d.articles))remoteArts=d.articles}}catch(_){}}const seen=new Set(),items=[];[...localArts,...remoteArts].forEach(a=>{if(!a||!a.slug||seen.has(a.slug))return;seen.add(a.slug);items.push({slug:a.slug,title:a.title||a.slug,dek:a.dek||""})});(window.NYBC_EDITORIAL_DATA||[]).forEach(x=>{if(!x||!x.slug||seen.has(x.slug))return;seen.add(x.slug);items.push({slug:x.slug,title:x.article.en.title,dek:x.article.en.dek})});items.forEach(x=>{const a=document.createElement("a");a.className="card";a.href="article.html?slug="+encodeURIComponent(x.slug);const art=document.createElement("div");art.className="art";const b=document.createElement("div"),h=document.createElement("h2"),p=document.createElement("p"),s=document.createElement("strong");h.textContent=x.title;p.textContent=x.dek;s.textContent="Read article →";b.append(h,p,s);a.append(art,b);grid.append(a)})})();</script></body></html>
+  <link rel="stylesheet" href="../brand-tokens.css?v=20261220-r6" />
+  <link rel="stylesheet" href="./blog.css?v=20261221-b1" />
+</head>
+<body>
+  <!-- Sticky Global Header -->
+  <header class="b-header">
+    <div class="b-header-in">
+      <div class="b-top-row">
+        <a class="b-brand" href="../">
+          <img src="../constantin-ziegler.jpg" alt="Not Your Bible Chat" width="28" height="28" />
+          <span>Not Your Bible Chat</span>
+        </a>
+        <div class="b-actions">
+          <button type="button" class="b-search-trigger" id="bSearchOpen" aria-label="Search blog">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <span class="b-search-lbl">Search</span>
+          </button>
+          <a class="b-cta-pill desktop-only" href="../index.html?app=1&amp;lang=en">Get started</a>
+          <button type="button" class="b-menu-btn" id="bMenuBtn" aria-label="Toggle navigation" aria-expanded="false" aria-controls="bSubnav">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="b-subnav" id="bSubnav" aria-label="Primary navigation">
+        <a href="../guides/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+          Guides
+        </a>
+        <a href="./" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+          Blog
+        </a>
+        <a href="../podcast/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line></svg>
+          Podcast
+        </a>
+        <a href="../verses/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+          Verses
+        </a>
+        <a href="../features/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          Features
+        </a>
+        <a href="../faq/">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+          FAQ
+        </a>
+        <a href="../offers.html">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+          Pricing
+        </a>
+        <a href="https://draghiciu75-svg.github.io/not-your-church-en/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg>
+          Not Your Church ↗
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="b-main">
+    <!-- Breadcrumb -->
+    <nav class="b-crumb" aria-label="Breadcrumb">
+      <a href="../">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+        Not Your Bible Chat
+      </a>
+      <span class="sep">/</span>
+      <span class="cur">blog</span>
+    </nav>
+
+    <!-- Page Intro -->
+    <section class="b-hero">
+      <h1 id="heading">Not Your Bible Chat Blog</h1>
+      <p id="intro">Six articles. Questions without ready-made answers.</p>
+    </section>
+
+    <!-- Optional topic filter bar when ?topic=<name> is active -->
+    <div class="b-topic-bar" id="bTopicBar">
+      <span id="bTopicLbl"></span>
+      <a href="./?topic=all">Show all articles</a>
+    </div>
+
+    <!-- 1-Column Horizontal Editorial Feed -->
+    <section class="b-feed" id="bFeed" aria-label="Blog articles"></section>
+
+    <!-- Centered Pagination -->
+    <nav class="b-pager" aria-label="Pagination">
+      <button type="button" class="b-pager-btn" id="bPagePrev" aria-label="Previous page">&lsaquo;</button>
+      <label for="bPageInput">Page</label>
+      <input type="number" id="bPageInput" class="b-pager-input" min="1" value="1" aria-label="Page number" />
+      <span id="bPageTotal">of 1</span>
+      <button type="button" class="b-pager-btn" id="bPageNext" aria-label="Next page">&rsaquo;</button>
+    </nav>
+
+    <!-- Secondary 3-Column Guides Section (existing guides verbatim) -->
+    <section class="b-sec" aria-labelledby="guidesHeading">
+      <div class="b-sec-head">
+        <h2 id="guidesHeading">Explore Constantin’s Guides &amp; Reflections</h2>
+        <a class="b-sec-link" href="../guides/">All Guides →</a>
+      </div>
+
+      <div class="b-guides-grid">
+        <a class="b-guide-card" href="../guides/church-hurt.html">
+          <div class="b-guide-img"><img src="../img/editorial/healing.webp" alt="Healing from church-hurt" loading="lazy" width="320" height="186" /></div>
+          <div class="b-guide-body">
+            <h3>Healing from church-hurt: keeping your soul whole</h3>
+            <p>Why exhaustion with religious institutions is not the failure of your faith.</p>
+          </div>
+          <div class="b-guide-foot"><span>Church-Hurt</span><span>Read guide →</span></div>
+        </a>
+
+        <a class="b-guide-card" href="../guides/anxiety-and-peace.html">
+          <div class="b-guide-img"><img src="../img/editorial/ocean.webp" alt="2 a.m. anxiety: 3 minutes of peace without clichés" loading="lazy" width="320" height="186" /></div>
+          <div class="b-guide-body">
+            <h3>2 a.m. anxiety: 3 minutes of peace without clichés</h3>
+            <p>Guided breathing, Matthew 11:28, and simple steps when your mind won’t stop.</p>
+          </div>
+          <div class="b-guide-foot"><span>Anxiety &amp; Peace</span><span>Read guide →</span></div>
+        </a>
+
+        <a class="b-guide-card" href="../guides/when-god-is-silent.html">
+          <div class="b-guide-img"><img src="../img/editorial/stars.webp" alt="When God feels silent" loading="lazy" width="320" height="186" /></div>
+          <div class="b-guide-body">
+            <h3>When God feels silent: why silence isn’t abandonment</h3>
+            <p>Why heaven sometimes feels on Do Not Disturb and what Scripture says about free faith.</p>
+          </div>
+          <div class="b-guide-foot"><span>Hard Questions</span><span>Read guide →</span></div>
+        </a>
+
+        <a class="b-guide-card" href="../guides/doubt-and-faith.html">
+          <div class="b-guide-img"><img src="../img/editorial/mountain.webp" alt="Doubt is not a sin" loading="lazy" width="320" height="186" /></div>
+          <div class="b-guide-body">
+            <h3>Doubt is not a sin: living honest faith without masks</h3>
+            <p>Why doubt is proof your mind is still working and how biblical figures asked hard questions.</p>
+          </div>
+          <div class="b-guide-foot"><span>Doubt</span><span>Read guide →</span></div>
+        </a>
+
+        <a class="b-guide-card" href="../guides/grief-and-loss.html">
+          <div class="b-guide-img"><img src="../img/editorial/rain.webp" alt="Grief and loss" loading="lazy" width="320" height="186" /></div>
+          <div class="b-guide-body">
+            <h3>Grief and loss: what helps when words run out</h3>
+            <p>Walking through sorrow without painful platitudes and verses that genuinely comfort.</p>
+          </div>
+          <div class="b-guide-foot"><span>Grief &amp; Loss</span><span>Read guide →</span></div>
+        </a>
+
+        <a class="b-guide-card" href="../guides/forgiveness-without-guilt.html">
+          <div class="b-guide-img"><img src="../img/editorial/sunrise.webp" alt="Forgiveness without toxic guilt" loading="lazy" width="320" height="186" /></div>
+          <div class="b-guide-body">
+            <h3>Forgiveness without toxic guilt: grace keeps boundaries</h3>
+            <p>The vital difference between releasing bitterness and welcoming abuse back.</p>
+          </div>
+          <div class="b-guide-foot"><span>Boundaries &amp; Grace</span><span>Read guide →</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Elevated Newsletter Card -->
+    <section class="b-news" aria-labelledby="newsHeading">
+      <h2 id="newsHeading">New articles, straight to your inbox</h2>
+      <p class="b-news-sub">Receive occasional updates when new reflections and guides are published.</p>
+      <form class="b-news-form" id="bNewsForm" novalidate>
+        <input type="email" id="bNewsEmail" name="email" autocomplete="email" placeholder="you@example.com" required aria-label="Email address" />
+        <button type="submit" id="bNewsBtn" disabled>Subscribe</button>
+      </form>
+      <div class="b-news-status" id="bNewsStatus" role="status" aria-live="polite"></div>
+      <p class="b-news-note">Sent via Formspree. Unsubscribe anytime at <a href="mailto:draghiciu75@gmail.com">draghiciu75@gmail.com</a> · <a href="../privacy.html">Privacy Policy</a>.</p>
+    </section>
+  </main>
+
+  <!-- 4-Column Footer -->
+  <footer class="b-footer">
+    <div class="b-footer-in">
+      <div class="b-footer-top">
+        <a class="b-brand" href="../">
+          <img src="../constantin-ziegler.jpg" alt="Not Your Bible Chat" width="28" height="28" />
+          <span>Not Your Bible Chat</span>
+        </a>
+        <a class="b-cta-pill" href="../index.html?app=1&amp;lang=en">Open Free App →</a>
+      </div>
+
+      <div class="b-footer-cols">
+        <div>
+          <h4>Guides</h4>
+          <ul>
+            <li><a href="../guides/church-hurt.html">Healing from church-hurt</a></li>
+            <li><a href="../guides/anxiety-and-peace.html">2 a.m. anxiety &amp; peace</a></li>
+            <li><a href="../guides/when-god-is-silent.html">When God feels silent</a></li>
+            <li><a href="../guides/doubt-and-faith.html">Doubt is not a sin</a></li>
+            <li><a href="../guides/grief-and-loss.html">Grief and loss</a></li>
+            <li><a href="../guides/forgiveness-without-guilt.html">Forgiveness &amp; boundaries</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="./?topic=all">Blog</a></li>
+            <li><a href="../podcast/">Podcast</a></li>
+            <li><a href="../verses/">Bible Verses</a></li>
+            <li><a href="../features/">Features</a></li>
+            <li><a href="../guides/">All Guides</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>App &amp; Info</h4>
+          <ul>
+            <li><a href="../index.html?app=1&amp;lang=en">Open Web App</a></li>
+            <li><a href="../offers.html">Pricing (7-day trial · $50/yr)</a></li>
+            <li><a href="../faq/">FAQ</a></li>
+            <li><a href="../offers.html#ios">iPhone &amp; Android setup</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Community &amp; Legal</h4>
+          <ul>
+            <li><a href="https://draghiciu75-svg.github.io/not-your-church-en/" target="_blank" rel="noopener noreferrer">Not Your Church ↗</a></li>
+            <li><a href="../privacy.html">Privacy Policy</a></li>
+            <li><a href="../terms.html">Terms of Use</a></li>
+            <li><a href="mailto:draghiciu75@gmail.com">draghiciu75@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="b-footer-bot">
+        <span>&copy; 2026 Constantin Daniel Ziegler · Not Your Bible Chat</span>
+        <span>Not psychotherapy or medical care · Crisis: 988 (US/CA) · 112 (EU)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal Dialog -->
+  <div class="b-modal-backdrop" id="bSearchBackdrop" role="dialog" aria-modal="true" aria-label="Search articles">
+    <div class="b-modal">
+      <form class="b-modal-top" id="bSearchForm">
+        <input type="search" id="bSearchInput" placeholder="Search articles..." autocomplete="off" aria-label="Search articles" />
+        <button type="submit" class="b-modal-go">Search</button>
+        <button type="button" class="b-modal-close" id="bSearchClose" aria-label="Close search">&times;</button>
+      </form>
+      <div class="b-modal-results" id="bSearchResults"></div>
+    </div>
+  </div>
+
+  <script src="../editorial-data.js"></script>
+  <script src="./blog.js?v=20261221-b1"></script>
+</body>
+</html>
