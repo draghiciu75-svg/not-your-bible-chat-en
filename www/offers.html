@@ -61,9 +61,9 @@
       font-family: var(--sans);
       color: var(--ink);
       background:
-        radial-gradient(110% 42% at 96% -4%, rgba(217, 164, 65, 0.15), transparent 58%),
-        radial-gradient(100% 45% at 0% 100%, rgba(47, 122, 99, 0.13), transparent 60%),
-        var(--bg);
+        radial-gradient(60% 42% at 92% -4%, rgba(245, 184, 46, 0.14), transparent 58%),
+        radial-gradient(50% 45% at 6% 100%, rgba(15, 23, 42, 0.04), transparent 60%),
+        linear-gradient(180deg, #ffffff 0%, #faf9f6 100%);
       background-attachment: fixed;
       line-height: 1.58;
       -webkit-font-smoothing: antialiased;
@@ -132,8 +132,8 @@
     }
     html.dark .btn-primary { background: linear-gradient(135deg, var(--gold2), var(--gold)); color: var(--on-gold); }
     .btn-gold {
-      background: linear-gradient(135deg, var(--gold2), var(--gold)); color: var(--on-gold);
-      box-shadow: 0 10px 24px -8px rgba(183, 130, 29, 0.5);
+      background: linear-gradient(180deg, #f8c646, #f0b122); color: #111827; font-weight: 800;
+      box-shadow: 0 10px 24px -8px rgba(217, 154, 18, 0.55);
     }
     .btn-ghost { background: var(--paper); color: var(--ink); border-color: var(--line-strong); }
     .btn-ghost:hover { border-color: var(--forest); background: var(--bg2); }
@@ -370,10 +370,13 @@
         </span>
       </a>
       <nav class="nav-links" aria-label="Offers navigation">
-        <a href="#platforms" data-i="navPlat">Android &amp; iPhone</a>
-        <a href="#plans" data-i="navPlans">Offers</a>
+        <a href="./index.html">Home</a>
+        <a href="./verses/">Verses</a>
+        <a href="./features/">Features</a>
+        <a href="./guides/">Guides</a>
+        <a href="#plans" data-i="navPlans">Pricing</a>
         <a href="#compare" data-i="navCompare">Free vs. Pro</a>
-        <a href="#faq" data-i="navFaq">FAQ</a>
+        <a href="./faq/" data-i="navFaq">FAQ</a>
       </nav>
       <div class="nav-right">
         <div class="seg" role="group" aria-label="Language" hidden>

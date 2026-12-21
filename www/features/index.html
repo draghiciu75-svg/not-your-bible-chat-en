@@ -20,41 +20,42 @@
   <link rel="icon" type="image/svg+xml" href="../icon.svg" />
   <link rel="stylesheet" href="../brand-tokens.css?v=20261220-r6" />
   <style>
-    :root { --bg: #f6f2e9; --surface: #ffffff; --ink: #172638; --muted: #637184; --gold: #b99a65; --border: rgba(23,38,56,.1); }
+    :root { --bg: #ffffff; --bg-soft: #faf9f6; --surface: #ffffff; --ink: #0f172a; --muted: #475569; --gold: #f5b82e; --border: rgba(15,23,42,.08); }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Plus Jakarta Sans", -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
-    h1, h2, h3 { font-family: "Fraunces", Georgia, serif; letter-spacing: -0.02em; }
-    .mp-nav { position: sticky; top: 0; z-index: 40; background: rgba(246,242,233,.94); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-    .mp-nav-in { max-width: 1180px; margin: 0 auto; padding: 14px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .mp-brand { display: inline-flex; align-items: center; gap: 10px; font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 1.04rem; color: var(--ink); text-decoration: none; }
-    .mp-brand img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+    body { font-family: "Plus Jakarta Sans", -apple-system, sans-serif; background: linear-gradient(180deg,#ffffff 0%,#faf9f6 100%); color: var(--ink); line-height: 1.68; -webkit-font-smoothing: antialiased; }
+    h1, h2, h3 { font-family: "Fraunces", Georgia, serif; letter-spacing: -0.028em; }
+    .mp-nav { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.92); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); }
+    .mp-nav-in { max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .mp-brand { display: inline-flex; align-items: center; gap: 10px; font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 1.06rem; color: var(--ink); text-decoration: none; }
+    .mp-brand img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
     .mp-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: .92rem; font-weight: 600; }
-    .mp-links a { color: #526173; text-decoration: none; }
+    .mp-links a { color: var(--muted); text-decoration: none; }
     .mp-links a:hover, .mp-links a[aria-current="page"] { color: var(--ink); }
-    .mp-cta { display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 999px; background: var(--ink); color: #fff !important; font-weight: 700; font-size: .88rem; text-decoration: none; }
-    main { max-width: 1080px; margin: 0 auto; padding: 52px 22px 76px; }
-    .hero { text-align: center; max-width: 760px; margin: 0 auto 48px; }
-    .eyebrow { display: inline-block; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8a6738; margin-bottom: 10px; }
-    .hero h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.1; margin-bottom: 12px; }
-    .hero p { color: var(--muted); font-size: 1.05rem; }
-    .stack { display: grid; gap: 26px; }
-    .feat-card { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 26px; padding: 30px; box-shadow: 0 18px 42px -28px rgba(23,38,56,.28); }
-    .feat-card.rev { grid-template-columns: 0.85fr 1.15fr; }
+    .mp-cta { display: inline-flex; align-items: center; padding: 10px 20px; border-radius: 999px; background: linear-gradient(180deg,#f8c646,#f0b122); color: #111827 !important; font-weight: 800; font-size: .88rem; text-decoration: none; box-shadow: 0 8px 20px -10px rgba(217,154,18,.6); }
+    main { max-width: 1120px; margin: 0 auto; padding: 72px 24px 96px; }
+    .hero { text-align: center; max-width: 780px; margin: 0 auto 64px; }
+    .eyebrow { display: inline-block; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #a16207; background: #fef9c3; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(2.25rem, 4.8vw, 3.5rem); line-height: 1.06; margin-bottom: 16px; }
+    .hero p { color: var(--muted); font-size: 1.1rem; }
+    .stack { display: grid; gap: 36px; }
+    .feat-card { display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 40px; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 28px; padding: 40px; box-shadow: 0 20px 52px -34px rgba(15,23,42,.22); }
+    .feat-card.rev { grid-template-columns: 0.88fr 1.12fr; }
     .feat-card.rev .feat-media { order: -1; }
-    .feat-num { display: block; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #8a6738; margin-bottom: 8px; }
-    .feat-card h2 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); line-height: 1.2; margin-bottom: 12px; }
-    .feat-card p { color: #3c4b5d; margin-bottom: 14px; font-size: .98rem; }
-    .feat-card ul { margin: 0 0 20px 18px; color: #3c4b5d; display: grid; gap: 8px; font-size: .95rem; }
-    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 11px 20px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; font-size: .9rem; text-decoration: none; }
-    .btn-gold { background: var(--gold); color: var(--ink); }
-    .feat-media { border-radius: 20px; overflow: hidden; border: 1px solid var(--border); background: #efeae0; }
+    .feat-num { display: block; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #a16207; margin-bottom: 10px; }
+    .feat-card h2 { font-size: clamp(1.6rem, 2.8vw, 2.15rem); line-height: 1.16; margin-bottom: 14px; }
+    .feat-card p { color: #334155; margin-bottom: 16px; font-size: 1rem; }
+    .feat-card ul { margin: 0 0 24px 18px; color: #334155; display: grid; gap: 10px; font-size: .96rem; }
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 12px 24px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; font-size: .92rem; text-decoration: none; transition: transform .18s, box-shadow .18s; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -12px rgba(15,23,42,.4); }
+    .btn-gold { background: linear-gradient(180deg,#f8c646,#f0b122); color: #111827; font-weight: 800; }
+    .feat-media { border-radius: 22px; overflow: hidden; border: 1px solid var(--border); background: #f8fafc; box-shadow: 0 18px 38px -24px rgba(15,23,42,.24); }
     .feat-media img { display: block; width: 100%; height: auto; aspect-ratio: 390 / 480; object-fit: cover; object-position: top; }
-    .bottom-cta { margin-top: 48px; text-align: center; background: var(--ink); color: #fff; border-radius: 26px; padding: 38px 24px; }
-    .bottom-cta h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 10px; }
-    .bottom-cta p { color: rgba(255,255,255,.78); max-width: 560px; margin: 0 auto 22px; }
-    .mp-foot { text-align: center; padding: 34px 22px 48px; border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; }
+    .bottom-cta { margin-top: 64px; text-align: center; background: linear-gradient(145deg,#111827,#1e293b); color: #fff; border-radius: 28px; padding: 52px 28px; box-shadow: 0 28px 60px -32px rgba(15,23,42,.45); }
+    .bottom-cta h2 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); margin-bottom: 12px; }
+    .bottom-cta p { color: rgba(255,255,255,.8); max-width: 580px; margin: 0 auto 26px; font-size: 1.02rem; }
+    .mp-foot { text-align: center; padding: 38px 24px 52px; background: #faf9f6; border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; }
     .mp-foot a { color: var(--ink); font-weight: 600; text-decoration: none; margin: 0 8px; }
-    @media (max-width: 820px) { .feat-card, .feat-card.rev { grid-template-columns: 1fr; padding: 22px; } .feat-card.rev .feat-media { order: 0; } }
+    @media (max-width: 820px) { .feat-card, .feat-card.rev { grid-template-columns: 1fr; padding: 26px; gap: 24px; } .feat-card.rev .feat-media { order: 0; } }
   </style>
 </head>
 <body>
