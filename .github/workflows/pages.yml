@@ -110,7 +110,7 @@ jobs:
           cp -r public/media www/media
           cp public/bible-data.js public/bible-books.js www/
       - name: Upload www artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           name: github-pages
           path: "www"
