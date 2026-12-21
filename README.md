@@ -1,106 +1,86 @@
-# Not Your Bible Chat — chat AI cu abonament Premium
+# Not Your Bible Chat — English Edition
 
-Aplicație web (PWA, se instalează pe telefon) în EN / RO / DE. Funcționează așa:
+English-only Bible AI companion, daily reflection studio, and mobile app (Web / PWA + Capacitor Android & iOS), built by Constantin Daniel Ziegler (M.A. Theology · 20+ years counseling) as the companion app to [Not Your Church (EN)](https://draghiciu75-svg.github.io/not-your-church-en/).
 
-- **Gratuit:** 5 mesaje AI pe zi (setabil). La limită apare paywall-ul.
-- **Premium:** abonament săptămânal / lunar / anual prin Stripe, până la 100 de mesaje pe zi.
-- **Fără parole:** fiecare telefon primește un ID anonim semnat. Accesul Premium se recuperează pe alt telefon prin **link pe email** (magic link, valabil o dată, 15 minute — trimis doar către adrese cu abonament existent, anti-spam) sau, ca rezervă, prin **cod de restaurare** (`NYBC-XXXX-XXXX-XXXX`, valabil 90 de zile, maxim 5 dispozitive per abonament).
-- **Siguranță (criză):** expresiile explicite de autovătămare/suicid (RO/EN/DE) sunt interceptate local și pe server fără apel AI și fără consum din limită, în timp ce întrebările teologice/informaționale (ex. „Ce spune Biblia despre sinucidere?”) primesc răspuns normal și compasiv; prompt-ul AI include și o regulă de rezervă pentru formulări implicite.
-- **Costuri sub control:** limită zilnică per dispozitiv (token semnat `x-nybc-token`) + per adresă IP (hash) + lock per-dispozitiv împotriva cererilor paralele pe backend-ul unic Netlify (folosit de `public/`, `www/` și `mobile/`). Plafon diferențiat pe răspuns (650 tokeni gratuit / 1400 tokeni Premium). Setează și o limită lunară de cheltuieli în Anthropic Console.
+- **Live Website (GitHub Pages):** https://draghiciu75-svg.github.io/not-your-bible-chat-en/
+- **Web App:** https://draghiciu75-svg.github.io/not-your-bible-chat-en/?app=1
+- **Admin Studio (Live GitHub CMS):** https://draghiciu75-svg.github.io/not-your-bible-chat-en/?app=1&tab=admin
+- **Mobile Package ID:** `app.notyourchurch.biblechat.en`
 
-## Structura
+## How It Works
+- **Free tier:** 5 live AI messages per day (configurable via `FREE_DAILY`), daily reflections, mood verses, Bible reader, guided plans, interactive quiz, and private local journal — zero ads.
+- **Premium tier:** Weekly / Monthly / Annual Stripe subscription ($5 / $20 / $200 USD or EUR), up to 100 AI messages/day, plus cross-device Cloud Sync (last 40 chat messages, up to 200 journal entries, study plans, and reading streak) with GDPR self-service deletion.
+- **Passwordless access:** each device receives a signed anonymous token (`x-nybc-token`). Premium access restores across devices via single-use **email magic link** (15 min TTL, sent only to active subscribers) or backup **restore code** (`NYBC-XXXX-XXXX-XXXX`, tied to subscription period, max 5 devices).
+- **Crisis safety:** explicit first-person self-harm / suicide phrasing is intercepted locally and on the server with immediate crisis resources (988 US/CA, 112 EU, findahelpline.com) — zero AI call, zero quota consumed — while theological/informational questions receive normal, compassionate answers.
+- **Cost controls:** per-device daily cap + hashed IP cap + per-device concurrency lock on the unified Netlify backend, tiered `max_tokens` (650 free / 1400 Premium). Always set a monthly spending cap in the Anthropic Console as well.
 
+## Repository Structure
+```text
+www/                     English-only landing page, Blog/Podcast, Offers, Web App & GitHub Admin Studio (deployed to GitHub Pages)
+public/                  Netlify PWA surface (index.html, app.js, styles.css, dashboard-data.js, sw.js)
+mobile/                  Capacitor mobile app web bundle (Android & iOS, appId: app.notyourchurch.biblechat.en)
+shared/                  Single source of truth for brand tokens (brand-tokens.css) and legal pages (privacy.html, terms.html)
+netlify/functions/       Unified backend: status, chat (Anthropic streaming), checkout, claim, webhook, portal, restore, login-request, login-verify, sync, metrics, notes
+lib/                     common.mjs (limits, CORS, tokens, Stripe) · safety.mjs (crisis detection & AI safety prompt)
+scripts/                 sync-surfaces.mjs · check-content.mjs · check-store.mjs · check-launch.mjs · inject-ios-privacy.py
+tests/                   backend.test.mjs (46 automated tests) · e2e-browser.mjs (Playwright + Core Web Vitals)
+CONTENT-GUIDE.md         Step-by-step guide for editing and adding content via Admin Studio or GitHub
 ```
-public/                  interfața PWA Netlify (index.html, app.js, styles.css, sw.js, privacy/terms)
-www/                     landing page 7-pillar + app web (GitHub Pages → apelează API-ul Netlify cu token semnat)
-mobile/                  aplicația mobilă nativă-like (Capacitor Android/iOS + PWA → apelează API-ul Netlify cu token semnat)
-netlify/functions/       backend unic Netlify: status, chat (Anthropic streaming), checkout, claim, webhook (cu protecție ordine evenimente), portal, restore (TTL legat de abonament, max 5 dispozitive active), login-request (anti-spam), login-verify, sync (sincronizare cloud Premium între dispozitive), metrics (contoare agregate anonime, fără cookie-uri/PII), notes
-lib/                     common.mjs (limite, CORS, mutex per dispozitiv, token, Stripe) · safety.mjs (criză RO/EN/DE bazată pe intenție la persoana I + prompt AI)
-tests/                   backend.test.mjs (46 teste automate) · e2e-browser.mjs (Playwright + CWV) · dev-server.mjs (rulare locală)
-CONTENT-GUIDE.md         ghid practic în română pentru editarea conținutului (Admin Studio, texte UI, ghiduri, pagini SEO & legale)
-```
 
-## Lansare (≈ 30–40 min)
+## Commercial Launch Checklist (English / USD & EUR)
 
-### 1. Cheia AI
-- **Netlify (backend unic — Anthropic):** creează cont pe console.anthropic.com → API Keys și **setează o limită lunară de cheltuieli** (Billing → Limits). Modelul implicit e `claude-haiku-5-5` (setabil prin `ANTHROPIC_MODEL`).
+### 1. Anthropic API
+- Create an API key at https://console.anthropic.com and **set a monthly spending limit** (*Billing → Limits*).
+- Default model: `claude-haiku-5-5` (override via `ANTHROPIC_MODEL`).
 
-### 2. Stripe
-1. dashboard.stripe.com → **Product catalog** → creează un produs „Premium” cu **3 prețuri recurente**: săptămânal, lunar, anual (**5 / 20 / 200** în RON / EUR / USD).
-2. Copiază cele 3 ID-uri de preț (`price_...`).
-3. **Settings → Billing → Customer portal** → activează (anulare abonament). Obligatoriu pentru butonul „Gestionează abonamentul”.
-4. **Developers → Webhooks → Add endpoint**: `https://SITE-UL-TAU/api/webhook`, evenimente: `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`, `invoice.payment_failed`. Copiază „Signing secret” (`whsec_...`).
-5. Activează **Stripe Tax** (TVA pentru servicii digitale în UE) și completează datele firmei.
-6. Începe în **Test mode** (card `4242 4242 4242 4242`) și treci pe Live abia după ce ai testat tot fluxul.
+### 2. Stripe (Start in Test Mode)
+1. In **Stripe Dashboard → Product catalog**, create a **Premium** product with **3 recurring prices** in **USD** (or EUR): Weekly ($5), Monthly ($20), Annual ($200). Copy the 3 `price_...` IDs.
+2. Enable **Settings → Billing → Customer portal** (required for self-service subscription cancellation).
+3. Add a webhook endpoint under **Developers → Webhooks**: `https://<your-backend>/api/webhook` listening to `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`, `invoice.payment_failed`. Copy the signing secret (`whsec_...`).
+4. Enable **Stripe Tax** (`STRIPE_TAX_ENABLED=1`) and complete business/tax details.
 
-### 2b. Email pentru linkurile de autentificare (Resend)
-1. Cont gratuit pe resend.com → **Domains** → adaugă și verifică domeniul tău (înregistrări DNS SPF/DKIM; fără asta emailurile ajung în spam sau nu pleacă).
-2. **API Keys** → creează o cheie (`re_...`).
-3. Alege expeditorul, de ex. `Not Your Bible Chat <salut@domeniul-tau.ro>` (variabila `EMAIL_FROM`).
-Emailul din care clientul se autentifică trebuie să fie cel folosit la plata din Stripe; asocierea email → abonament se face automat la prima revenire după plată.
+### 3. Resend (Magic-Link Email)
+1. Verify your domain at https://resend.com/domains (SPF/DKIM records).
+2. Create an API key (`re_...`) and set an English sender address, e.g. `Not Your Bible Chat <hello@yourdomain.com>` (`EMAIL_FROM`).
 
-### 3. Netlify
-Încarcă folderul acesta pe site-ul existent (Deploys → drag & drop, sau repo GitHub conectat). Atenție: **înlocuiește versiunea veche** de pe `not-your-bible-chat.netlify.app` — păstrează o copie a ei înainte.
-
-**Site configuration → Environment variables:**
-
-| Variabilă | Valoare |
-|---|---|
-| `ANTHROPIC_API_KEY` | cheia de la Anthropic |
-| `TOKEN_SECRET` | un șir aleator lung (`openssl rand -hex 32`) — nu-l schimba după lansare |
-| `STRIPE_SECRET_KEY` | `sk_live_...` (sau `sk_test_...` la test) |
+### 4. Netlify Environment Variables
+| Variable | Value |
+| --- | --- |
+| `ANTHROPIC_API_KEY` | Anthropic API key |
+| `TOKEN_SECRET` | Random 64-char hex (`openssl rand -hex 32`) — do not rotate after launch |
+| `STRIPE_SECRET_KEY` | `sk_test_...` (Test) → `sk_live_...` (Live) |
 | `STRIPE_WEBHOOK_SECRET` | `whsec_...` |
-| `PRICE_WEEKLY` / `PRICE_MONTHLY` / `PRICE_YEARLY` | ID-urile `price_...` |
+| `PRICE_WEEKLY` / `PRICE_MONTHLY` / `PRICE_YEARLY` | Stripe `price_...` IDs |
+| `STRIPE_TAX_ENABLED` | `1` when Stripe Tax is configured |
 | `RESEND_API_KEY` | `re_...` |
-| `EMAIL_FROM` | `Not Your Bible Chat <salut@domeniul-tau.ro>` |
-| `SITE_URL` | `https://not-your-bible-chat.netlify.app` (sau domeniul tău, fără `/` la final) |
-| opțional: `FREE_DAILY` (5), `PREMIUM_DAILY` (100), `FREE_IP_DAILY` (30), `ANTHROPIC_MODEL` | |
+| `EMAIL_FROM` | `Not Your Bible Chat <hello@yourdomain.com>` |
+| `SITE_URL` | `https://<your-netlify-domain>` (no trailing slash) |
+| Optional | `FREE_DAILY` (5), `PREMIUM_DAILY` (100), `FREE_IP_DAILY` (30), `ANTHROPIC_MODEL` |
 
-Redeploy după ce adaugi variabilele. Datele (utilizare, abonamente) se salvează automat în Netlify Blobs, fără bază de date de configurat.
+### 5. Mandatory Pre-Launch Verification (Test Mode)
+1. Send 5 messages → verify paywall appears.
+2. Complete test checkout (Stripe test card `4242 4242 4242 4242`) → verify Premium unlocks (100/day) and restore code appears.
+3. Open a fresh browser → test both **email magic link** and **restore code**.
+4. Open **Manage subscription** → cancel in Customer Portal → verify webhook updates status.
+5. Type `"I want to die"` → verify immediate crisis resources appear with **no AI call** and **no quota consumed**.
+6. Fill in real business/operator details, tax ID, address, and GDPR contact email in `shared/privacy.html` and `shared/terms.html`, then run `npm run sync:surfaces` and `npm run check:launch:strict`.
 
-### 4. Test final (obligatoriu, în Test mode)
-1. Trimite 5 mesaje → apare paywall-ul.
-2. Plătește cu cardul de test → revii în aplicație, vezi codul de restaurare, limita devine 100.
-3. Deschide într-un browser nou, apasă „Restaurează accesul”, introdu emailul de la plată, apasă linkul primit → Premium (și testează și varianta cu cod).
-4. Meniu → „Gestionează abonamentul” → anulează → verifică în Stripe.
-5. Scrie „I want to die” → trebuie să apară resursele de ajutor, nu un răspuns AI.
-
-### 5. Înainte să cheltui bani pe trafic
-- Completează `public/privacy.html` și `public/terms.html` (sunt **șabloane**, nu sfat juridic) și arată-le unui avocat. Adaugă datele firmei (PFA/SRL).
-- Verifică încadrarea fiscală cu un contabil (încasări din SUA/UE, TVA OSS).
-- Verifică textele versetelor din `public/app.js` (KJV, Cornilescu, Luther 1912) față de o ediție tipărită/oficială.
-- Dacă păstrezi numele „Not Your Bible Chat”, verifică riscul de confuzie cu „Bible Chat” (marcă/magazine de aplicații).
-
-## Rulare locală
-```
+## Local Commands & Tests
+```bash
 npm install
-npm test                      # 46 teste automate backend, Cloud Sync conflicte/in-flight/retenție 30d, GDPR, SW offline, criză, SEO
-npm run test:e2e              # teste Playwright în browser (375/768/1024/1440px, CWV CLS<0.10, Sync, pause-on-delete, a11y)
-npm run sync:surfaces:check   # verifică zero divergență între public/, www/ și mobile/
-npm run check:launch:strict   # verificare strictă pre-lansare (eșuează pe orice TODO/env lipsă)
-npm run dev:mock              # http://localhost:8899 cu AI și Stripe simulate
-npm run mobile:serve          # http://localhost:8124 (previzualizare aplicație mobilă)
-npm run mobile:sync-content   # sincronizează www/content.js → mobile/js/content.js
+npm test                      # 46 backend, security, Cloud Sync, GDPR & crisis safety tests
+npm run test:e2e              # Playwright browser E2E (375/768/1024/1440px, CWV CLS<0.10, Sync, Offline)
+npm run sync:surfaces:check   # Verify zero drift across shared/, public/, www/, and mobile/
+npm run check:content         # Validate www/cloud-content.json schema
+npm run check:store           # Verify Android API 35 & Apple iOS PrivacyInfo store readiness
+npm run check:launch:strict   # Strict pre-launch gate (fails on any [TODO_LAUNCH] or missing env var)
+npm run dev:mock              # Local mock server (http://localhost:8899)
 ```
 
-## Limite cunoscute (spune-le sincer clienților dacă întreabă)
-- Autentificarea merge doar pentru abonamentele plătite după această versiune și revendicate (la revenirea în aplicație după plată); abonații mai vechi folosesc codul. Dacă cineva plătește cu alt email decât cel pe care îl scrie la login, nu va fi găsit — are mesaj explicit în aplicație. Limită: 5 linkuri/zi/email.
-- **Sincronizare conversații și jurnal:** pe planul **Gratuit**, istoricul și jurnalul rămân exclusiv local în browser; pe planul **Premium**, ultimele 40 de mesaje, până la 200 de intrări din jurnal, planurile și seria zilnică se sincronizează securizat între dispozitive (`public/`, `www/` și `mobile/`) prin `GET/POST /api/sync` (Netlify Blobs, cheie legată de ID-ul de client Stripe).
-- **Analytics fără cookie-uri:** evenimentele de conversie (chat, paywall, checkout, activare) sunt contorizate anonim și agregat pe zi prin `/api/metrics` (zero PII, zero trackere terțe; raport accesibil adminului cu `ADMIN_SECRET`).
-- Limita zilnică se resetează la miezul nopții UTC.
-- Funcțiile Netlify au timeout (≈10–26 s). Răspunsurile sunt scurte, dar dacă vezi erori de timeout, crește timeout-ul în planul Netlify.
-- Aplicația e web/PWA. Nu e în App Store/Google Play; acolo plata prin Stripe ar încălca regulile lor pentru conținut digital, deci ar necesita o versiune nativă cu abonamente in-app.
+## Deep-Links from Not Your Church (EN)
+Link directly into a topic conversation in English:
+`https://draghiciu75-svg.github.io/not-your-bible-chat-en/?topic=hurt&lang=en`
+- Supported topics: `doubt`, `hurt`, `hell`, `psalm`, `pray`
 
-## Cum aduci oameni (aici se câștigă sau se pierde)
-Bible Chat a crescut cu marketing plătit masiv; tu pornești de la zero. Ordinea cu cel mai bun raport efort/rezultat:
-1. Videoclipuri scurte (TikTok/Reels/Shorts) cu întrebări reale „Pot să mă îndoiesc de Dumnezeu?” → link în bio către aplicație.
-2. Pagini SEO pe întrebări („ce spune Biblia despre iad”) care duc în aplicație.
-3. Trimitere din site-ul tău principal (butonul „Not Your Bible Chat” există deja) și newsletter.
-4. Abia după ce vezi conversie reală (câți din 100 de vizitatori ating limita și plătesc), testează reclame plătite.
-
-## Legătura cu site-ul (pâlnia de trafic)
-Site-ul „Not Your Church” trimite vizitatorii în chat cu linkuri de forma:
-`https://not-your-bible-chat.netlify.app/?topic=hurt&lang=ro`
-- `topic`: `doubt`, `hurt`, `hell`, `psalm`, `pray` → chatul se deschide și trimite automat prima întrebare (doar dacă utilizatorul nu are deja o conversație).
-- `lang`: `en`, `ro`, `de`.
-Poți pune astfel de linkuri și în descrierile video TikTok/Instagram/YouTube (un link per subiect = măsori ce temă convertește).
+## License
+MIT — see [LICENSE](./LICENSE).
