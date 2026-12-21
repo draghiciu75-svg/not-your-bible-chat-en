@@ -4,51 +4,51 @@
 :root,
 html[data-theme="light"] {
   color-scheme: light;
-  --bg: var(--nybc-bg, #f6f2e9);
-  --bg-alt: var(--nybc-bg-alt, #eee8dd);
-  --surface: var(--nybc-surface, #fffdf8);
-  --ink: var(--nybc-ink, #172638);
-  --ink-soft: var(--nybc-ink-soft, #34465b);
-  --muted: var(--nybc-muted, #637184);
-  --accent: var(--nybc-brass, #b99a65);
-  --accent-hover: var(--nybc-brass-hover, #a88750);
-  --accent-soft: var(--nybc-brass-soft, #f1e8d8);
-  --sage: #8a7047;
-  --sage-soft: var(--nybc-brass-soft, #f1e8d8);
-  --cta-bg: var(--nybc-navy, #172638);
-  --cta-hover: var(--nybc-navy-2, #263b53);
+  --bg: var(--nybc-bg, #ffffff);
+  --bg-alt: var(--nybc-bg-warm, #f9f7f3);
+  --surface: var(--nybc-surface, #ffffff);
+  --ink: var(--nybc-ink, #030712);
+  --ink-soft: var(--nybc-ink-soft, #4b5563);
+  --muted: var(--nybc-muted, #6b7280);
+  --accent: var(--nybc-amber, #fbbf24);
+  --accent-hover: var(--nybc-amber-hover, #facc15);
+  --accent-soft: var(--nybc-amber-100, #fef3c7);
+  --sage: var(--nybc-orange, #fe9202);
+  --sage-soft: var(--nybc-amber-100, #fef3c7);
+  --cta-bg: var(--nybc-ink, #030712);
+  --cta-hover: var(--nybc-navy-2, #111827);
   --cta-ink: #ffffff;
-  --danger: var(--nybc-danger, #a94336);
-  --line: var(--nybc-line, #e5ded2);
-  --radius: 24px;
+  --danger: var(--nybc-danger, #dc2626);
+  --line: var(--nybc-line, #f0eee4);
+  --radius: 16px;
   --serif: var(--nybc-serif, "Fraunces", Georgia, "Times New Roman", serif);
   --sans: var(--nybc-sans, "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
   --motion-fast: 160ms;
   --motion-mid: 280ms;
-  --shadow-soft: var(--nybc-shadow-sm, 0 12px 36px rgba(23, 38, 56, 0.07));
-  --shadow-card: var(--nybc-shadow-lg, 0 22px 60px rgba(23, 38, 56, 0.12));
-  --glow: 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+  --shadow-soft: var(--nybc-shadow-sm, 0 2px 10px rgba(3, 7, 18, 0.04));
+  --shadow-card: var(--nybc-shadow-lg, 0 24px 56px -18px rgba(3, 7, 18, 0.16));
+  --glow: 0 0 0 1px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: var(--nybc-dark-bg, #101a28);
-    --bg-alt: var(--nybc-dark-bg-alt, #172638);
-    --surface: var(--nybc-dark-surface, #1d2c40);
-    --ink: var(--nybc-dark-ink, #f5f0e7);
-    --ink-soft: var(--nybc-dark-ink-soft, #dce3eb);
-    --muted: var(--nybc-dark-muted, #a9b5c3);
-    --accent: var(--nybc-dark-brass, #d0b27e);
-    --accent-hover: var(--nybc-dark-brass-hover, #e0c493);
-    --accent-soft: var(--nybc-dark-brass-soft, #352f27);
-    --sage: var(--nybc-dark-brass, #d0b27e);
-    --sage-soft: var(--nybc-dark-brass-soft, #352f27);
-    --cta-bg: var(--nybc-dark-brass, #d0b27e);
-    --cta-hover: var(--nybc-dark-brass-hover, #e0c493);
-    --cta-ink: var(--nybc-navy, #172638);
-    --danger: var(--nybc-dark-danger, #ef8878);
-    --line: var(--nybc-dark-line, #35445a);
+    --bg: var(--nybc-dark-bg, #030712);
+    --bg-alt: var(--nybc-dark-bg-alt, #0b1120);
+    --surface: var(--nybc-dark-surface, #111827);
+    --ink: var(--nybc-dark-ink, #f9fafb);
+    --ink-soft: var(--nybc-dark-ink-soft, #d1d5db);
+    --muted: var(--nybc-dark-muted, #9ca3af);
+    --accent: var(--nybc-dark-brass, #fbbf24);
+    --accent-hover: var(--nybc-dark-brass-hover, #facc15);
+    --accent-soft: var(--nybc-dark-brass-soft, rgba(251, 191, 36, 0.16));
+    --sage: var(--nybc-dark-brass, #fbbf24);
+    --sage-soft: var(--nybc-dark-brass-soft, rgba(251, 191, 36, 0.16));
+    --cta-bg: var(--nybc-dark-brass, #fbbf24);
+    --cta-hover: var(--nybc-dark-brass-hover, #facc15);
+    --cta-ink: var(--nybc-ink, #030712);
+    --danger: var(--nybc-dark-danger, #f87171);
+    --line: var(--nybc-dark-line, #1f2937);
     --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.28);
     --shadow-card: 0 20px 54px rgba(0, 0, 0, 0.45);
   }
@@ -56,22 +56,22 @@ html[data-theme="light"] {
 
 html[data-theme="dark"] {
   color-scheme: dark;
-  --bg: var(--nybc-dark-bg, #101a28);
-  --bg-alt: var(--nybc-dark-bg-alt, #172638);
-  --surface: var(--nybc-dark-surface, #1d2c40);
-  --ink: var(--nybc-dark-ink, #f5f0e7);
-  --ink-soft: var(--nybc-dark-ink-soft, #dce3eb);
-  --muted: var(--nybc-dark-muted, #a9b5c3);
-  --accent: var(--nybc-dark-brass, #d0b27e);
-  --accent-hover: var(--nybc-dark-brass-hover, #e0c493);
-  --accent-soft: var(--nybc-dark-brass-soft, #352f27);
-  --sage: var(--nybc-dark-brass, #d0b27e);
-  --sage-soft: var(--nybc-dark-brass-soft, #352f27);
-  --cta-bg: var(--nybc-dark-brass, #d0b27e);
-  --cta-hover: var(--nybc-dark-brass-hover, #e0c493);
-  --cta-ink: var(--nybc-navy, #172638);
-  --danger: var(--nybc-dark-danger, #ef8878);
-  --line: var(--nybc-dark-line, #35445a);
+  --bg: var(--nybc-dark-bg, #030712);
+  --bg-alt: var(--nybc-dark-bg-alt, #0b1120);
+  --surface: var(--nybc-dark-surface, #111827);
+  --ink: var(--nybc-dark-ink, #f9fafb);
+  --ink-soft: var(--nybc-dark-ink-soft, #d1d5db);
+  --muted: var(--nybc-dark-muted, #9ca3af);
+  --accent: var(--nybc-dark-brass, #fbbf24);
+  --accent-hover: var(--nybc-dark-brass-hover, #facc15);
+  --accent-soft: var(--nybc-dark-brass-soft, rgba(251, 191, 36, 0.16));
+  --sage: var(--nybc-dark-brass, #fbbf24);
+  --sage-soft: var(--nybc-dark-brass-soft, rgba(251, 191, 36, 0.16));
+  --cta-bg: var(--nybc-dark-brass, #fbbf24);
+  --cta-hover: var(--nybc-dark-brass-hover, #facc15);
+  --cta-ink: var(--nybc-ink, #030712);
+  --danger: var(--nybc-dark-danger, #f87171);
+  --line: var(--nybc-dark-line, #1f2937);
   --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.28);
   --shadow-card: 0 20px 54px rgba(0, 0, 0, 0.45);
 }

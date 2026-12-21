@@ -10,10 +10,13 @@
 .bible-pager .btn { flex: 1; }
 .bible-verse { opacity: 0; transform: translateY(14px); transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
 .bible-verse.in { opacity: 1; transform: none; }
-.bible-ref { display: inline-block; font-size: 0.78rem; font-weight: 700; color: var(--sage); background: var(--sage-soft); padding: 2px 9px; border-radius: 999px; }
-.bible-text { display: block; font-family: var(--font-serif); font-size: 1.18rem; line-height: 1.5; margin: 10px 0 14px; quotes: "“" "”"; }
-.bible-comment { background: var(--sage-soft); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
-.bible-label { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sage); margin: 0 0 8px; }
+.bible-ref { display: inline-block; font-size: 0.78rem; font-weight: 800; color: #b45309; background: var(--gold-soft, #fef3c7); padding: 3px 10px; border-radius: 999px; letter-spacing: 0.03em; }
+.bible-text { display: block; font-family: var(--font-serif); font-size: 1.18rem; line-height: 1.54; margin: 10px 0 14px; quotes: "“" "”"; color: var(--ink); }
+.bible-comment { background: var(--surface, #f9f7f3); border: 1px solid var(--border, #f0eee4); border-left: 3px solid var(--gold, #fbbf24); border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; }
+.bible-label { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--coral, #fe9202); margin: 0 0 8px; }
+html.dark .bible-ref { color: #fde68a; background: rgba(251, 191, 36, 0.18); }
+html.dark .bible-comment { background: var(--surface-warm, #1f2937); border-color: var(--border); border-left-color: var(--gold, #fbbf24); }
+html.dark .bible-label { color: #fbbf24; }
 .bible-comment-body { margin: 0; white-space: pre-wrap; line-height: 1.65; font-size: 0.95rem; }
 .bible-comment-body + .bible-comment-body { margin-top: 10px; }
 .bible-comment-body + .bible-bubble, .bible-bubble + .bible-comment-body, .bible-comment-body + .bible-gallery, .bible-bubble + .bible-gallery { margin-top: 12px; }

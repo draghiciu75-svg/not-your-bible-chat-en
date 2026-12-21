@@ -66,36 +66,44 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="../brand-tokens.css?v=20261220-r6" />
+  <link rel="stylesheet" href="../brand-tokens.css?v=20261221-tbc1" />
   <style>
-    :root { --bg: #ffffff; --surface: #ffffff; --ink: #0f172a; --muted: #475569; --gold: #f5b82e; --border: rgba(15,23,42,.08); }
+    :root { --bg: #ffffff; --surface: #ffffff; --ink: #030712; --fg: #4b5563; --muted: #6b7280; --gold: #fbbf24; --gold-hover: #facc15; --orange: #fe9202; --border: #f0eee4; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: "Plus Jakarta Sans", -apple-system, sans-serif; background: linear-gradient(180deg,#ffffff 0%,#faf9f6 100%); color: var(--ink); line-height: 1.68; -webkit-font-smoothing: antialiased; }
-    h1, h2 { font-family: "Fraunces", Georgia, serif; letter-spacing: -0.028em; }
-    .mp-nav { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,.92); backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); }
+    body { font-family: "Plus Jakarta Sans", -apple-system, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.68; -webkit-font-smoothing: antialiased; }
+    h1, h2 { font-family: "Plus Jakarta Sans", -apple-system, sans-serif; font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
+    .mp-nav { position: sticky; top: 0; z-index: 40; background: #ffffff; border-bottom: 1px solid var(--border); }
     .mp-nav-in { max-width: 1180px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .mp-brand { display: inline-flex; align-items: center; gap: 10px; font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 1.06rem; color: var(--ink); text-decoration: none; }
-    .mp-brand img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
-    .mp-links { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; font-size: .92rem; font-weight: 600; }
-    .mp-links a { color: var(--muted); text-decoration: none; }
-    .mp-links a:hover, .mp-links a[aria-current="page"] { color: var(--ink); }
-    .mp-cta { display: inline-flex; align-items: center; padding: 10px 20px; border-radius: 999px; background: linear-gradient(180deg,#f8c646,#f0b122); color: #111827 !important; font-weight: 800; font-size: .88rem; text-decoration: none; box-shadow: 0 8px 20px -10px rgba(217,154,18,.6); }
-    main { max-width: 840px; margin: 0 auto; padding: 72px 24px 96px; }
+    .mp-brand { display: inline-flex; align-items: center; gap: 10px; font-family: "Plus Jakarta Sans", -apple-system, sans-serif; font-weight: 800; letter-spacing: -0.025em; font-size: 1.04rem; color: var(--ink); text-decoration: none; }
+    .mp-brand img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; border: 1px solid var(--border); }
+    .mp-links { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; font-size: .9rem; font-weight: 600; }
+    .mp-links a { color: var(--fg); text-decoration: none; transition: color .15s; }
+    .mp-links a:hover { color: var(--ink); }
+    .mp-links a[aria-current="page"] { color: var(--orange); }
+    .mp-cta { display: inline-flex; align-items: center; padding: 9px 18px; border-radius: 8px; background: var(--gold); color: #030712 !important; font-weight: 700; font-size: .88rem; text-decoration: none; transition: background .15s, transform .15s; }
+    .mp-cta:hover { background: var(--gold-hover); transform: translateY(-1px); }
+    main { max-width: 840px; margin: 0 auto; padding: 64px 24px 96px; }
     .hero { text-align: center; margin-bottom: 44px; }
-    .eyebrow { display: inline-block; font-size: .74rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: #a16207; background: #fef9c3; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
-    .hero h1 { font-size: clamp(2.2rem, 4.6vw, 3.3rem); line-height: 1.06; margin-bottom: 14px; }
-    .hero p { color: var(--muted); font-size: 1.06rem; }
-    .faq-list { display: grid; gap: 14px; }
-    .faq-list details { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 22px 26px; box-shadow: 0 10px 28px -24px rgba(15,23,42,.2); }
-    .faq-list summary { font-family: "Fraunces", Georgia, serif; font-size: 1.18rem; font-weight: 600; cursor: pointer; }
-    .faq-list p { margin-top: 12px; color: #334155; font-size: .98rem; }
-    .faq-list a { color: var(--ink); font-weight: 600; }
-    .news-card { margin-top: 56px; background: linear-gradient(145deg,#111827,#1e293b); color: #fff; border-radius: 28px; padding: 44px 28px; text-align: center; box-shadow: 0 28px 60px -32px rgba(15,23,42,.45); }
-    .news-card h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 12px; }
-    .news-card p { color: rgba(255,255,255,.8); max-width: 540px; margin: 0 auto 24px; }
-    .btn-gold { display: inline-flex; align-items: center; padding: 13px 26px; border-radius: 999px; background: linear-gradient(180deg,#f8c646,#f0b122); color: #111827; font-weight: 800; font-size: .96rem; text-decoration: none; }
-    .mp-foot { text-align: center; padding: 38px 24px 52px; background: #faf9f6; border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; }
-    .mp-foot a { color: var(--ink); font-weight: 600; text-decoration: none; margin: 0 8px; }
+    .eyebrow { display: inline-block; font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: #b45309; background: #fef3c7; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(2.25rem, 5vw, 3.45rem); line-height: 1.06; letter-spacing: -0.04em; margin-bottom: 14px; }
+    .hero p { color: var(--fg); font-size: 1.06rem; font-weight: 500; }
+    .faq-list { display: grid; gap: 0; border-top: 1px solid var(--border); }
+    .faq-list details { background: #ffffff; border-bottom: 1px solid var(--border); padding: 22px 4px; }
+    .faq-list summary { font-family: "Plus Jakarta Sans", -apple-system, sans-serif; font-size: 1.12rem; font-weight: 700; letter-spacing: -0.015em; color: var(--ink); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 14px; transition: color .15s; }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary:hover { color: var(--orange); }
+    .faq-list summary::after { content: "+"; font-size: 1.3rem; font-weight: 700; color: var(--orange); flex: none; }
+    .faq-list details[open] summary::after { content: "−"; }
+    .faq-list p { margin-top: 12px; color: var(--fg); font-size: .98rem; line-height: 1.65; }
+    .faq-list a { color: var(--orange); font-weight: 700; }
+    .news-card { margin-top: 56px; background: #ffffff; color: var(--ink); border: 1px solid var(--border); border-radius: 16px; padding: 44px 28px; text-align: center; box-shadow: 0 20px 45px -18px rgba(3,7,18,.08); }
+    .news-card h2 { font-size: clamp(1.55rem, 3vw, 2.1rem); margin-bottom: 10px; color: var(--ink); }
+    .news-card p { color: var(--muted); max-width: 540px; margin: 0 auto 24px; }
+    .btn-gold { display: inline-flex; align-items: center; padding: 13px 26px; border-radius: 10px; background: var(--gold); color: #030712; font-weight: 700; font-size: .95rem; text-decoration: none; transition: background .15s, transform .15s; }
+    .btn-gold:hover { background: var(--gold-hover); transform: translateY(-1.5px); }
+    .mp-foot { text-align: center; padding: 38px 24px 52px; background: #ffffff; border-top: 1px solid var(--border); color: var(--muted); font-size: .88rem; }
+    .mp-foot a { color: var(--fg); font-weight: 600; text-decoration: none; margin: 0 8px; }
+    .mp-foot a:hover { color: var(--ink); }
   </style>
 </head>
 <body>

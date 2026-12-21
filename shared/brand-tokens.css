@@ -2,7 +2,8 @@
    NOT YOUR BIBLE CHAT — SINGLE SOURCE OF TRUTH BRAND TOKENS
    Canonical source: shared/brand-tokens.css
    Synced automatically to public/, www/, and mobile/ via `npm run sync:surfaces`.
-   Palette: Warm Ivory (#f6f2e9) · Deep Navy (#172638) · Muted Brass (#b99a65)
+   Palette: Pure White (#FFFFFF) · Warm Light (#F9F7F3) · Warm Stone (#F0EEE4)
+            Deep Ink (#030712) · Amber Gold (#FBBF24) · Accent Orange (#FE9202)
    ========================================================================== */
 
 @font-face{font-family:"Fraunces";font-style:normal;font-weight:100 900;font-display:swap;src:url(__FONT_BASE__/fraunces-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
@@ -16,59 +17,72 @@
 @font-face{font-family:"Plus Jakarta Fallback";src:local("Arial"),local("Helvetica Neue"),local("Helvetica");size-adjust:101%;ascent-override:97%;descent-override:25%;line-gap-override:0%}
 
 :root {
-  /* Light foundation */
-  --nybc-bg: #f6f2e9;
-  --nybc-bg-warm: #fbf8f2;
-  --nybc-bg-alt: #eee8dd;
-  --nybc-surface: #fffdf8;
-  --nybc-surface-2: #f5efe5;
-  --nybc-ink: #172638;
-  --nybc-ink-soft: #34465b;
-  --nybc-muted: #637184;
-  --nybc-subtle: #7d8794;
-  --nybc-navy: #172638;
-  --nybc-navy-2: #263b53;
-  --nybc-navy-deep: #101a28;
-  --nybc-slate: #526c82;
-  --nybc-brass: #b99a65;
-  --nybc-brass-hover: #a88750;
-  --nybc-brass-2: #d0b27e;
-  --nybc-brass-bright: #c9ad7d;
-  --nybc-brass-soft: #f1e8d8;
-  --nybc-sage: #718b7b;
-  --nybc-sage-soft: #e6ece7;
-  --nybc-terracotta: #a96f52;
-  --nybc-danger: #a94336;
-  --nybc-line: #e5ded2;
-  --nybc-border: rgba(23, 38, 56, 0.11);
-  --nybc-border-strong: rgba(23, 38, 56, 0.20);
+  /* Light foundation (thebiblechat.com crisp editorial precision) */
+  --nybc-bg: #ffffff;
+  --nybc-bg-warm: #f9f7f3;
+  --nybc-bg-alt: #f0eee4;
+  --nybc-surface: #ffffff;
+  --nybc-surface-2: #f9f7f3;
+  --nybc-ink: #030712;
+  --nybc-ink-soft: #4b5563;
+  --nybc-muted: #6b7280;
+  --nybc-subtle: #888888;
+  --nybc-navy: #030712;
+  --nybc-navy-2: #111827;
+  --nybc-navy-deep: #030712;
+  --nybc-slate: #4b5563;
+  --nybc-brass: #fbbf24;
+  --nybc-brass-hover: #facc15;
+  --nybc-brass-2: #facc15;
+  --nybc-brass-bright: #facc15;
+  --nybc-brass-soft: #fef3c7;
+  --nybc-amber: #fbbf24;
+  --nybc-amber-hover: #facc15;
+  --nybc-orange: #fe9202;
+  --nybc-orange-soft: #fff7ed;
+  --nybc-taupe: #bcac8b;
+  --nybc-cyan-100: #cffafe;
+  --nybc-amber-100: #fef3c7;
+  --nybc-sage: #0f766e;
+  --nybc-sage-soft: #ecfeff;
+  --nybc-terracotta: #fe9202;
+  --nybc-danger: #dc2626;
+  --nybc-line: #f0eee4;
+  --nybc-border: #f0eee4;
+  --nybc-border-strong: #d1d5db;
 
-  /* Dark foundation */
-  --nybc-dark-bg: #101a28;
-  --nybc-dark-bg-alt: #172638;
-  --nybc-dark-surface: #1d2c40;
-  --nybc-dark-surface-2: #24354a;
-  --nybc-dark-ink: #f5f0e7;
-  --nybc-dark-ink-soft: #dce3eb;
-  --nybc-dark-muted: #a9b5c3;
-  --nybc-dark-brass: #d0b27e;
-  --nybc-dark-brass-hover: #e0c493;
-  --nybc-dark-brass-soft: #352f27;
-  --nybc-dark-line: #35445a;
-  --nybc-dark-border: rgba(255, 255, 255, 0.10);
-  --nybc-dark-danger: #ef8878;
+  /* Signature pastel showcase gradients */
+  --nybc-grad-band: linear-gradient(90deg, #cffafe 0%, #fef3c7 100%);
+  --nybc-grad-cta: linear-gradient(135deg, #cffafe 0%, #fef3c7 100%);
+  --nybc-grad-pillar: linear-gradient(180deg, rgba(251, 191, 36, 0.16) 0%, rgba(255, 255, 255, 0) 100%);
+
+  /* Dark foundation (crisp obsidian high-contrast) */
+  --nybc-dark-bg: #030712;
+  --nybc-dark-bg-alt: #0b1120;
+  --nybc-dark-surface: #111827;
+  --nybc-dark-surface-2: #1f2937;
+  --nybc-dark-ink: #f9fafb;
+  --nybc-dark-ink-soft: #d1d5db;
+  --nybc-dark-muted: #9ca3af;
+  --nybc-dark-brass: #fbbf24;
+  --nybc-dark-brass-hover: #facc15;
+  --nybc-dark-brass-soft: rgba(251, 191, 36, 0.16);
+  --nybc-dark-line: #1f2937;
+  --nybc-dark-border: rgba(255, 255, 255, 0.12);
+  --nybc-dark-danger: #f87171;
 
   /* Typography & rhythm */
-  --nybc-serif: "Fraunces", "Fraunces Fallback", Georgia, "Times New Roman", serif;
+  --nybc-display: "Plus Jakarta Sans", "Plus Jakarta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --nybc-sans: "Plus Jakarta Sans", "Plus Jakarta Fallback", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --nybc-serif: "Fraunces", "Fraunces Fallback", Georgia, "Times New Roman", serif;
   --nybc-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --nybc-shadow-sm: 0 2px 10px rgba(23, 38, 56, 0.05);
-  --nybc-shadow-md: 0 14px 36px -12px rgba(23, 38, 56, 0.14), 0 2px 8px rgba(23, 38, 56, 0.04);
-  --nybc-shadow-lg: 0 28px 64px -18px rgba(16, 26, 40, 0.28);
+  --nybc-shadow-sm: 0 2px 10px rgba(3, 7, 18, 0.04);
+  --nybc-shadow-md: 0 12px 30px -12px rgba(3, 7, 18, 0.10), 0 2px 6px rgba(3, 7, 18, 0.04);
+  --nybc-shadow-lg: 0 24px 56px -18px rgba(3, 7, 18, 0.18);
 }
 
 /* Global keyboard accessibility focus ring across all surfaces */
 :where(a, button, summary, input, textarea, select, [tabindex]):focus-visible {
-  outline: 2.5px solid var(--nybc-brass, #b99a65);
+  outline: 2.5px solid var(--nybc-orange, #fe9202);
   outline-offset: 2px;
 }
