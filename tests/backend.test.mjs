@@ -989,23 +989,43 @@ test("metrics: contorizare anonimă agregată (POST public allowlist, GET protej
   }
 });
 
-test("SEO întrebări biblice (36 pagini RO/EN/DE): hreflang, FAQPage JSON-LD, CSP & descriere curată", async () => {
+test("SEO English Edition: 12 EN questions + 6 static EN guides + hreflang en/x-default + single H1", async () => {
   const fs = await import("node:fs");
   const { fileURLToPath } = await import("node:url");
-  let checked = 0;
-  for (const l of ["ro", "en", "de"]) {
-    for (let i = 1; i <= 12; i++) {
-      const f = `q${String(i).padStart(2, "0")}.html`;
-      const html = fs.readFileSync(fileURLToPath(new URL(`../www/questions/${l}/${f}`, import.meta.url)), "utf8");
-      assert.match(html, /Content-Security-Policy/, `Lipsește CSP în ${l}/${f}`);
-      assert.match(html, /hreflang="ro"/, `Lipsește hreflang ro în ${l}/${f}`);
-      assert.match(html, /hreflang="en"/, `Lipsește hreflang en în ${l}/${f}`);
-      assert.match(html, /hreflang="de"/, `Lipsește hreflang de în ${l}/${f}`);
-      assert.match(html, /"@type":"FAQPage"/, `Lipsește FAQPage JSON-LD în ${l}/${f}`);
-      checked++;
-    }
+  const wwwIdx = fs.readFileSync(fileURLToPath(new URL("../www/index.html", import.meta.url)), "utf8");
+  assert.match(wwwIdx, /hreflang="en"/);
+  assert.match(wwwIdx, /hreflang="x-default"/);
+  assert.equal((wwwIdx.match(/<h1\b/gi) || []).length, 1, "www/index.html should have a single H1");
+
+  let checkedQ = 0;
+  for (let i = 1; i <= 12; i++) {
+    const f = `q${String(i).padStart(2, "0")}.html`;
+    const html = fs.readFileSync(fileURLToPath(new URL(`../www/questions/en/${f}`, import.meta.url)), "utf8");
+    assert.match(html, /Content-Security-Policy/, `Missing CSP in en/${f}`);
+    assert.match(html, /hreflang="en"/, `Missing hreflang en in en/${f}`);
+    assert.match(html, /hreflang="x-default"/, `Missing hreflang x-default in en/${f}`);
+    assert.match(html, /"@type":"FAQPage"/, `Missing FAQPage JSON-LD in en/${f}`);
+    checkedQ++;
   }
-  assert.equal(checked, 36);
+  assert.equal(checkedQ, 12);
+
+  const guideSlugs = [
+    "church-hurt",
+    "anxiety-and-peace",
+    "when-god-is-silent",
+    "doubt-and-faith",
+    "forgiveness-without-guilt",
+    "grief-and-loss"
+  ];
+  for (const slug of guideSlugs) {
+    const html = fs.readFileSync(fileURLToPath(new URL(`../www/guides/${slug}.html`, import.meta.url)), "utf8");
+    assert.match(html, /<html lang="en">/);
+    assert.match(html, /hreflang="en"/);
+    assert.match(html, /hreflang="x-default"/);
+    assert.match(html, /"@type":"Article"/);
+    assert.match(html, /"@type":"FAQPage"/);
+    assert.match(html, /Content-Security-Policy/);
+  }
 });
 
 test("Stage 2 Redesign & Single Source of Truth: shared brand-tokens, single-row navbar, self-hosted fonts & mobile portal", async () => {
