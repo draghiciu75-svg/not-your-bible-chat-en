@@ -398,7 +398,7 @@
 
   let adminPassword = store.get("nybc_admin_pass", "");
   let adminUnlocked = false;
-  let adminBackend = "netlify"; // "netlify" | "github"
+  let adminBackend = "github"; // "github" | "netlify"
   const GH_REPO = "draghiciu75-svg/not-your-bible-chat-en";
   const GH_CONTENT_PATH = "www/cloud-content.json";
   let adminConfig = { aiInstructions: "", paymentLinks: { ronUrl: "", eurUrl: "", usdUrl: "" }, supporterCodes: [] };
@@ -700,15 +700,16 @@
   async function verifyAdminPass(pass, silent = false) {
     if (!pass || !canUseRemoteApi()) return false;
 
-    // Mode A: GitHub Fine-Grained Token (for GitHub Pages zero-cost CMS!)
-    if (/^(ghp_|github_pat_)/i.test(pass)) {
+    // Mode A: GitHub Token (Fine-Grained github_pat_ or Classic ghp_ — zero-cost GitHub Pages CMS)
+    const isGitHubToken = /^(ghp_|github_pat_)/i.test(pass);
+    if (isGitHubToken || location.hostname.endsWith("github.io")) {
       try {
         const res = await fetch(`https://api.github.com/repos/${GH_REPO}`, {
           headers: { Authorization: `Bearer ${pass}`, Accept: "application/vnd.github+json" }
         });
         if (res.ok) {
           const repo = await res.json();
-          if (repo?.permissions?.push) {
+          if (repo?.permissions?.push || repo?.permissions?.admin) {
             adminBackend = "github";
             adminPassword = pass;
             adminUnlocked = true;
@@ -725,11 +726,27 @@
             }
             return true;
           }
+          adminUnlocked = false;
+          updateAdminUI();
+          if (!silent) {
+            byId("adminStatus").className = "status-note error";
+            byId("adminStatus").textContent = "GitHub Token lacks write permission — set Repository permissions → Contents: Read and write for not-your-bible-chat-en.";
+          }
+          return false;
         }
       } catch (_) {}
+      if (isGitHubToken || location.hostname.endsWith("github.io")) {
+        adminUnlocked = false;
+        updateAdminUI();
+        if (!silent) {
+          byId("adminStatus").className = "status-note error";
+          byId("adminStatus").textContent = "Invalid GitHub Token — paste a token starting with github_pat_ or ghp_ with Contents: Read and write for not-your-bible-chat-en.";
+        }
+        return false;
+      }
     }
 
-    // Mode B: Netlify Admin Password (/api/notes)
+    // Mode B: Custom backend Admin Password (/api/notes, only when not on github.io)
     try {
       const res = await fetch("/api/notes", {
         method: "POST",
