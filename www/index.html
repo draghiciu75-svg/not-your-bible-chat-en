@@ -167,15 +167,15 @@
         </div>
 
         <nav class="tbc-nav-links tbc-nav-center" aria-label="Primary sections">
+          <a href="#tbcVerses"><span>Verses</span></a>
           <a href="#tbcFeatures"><span data-t="nav.features">Features</span></a>
-          <a href="#tbcLenses"><span data-t="nav.lenses">Topic Lenses</span></a>
-          <a href="#tbcLessons"><span data-t="nav.lessons">Guides</span></a>
+          <a href="./guides/"><span data-t="nav.lessons">Guides</span></a>
           <details class="tbc-nav-drop" id="tbcResourcesDrop">
             <summary><span id="tbcResourcesLbl">Resources</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
             <div class="tbc-nav-drop-menu" role="menu">
-              <a href="./articles/" role="menuitem" data-blog-nav>Articles</a>
+              <a href="./blog/" role="menuitem">Blog</a>
+              <a href="./articles/" role="menuitem">Questions &amp; Articles</a>
               <a href="./podcast/" role="menuitem">Podcast</a>
-              <a href="#tbcQuestions" role="menuitem" data-questions-nav>Questions</a>
             </div>
           </details>
           <a href="#tbcPricing"><span data-t="nav.pricing">Pricing</span></a>
@@ -192,7 +192,6 @@
             <span id="tbcCmdBtnLbl">Search</span>
             <kbd>⌘K</kbd>
           </button>
-          <button type="button" class="tbc-btn-ghost" data-enter-app id="tbc_navOpenApp">Open App</button>
           <button type="button" class="tbc-btn-gold" data-open-onboarding id="tbc_navCta">Get started</button>
           <button type="button" class="tbc-mob-toggle" id="tbcMobToggle" aria-expanded="false" aria-controls="tbcMobDrawer" aria-label="Menu">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
@@ -205,18 +204,17 @@
       </div>
 
       <div class="tbc-mob-drawer" id="tbcMobDrawer">
+        <a href="#tbcVerses">Verses</a>
         <a href="#tbcFeatures" data-t="nav.features">Features</a>
-        <a href="#tbcLenses" data-t="nav.lenses">Topic Lenses</a>
-        <a href="#tbcLessons" data-t="nav.lessons">Guides</a>
+        <a href="./guides/" data-t="nav.lessons">Guides</a>
         <a href="./offers.html">iOS &amp; Android · Plans</a>
-        <a href="./articles/" data-blog-nav>Articles</a>
+        <a href="./blog/">Blog</a>
+        <a href="./articles/">Questions &amp; Articles</a>
         <a href="./podcast/">Podcast</a>
-        <a href="#tbcQuestions" data-questions-nav>Questions</a>
         <a href="#tbcPricing" data-t="nav.pricing">Pricing</a>
         <a href="#tbcFaq" data-t="nav.faq">FAQ</a>
         <a href="https://draghiciu75-svg.github.io/not-your-church-en/">← "Not your church"</a>
         <div class="tbc-mob-drawer-actions">
-          <button type="button" class="tbc-btn-ghost" data-enter-app id="tbc_mobOpenApp">Open App</button>
           <button type="button" class="tbc-btn-gold" data-open-onboarding id="tbc_mobCta">Get started</button>
         </div>
       </div>
@@ -245,7 +243,6 @@
 
             <div class="tbc-hero-cta-row">
               <button type="button" class="tbc-btn-dark" data-open-onboarding id="tbc_heroCta">Get started →</button>
-              <button type="button" class="tbc-btn-ghost" data-enter-app id="tbc_heroSecondary">Open Chat directly ↗</button>
             </div>
 
             <div class="tbc-hero-platforms" aria-label="iOS, Android & Offers">
@@ -514,132 +511,6 @@
       </div>
     </section>
 
-    <!-- 4. INTERACTIVE THEMATIC LENSES (OBSIDIAN CONTRAST EXPERIENCE) -->
-    <section class="tbc-lenses-band" id="tbcLenses">
-      <div class="tbc-wrap">
-        <div class="tbc-sec-head" style="margin-bottom:32px;">
-          <span class="tbc-eyebrow" id="tbc_lensEyebrow">Real-Life Topics</span>
-          <h2 class="tbc-h2" id="tbc_lensTitle">Explore any topic through <span class="accent">honest, guilt-free lenses</span></h2>
-          <p class="tbc-sub" id="tbc_lensSub">Pick a topic lens, read its anchor verse, and step straight into an honest conversation.</p>
-        </div>
-
-        <div class="tbc-lens-tabs" id="tbcLensTabs" role="tablist"></div>
-
-        <div class="tbc-lens-stage">
-          <div class="tbc-lens-verse-card">
-            <div>
-              <div style="font-size:0.72rem;font-weight:800;color:#fbbf24;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:12px;" id="tbcLensBadge">"Not your bible chat" · Active Lens</div>
-              <div id="tbcLensVerse" class="tbc-lens-verse-text"></div>
-            </div>
-            <button type="button" class="tbc-btn-gold" style="width:100%;padding:13px 18px;" data-open-onboarding data-t="lensPhoneCta">Open topic in Chat →</button>
-          </div>
-
-          <div class="tbc-lens-bubbles" id="tbcLensBubbles"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. EDITORIAL LIBRARY (FILTERABLE 6-GUIDE GRID + COMPACT COMMUNITY Q&A & VIDEO) -->
-    <section class="tbc-sec tbc-sec-warm" id="tbcLessons">
-      <div class="tbc-wrap">
-        <div class="tbc-sec-head" style="margin-bottom:28px;">
-          <span class="tbc-eyebrow" id="tbc_libEyebrow">Editorial Library</span>
-          <h2 class="tbc-h2" id="tbc_lessonsTitle">Explore Constantin’s Guides &amp; Reflections</h2>
-          <p class="tbc-sub" id="tbc_lessonsSub">Short, grounded reading on church-hurt, anxiety, doubt, grief, and real-life boundaries.</p>
-        </div>
-
-        <div class="tbc-lib-filters" id="tbcLibFilters" role="tablist" aria-label="Library categories"></div>
-        <div class="tbc-lib-grid" id="tbcCarouselGrid"></div>
-
-        <div style="text-align:center;margin-top:26px;">
-          <button type="button" class="tbc-btn-gold" data-enter-app data-jump-tab="explore" id="tbc_lessonsBtn">Explore Full Library</button>
-        </div>
-
-        <!-- Compact Founder Video + Expandable Popular Community Q&A -->
-        <div class="tbc-story-split" id="tbcQa">
-          <div class="tbc-video-card">
-            <span class="tbc-eyebrow" style="margin-bottom:10px;" id="tbc_videoTag">Why this app exists</span>
-            <h3 style="font-family:var(--font-serif);font-size:1.3rem;margin:0 0 8px;" id="tbc_missionTitle">Our mission — zero theatrics</h3>
-            <p style="font-size:0.88rem;color:var(--tbc-muted);margin:0 0 14px;line-height:1.55;" id="tbc_missionSub">For people still searching for meaning and truth — without rigid sermons.</p>
-            <img class="tbc-mission-cover" src="og-cover.jpg" alt="Not your bible chat" width="1200" height="630" loading="lazy" decoding="async" />
-          </div>
-
-          <div>
-            <h3 style="font-family:var(--font-serif);font-size:1.45rem;margin:0 0 6px;" id="tbc_qaTitle">Top Questions from our Community</h3>
-            <p style="font-size:0.9rem;color:var(--tbc-muted);margin:0 0 16px;" id="tbc_qaSub">Straight answers to the questions traditional institutions politely dodge.</p>
-            <div class="tbc-qa-compact">
-              <details class="tbc-qa-acc" open>
-                <summary data-t="qa.q1">Can you love Jesus and still be exhausted by church?</summary>
-                <p data-t="qa.a1">Yes. Questioning a rigid system or a guilt-driven culture does not mean you abandoned truth, compassion, or meaning.</p>
-                <a href="./guides/church-hurt.html" class="tbc-read-more" data-t="qa.readMore">Read more →</a>
-              </details>
-              <details class="tbc-qa-acc">
-                <summary data-t="qa.q2">Why does God sometimes feel like He’s on “Do Not Disturb”?</summary>
-                <p data-t="qa.a2">If proof were as coercive as gravity, faith would become a reflex of fear rather than a free relationship.</p>
-                <a href="./guides/when-god-is-silent.html" class="tbc-read-more" data-t="qa.readMore">Read more →</a>
-              </details>
-              <details class="tbc-qa-acc">
-                <summary data-t="qa.q3">Is doubt a sin, or proof that my mind still works?</summary>
-                <p data-t="qa.a3">From Thomas to the Psalms, Scripture keeps the unfiltered cries of people asking hard questions. Honest doubt isn’t a defect.</p>
-                <a href="./guides/doubt-and-faith.html" class="tbc-read-more" data-t="qa.readMore">Read more →</a>
-              </details>
-              <details class="tbc-qa-acc">
-                <summary data-t="qa.q4">If I forgive someone, do I have to accept abuse again?</summary>
-                <p data-t="qa.a4">No. Forgiveness frees your heart from bitterness, while healthy boundaries and accountability remain essential.</p>
-                <a href="./guides/forgiveness-without-guilt.html" class="tbc-read-more" data-t="qa.readMore">Read more →</a>
-              </details>
-              <details class="tbc-qa-acc">
-                <summary data-t="qa.q5">What do I do when anxiety hits at 2 a.m.?</summary>
-                <p data-t="qa.a5">You don’t need clichés — you need to slow your breath for 60 seconds, put down tomorrow’s weight, and read one grounding word.</p>
-                <a href="./guides/anxiety-and-peace.html" class="tbc-read-more" data-t="qa.readMore">Read more →</a>
-              </details>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-
-    <!-- 6. BLOG HUB: PROJECT UPDATES, APP GUIDES & REFLECTIONS -->
-    <section class="tbc-sec tbc-blog-hub" id="tbcBlog">
-      <div class="tbc-wrap">
-        <div class="tbc-sec-head tbc-reveal">
-          <span class="tbc-eyebrow" id="tbc_blogEyebrow">The “Not your bible chat” Blog</span>
-          <h2 class="tbc-h2" id="tbc_blogTitle">Updates, practical guides, and ideas for an honest spiritual life</h2>
-          <p class="tbc-sub" id="tbc_blogSub">Notes from behind the project, app walkthroughs, and reflections on the questions that follow us through everyday life. No ready-made sermons. Room for curiosity.</p>
-        </div>
-        <div class="tbc-blog-filters" id="tbcBlogFilters" aria-label="Blog categories"></div>
-        <div class="tbc-blog-grid" id="tbcBlogGrid" aria-live="polite"></div>
-        <div class="tbc-blog-signoff">
-          <div>
-            <span class="tbc-eyebrow" id="tbc_blogCtaEyebrow">Stay in the conversation</span>
-            <h3 id="tbc_blogCtaTitle">Good ideas, without inbox noise.</h3>
-            <p id="tbc_blogCtaSub">Get short reflections and project updates. Unsubscribe whenever you like.</p>
-          </div>
-          <a class="tbc-btn-gold" href="#tbcNewsEmail" id="tbc_blogCtaLink">Join the newsletter →</a>
-        </div>
-      </div>
-    </section>
-
- 
-    <!-- COMMUNITY QUESTIONS -->
-    <section class="tbc-sec tbc-questions-hub" id="tbcQuestions">
-      <div class="tbc-wrap">
-        <div class="tbc-sec-head">
-          <span class="tbc-eyebrow" id="tbc_questionsEyebrow">Community questions</span>
-          <h2 class="tbc-h2" id="tbc_questionsTitle">Honest questions. Answers that leave room to think.</h2>
-          <p class="tbc-sub" id="tbc_questionsSub">Some questions do not have simple answers. We begin with honesty, context, and different perspectives—not imposed certainty.</p>
-        </div>
-        <div class="tbc-questions-tools">
-          <label class="tbc-questions-search"><span class="tbc-sr-only" id="tbc_questionsSearchLabel">Search a question</span><input id="tbcQuestionsSearch" type="search" placeholder="Search by keyword…" autocomplete="off"></label>
-          <div class="tbc-questions-filters" id="tbcQuestionsFilters" aria-label="Question categories"></div>
-        </div>
-        <div class="tbc-questions-count" id="tbcQuestionsCount" aria-live="polite"></div>
-        <div class="tbc-questions-list" id="tbcQuestionsList"></div>
-        <div class="tbc-questions-cta"><div><span class="tbc-eyebrow" id="tbc_questionsCtaEyebrow">Have a question?</span><h3 id="tbc_questionsCtaTitle">You do not need to phrase it perfectly.</h3><p id="tbc_questionsCtaSub">Open a conversation and explore it at your own pace.</p></div><a class="tbc-btn-gold" href="?app=1" id="tbc_questionsCtaLink">Ask your question →</a></div>
-      </div>
-    </section>
-
     <!-- 8. COMMERCIAL PRICING COMPARISON (FREE STRIP + 3 CLEAR TIERS WITH RECOMMENDED ANNUAL) -->
     <section class="tbc-sec" id="tbcPricing">
       <div class="tbc-wrap">
@@ -778,14 +649,12 @@
 
         <div style="margin-top:52px;">
           <div class="tbc-news-card">
-            <h2 class="tbc-h2" id="tbc_newsTitle">Get one honest 2-minute reflection by email</h2>
-            <p class="tbc-sub" id="tbc_newsSub">Free, zero spam. Includes our 7-day guide to guilt-free peace.</p>
-            <form class="tbc-news-form" id="tbcNewsForm" novalidate>
-              <input type="email" id="tbcNewsEmail" required placeholder="you@example.com" aria-label="Email" />
-              <button type="submit" class="tbc-btn-gold" id="tbc_newsBtn">✉ Subscribe</button>
-            </form>
-            <div id="tbcNewsStatus" style="font-size:0.84rem;font-weight:700;min-height:1.2em;margin-top:8px;"></div>
-            <p id="tbc_newsNote" style="font-size:0.78rem;color:#94a3b8;margin-top:4px;">*Unsubscribe anytime in 1 click.</p>
+            <h2 class="tbc-h2" id="tbc_newsTitle">Read Constantin’s reflections on Substack</h2>
+            <p class="tbc-sub" id="tbc_newsSub">Honest notes on faith, doubt, and everyday peace — delivered via Substack. Free, zero spam.</p>
+            <div style="margin-top:18px;">
+              <a class="tbc-btn-gold" href="https://dandraghiciu.substack.com/" target="_blank" rel="noopener noreferrer" id="tbc_newsBtn">Subscribe on Substack ↗</a>
+            </div>
+            <p id="tbc_newsNote" style="font-size:0.78rem;color:#94a3b8;margin-top:12px;">*Unsubscribe anytime in 1 click on Substack.</p>
           </div>
         </div>
       </div>
@@ -818,7 +687,7 @@
               <li><a href="./?start=1" data-t="footer.c1l1">Get started free (Onboarding)</a></li>
               <li><a href="./?app=1" data-t="footer.c1l2">Open app</a></li>
               <li><a href="#tbcFeatures" data-t="footer.c1l3">Features &amp; Bible Quiz</a></li>
-              <li><a href="#tbcLenses" data-t="footer.c1l4">Topic Lenses</a></li>
+              <li><a href="#tbcVerses" data-t="footer.c1l4">Verses by Moment</a></li>
               <li><a href="./offers.html">iOS &amp; Android · Plans</a></li>
               <li><a href="#tbcPricing" data-t="footer.c1l5">Pro Plans (7-day free trial)</a></li>
             </ul>
@@ -1124,7 +993,7 @@
           <div class="card card-cream" id="directContactCard">
             <span class="eyebrow" id="contactCardEyebrow">DIRECT CONTACT · PERSONAL REPLY</span>
             <h2 id="contactCardTitle" style="font-size:1.35rem;margin:6px 0 4px;">Send a message directly to Constantin</h2>
-            <p id="contactCardSub" style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">For a free 20-min intro call, a small Zoom circle, a 1-on-1 conversation, or a free scholarship code.</p>
+            <p id="contactCardSub" style="color:var(--muted);font-size:0.88rem;margin-bottom:14px;">For a free 15-min intro call, a small Zoom circle, a 1-on-1 conversation, or a free scholarship code.</p>
             <form id="directContactForm" novalidate>
               <input type="checkbox" name="botcheck" id="directContactBotcheck" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
               <div class="grid-2">
@@ -1140,7 +1009,7 @@
               <div class="field">
                 <label for="directContactTopic" id="contactLblTopic">What would you like to talk about?</label>
                 <select id="directContactTopic" name="topic">
-                  <option value="Free 20-min intro call" id="contactOptIntro">Free 20-min intro call</option>
+                  <option value="Free 15-min intro call" id="contactOptIntro">Free 15-min intro call</option>
                   <option value="Small Zoom Circle" id="contactOptCircle">Small Zoom circle (8–12 people)</option>
                   <option value="One-on-One Conversation" id="contactOptOneOnOne">Private 1-on-1 conversation</option>
                   <option value="Free Scholarship Code" id="contactOptScholarship">Free supporter scholarship code</option>
@@ -1858,12 +1727,12 @@
     </div>
   </div>
 
-  <script src="./content.js?v=20261221-m8"></script>
+  <script src="./content.js?v=20261221-v3"></script>
   <script src="./editorial-data.js?v=20261221-m7"></script>
   <script src="./app.js?v=20261221-m9"></script>
   <script type="module" src="./bible.js?v=20261220-b2"></script>
-  <script src="./landing-i18n.js?v=20261221-v2"></script>
-  <script src="./landing.js?v=20261221-v2"></script>
-  <script src="./visuals.js?v=20261221-v2" defer></script>
+  <script src="./landing-i18n.js?v=20261221-v3"></script>
+  <script src="./landing.js?v=20261221-v3"></script>
+  <script src="./visuals.js?v=20261221-v3" defer></script>
 </body>
 </html>

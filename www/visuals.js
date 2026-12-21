@@ -356,7 +356,7 @@
     sec.dataset.wired = "1";
     const track = sec.querySelector(".nybc-store-track");
     if (!track) return;
-    const open = () => { const b = document.querySelector("#tbcHero [data-enter-app]"); if (b) b.click(); };
+    const open = () => { const b = document.querySelector("#tbcHero [data-open-onboarding], #tbcHero [data-enter-app]"); if (b) b.click(); };
     let down = false, sx = 0, sl = 0, moved = 0;
     track.addEventListener("pointerdown", (e) => { down = true; moved = 0; sx = e.clientX; sl = track.scrollLeft; });
     window.addEventListener("pointerup", () => { down = false; });
@@ -392,6 +392,7 @@
   function initTabs() {
     if (document.getElementById("nybcTabs")) return;
     const defs = [
+      ["tbcVerses", 'a[href="#tbcVerses"]'],
       ["tbcFeatures", 'a[href="#tbcFeatures"]'],
       ["tbcLenses", 'a[href="#tbcLenses"]'],
       ["tbcLessons", 'a[href="#tbcLessons"]'],

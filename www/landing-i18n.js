@@ -385,14 +385,14 @@
         a5: "No. \"Not your bible chat\" offers spiritual reflection, biblical context, and daily guidance — not medical diagnosis or psychotherapy. In an acute crisis, please call emergency services immediately: 988 (US/Canada), 112 (EU), or 0800 111 0 111 (Germany)."
       },
       newsPh: "your.email@example.com",
-      newsBtnIcon: "✉ Subscribe",
+      newsBtnIcon: "Subscribe on Substack ↗",
       footer: {
         tagline: "3-minute daily reflections, emotion-based verses, and 24/7 Bible chat without sermons — created by Constantin Ziegler (M.A. Theology · 20+ years experience).",
         col1: "App",
         c1l1: "Get started free (Onboarding)",
         c1l2: "Open app",
         c1l3: "Features & Bible Quiz",
-        c1l4: "Topic Lenses",
+        c1l4: "Verses by Moment",
         c1l5: "Pro Plans (7-day free trial)",
         col2: "Guides",
         c2l1: "Healing from church-hurt",
