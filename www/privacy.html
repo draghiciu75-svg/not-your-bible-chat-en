@@ -129,18 +129,14 @@
     <span class="eyebrow">Not Your Bible Chat · GDPR &amp; Privacy</span>
     <h1>Privacy Policy</h1>
     <p class="meta">
-      <strong>Last updated:</strong> 2026-12-20 ·
-      <strong>Controller:</strong> Constantin Daniel Ziegler (“Not your church”) ·
-      [TODO_LAUNCH: LEGAL ENTITY NAME, TAX/COMPANY ID, REGISTERED ADDRESS, CONTACT EMAIL]
+      <strong>Last updated:</strong> 2026-12-21 ·
+      <strong>Controller:</strong> Constantin Daniel Ziegler (individual operator / natural person, Romania, EU; “Not your church”) ·
+      <strong>Contact:</strong> <a href="mailto:draghiciu75@gmail.com">draghiciu75@gmail.com</a>
     </p>
 
     <div class="nav">
       <a href="./terms.html">Terms of Use</a>
       <a href="./">← Back to app</a>
-    </div>
-
-    <div class="notice">
-      <strong>Pre-launch notice:</strong> This single source document applies identically across Web, PWA, and Mobile. Before activating public subscriptions, complete all <code>[TODO_LAUNCH: ...]</code> fields in <code>shared/privacy.html</code> (then run <code>npm run sync:surfaces</code>) and review with a GDPR specialist.
     </div>
 
     <!-- ==================== ENGLISH ==================== -->
@@ -149,41 +145,50 @@
 
       <h3>1. Data Controller &amp; GDPR Contact</h3>
       <p>
-        <strong>Not Your Bible Chat</strong> is an AI Bible companion operated by <strong>Constantin Daniel Ziegler (“Not your church”)</strong>.
-        Data Controller: <strong>[TODO_LAUNCH: LEGAL ENTITY NAME, TAX/COMPANY ID, REGISTERED ADDRESS]</strong>,
-        GDPR &amp; support contact: <strong>[TODO_LAUNCH: CONTACT EMAIL]</strong> ·
-        <a href="https://draghiciu75-svg.github.io/not-your-church/" target="_blank" rel="noopener noreferrer">“Not your church” (Official Website)</a>.
+        <strong>Not Your Bible Chat</strong> is an educational Bible reflection and companion app operated by <strong>Constantin Daniel Ziegler</strong> (individual operator / natural person, Romania, EU; “Not your church”).
+        GDPR &amp; support contact: <a href="mailto:draghiciu75@gmail.com"><strong>draghiciu75@gmail.com</strong></a> ·
+        <a href="https://draghiciu75-svg.github.io/not-your-church-en/" target="_blank" rel="noopener noreferrer">“Not your church” (Official English Website)</a>.
+        As an individual operator, no residential postal address is published online.
       </p>
 
-      <h3>2. Free Plan vs. Premium Cloud Sync</h3>
+      <h3>2. Current Live Mode: 100% Free &amp; Local-Only (No Active Payments or Cloud Sync)</h3>
       <ul>
-        <li><strong>Free Plan (Local-Only):</strong> Your chat history, personal journal, spiritual plan progress, and preferences stay <strong>strictly on your device</strong> (<code>localStorage</code>) and are never uploaded to our servers.</li>
-        <li><strong>Premium Plan (Cloud Sync):</strong> Active Premium subscribers sync their last 40 chat messages, up to 200 journal entries, custom verses/characters, plan progress, and daily streak via <code>/api/sync</code> to <strong>Netlify Blobs</strong>, keyed solely to your internal Stripe Customer ID.</li>
-        <li><strong>Encryption &amp; Technical Privacy:</strong> Data is encrypted <strong>in transit (HTTPS/TLS)</strong> and <strong>at rest</strong> on Netlify's managed cloud infrastructure (not client-side zero-knowledge E2E encryption). Chat messages and journal entries are <strong>never written to server logs</strong> and <strong>never sent to analytics</strong>.</li>
-        <li><strong>AI Chat Processing:</strong> When you send a question, your message and recent conversation context are sent via our <strong>Netlify Functions</strong> backend to <strong>Anthropic</strong> solely to generate your reply. Please avoid entering government IDs, medical records, or financial credentials.</li>
-        <li><strong>Anonymous Device Token &amp; Abuse Prevention:</strong> A cryptographically signed random token (<code>x-nybc-token</code>, with no name or ad ID) tracks daily usage (reset at 00:00 UTC, displayed in your local timezone) and links your subscription. A one-way cryptographic IP hash temporarily enforces anti-abuse and brute-force limits.</li>
+        <li><strong>Current Live Edition (Local-Only on GitHub Pages):</strong> This live website currently runs strictly in <strong>Free, Local-Only mode</strong>. <strong>No online payment processor, no paid subscriptions, and no active cloud sync or server user accounts are enabled right now.</strong> Your chat history, personal journal, custom verses/characters, reading plan progress, and preferences stay <strong>strictly on your device</strong> (<code>localStorage</code>) and are never uploaded to our servers.</li>
+        <li><strong>Special Category Data — Religious &amp; Spiritual Beliefs (Art. 9(2)(a) GDPR) &amp; 16+ Gate:</strong> Questions, reflections, and journal notes about faith or doubt can reveal personal religious or philosophical beliefs (special category data under Art. 9 GDPR). In local-only mode, this content stays only in your browser. Before sending your first chat message or submitting a contact message, you must confirm you are <strong>16 or older</strong> and give <strong>explicit consent under Art. 6(1)(a) &amp; Art. 9(2)(a) GDPR</strong>. You can withdraw consent anytime (and erase all local data in 1 click via <em>Settings → Erase all local data</em>).</li>
+        <li><strong>Optional Personal Gemini API Key (BYOK):</strong> If you choose to paste your own personal Google Gemini API key in Local Settings, your chat prompt is sent directly from your browser to Google's API under your own Google account; if you leave that field empty, chat uses only the built-in local library and never sends prompts to Google.</li>
+        <li><strong>Future Optional Cloud Sync Architecture (Currently Inactive):</strong> If optional Premium plans or Cloud Sync are ever enabled in the future on a separate backend, synced data (last 40 chat messages, up to 200 journal entries, custom items, and streak via <code>/api/sync</code> on <strong>Netlify Blobs</strong>) is designed to be encrypted in transit (HTTPS/TLS) and at rest (not zero-knowledge E2E), never written to server logs or analytics, deletable immediately via <code>DELETE /api/sync</code>, and automatically purged after <strong>30 days</strong> following subscription expiration.</li>
       </ul>
 
-      <h3>3. Sub-Processors, Legal Basis &amp; Transfers (GDPR)</h3>
+      <h3>3. Third-Party Services, Legal Basis &amp; International Transfers (Chapter V GDPR)</h3>
+      <p><strong>Active on this live website:</strong></p>
       <ul>
-        <li><strong>Anthropic</strong> (AI reply generation — contract performance, Art. 6(1)(b) GDPR).</li>
-        <li><strong>Netlify</strong> (hosting, Netlify Functions, and Netlify Blobs for Premium Cloud Sync and abuse protection — Art. 6(1)(b) &amp; (f) GDPR).</li>
-        <li><strong>Stripe</strong> (payments, subscriptions, invoicing, and VAT/Stripe Tax — Art. 6(1)(b) &amp; (c) GDPR; we never see or store card numbers).</li>
-        <li><strong>Resend</strong> (one-time passwordless sign-in links on request — Art. 6(1)(b) GDPR; we store only a one-way cryptographic hash of your checkout email, Stripe Customer ID, subscription status, and restore code).</li>
+        <li><strong>GitHub Pages (GitHub, Inc., USA)</strong> — hosts this static site and handles standard HTTPS delivery and security logs (Art. 6(1)(f) GDPR). Transfer safeguard: EU-US Data Privacy Framework (DPF) &amp; EU Standard Contractual Clauses (SCCs).</li>
+        <li><strong>Formspree (Formspree, Inc., USA)</strong> — receives optional contact or feedback messages you explicitly submit via forms (<code>formspree.io/f/mrpkerqd</code>) and forwards them to our inbox (Art. 6(1)(a) &amp; Art. 9(2)(a) GDPR explicit consent). Transfer safeguard: EU Standard Contractual Clauses (SCCs).</li>
+        <li><strong>Google LLC — Gemini API (USA, optional user-supplied key only)</strong> — only used if you voluntarily paste your own personal API key in Local Settings (Art. 6(1)(a) &amp; Art. 9(2)(a) GDPR explicit consent). Transfer safeguard: EU-US DPF &amp; SCCs.</li>
+        <li><strong>GitHub API (GitHub, Inc., USA, site owner only)</strong> — only used if the site owner signs into the hidden Admin Studio to publish editorial JSON updates; never used for visitors. Transfer safeguard: EU-US DPF &amp; SCCs.</li>
       </ul>
-      <p>No ads, no data brokering, and no religious marketing profiling. International transfers outside the EEA rely on Standard Contractual Clauses (SCCs) and/or the EU-US Data Privacy Framework.</p>
-
-      <h3>4. Post-Cancellation Retention &amp; Instant Deletion</h3>
+      <p><strong>Currently inactive backend architecture (not active on the live GitHub Pages site):</strong></p>
       <ul>
-        <li><strong>Local data:</strong> erase anytime via <em>Profile → Reset all local data</em>.</li>
-        <li><strong>Delete cloud data &amp; pause sync:</strong> permanently erase your cloud copy anytime via <em>Profile → Delete cloud data &amp; pause sync</em> (<code>DELETE /api/sync</code>). This immediately deletes server data and <strong>pauses automatic Cloud Sync</strong> until you explicitly re-enable it.</li>
-        <li><strong>Retention after Premium ends:</strong> once a Premium subscription expires or is canceled, synced cloud data is retained for <strong>30 days</strong> solely so you can export (<code>GET /api/sync</code>) or delete it (<code>DELETE /api/sync</code>) even without an active plan; after 30 days it is automatically purged.</li>
-        <li><strong>Anti-abuse counters &amp; invoices:</strong> daily counters and IP hashes expire automatically; Stripe tax/billing records are retained as required by accounting law.</li>
+        <li><strong>Anthropic (USA)</strong> — planned for optional future cloud AI replies (Art. 6(1)(b) &amp; Art. 9(2)(a) GDPR; transfer safeguard: SCCs). Currently inactive.</li>
+        <li><strong>Netlify &amp; Netlify Blobs (USA)</strong> — planned for optional future cloud functions and Premium Cloud Sync (Art. 6(1)(b) &amp; (f) GDPR; transfer safeguard: EU-US DPF &amp; SCCs). Currently inactive.</li>
+        <li><strong>Stripe (USA / Ireland)</strong> — planned for optional future subscriptions; <strong>no payment processor is currently active</strong> and we never collect or store card numbers (transfer safeguard: EU-US DPF &amp; SCCs).</li>
+        <li><strong>Resend (USA)</strong> — planned for optional future passwordless login emails (transfer safeguard: SCCs). Currently inactive.</li>
+      </ul>
+      <p>No ads, no third-party analytics, no data brokering, and no religious marketing profiling.</p>
+
+      <h3>4. Retention &amp; Instant Deletion</h3>
+      <ul>
+        <li><strong>Local data (active now):</strong> stays only in your browser until you clear it. Erase anytime via <em>Settings → Erase all local data</em> or by clearing site data in your browser.</li>
+        <li><strong>Contact form messages:</strong> kept only as long as needed to answer you, and deleted promptly upon request to <a href="mailto:draghiciu75@gmail.com">draghiciu75@gmail.com</a>.</li>
+        <li><strong>Future Cloud Sync (currently inactive):</strong> if enabled later, instant deletion via <code>DELETE /api/sync</code> and automatic purge after <strong>30 days</strong> of post-cancellation retention.</li>
       </ul>
 
-      <h3>5. Your GDPR Rights &amp; Safety Notice</h3>
+      <h3>5. Your GDPR Rights, Supervisory Authority &amp; Safety Notice</h3>
       <p>
-        Under the GDPR you have the right to access, rectify, erase (“right to be forgotten”), restrict processing, export your data (including direct JSON backup in <em>Profile</em>), and lodge a complaint with your supervisory authority. Intended for users <strong>16+</strong> in the EU/EEA (or with verifiable parental consent where local law allows, never under 13); not a substitute for licensed medical, psychiatric, or emergency crisis care (988 / 112).
+        Under the GDPR you have the right to access, rectify, erase (“right to be forgotten”), restrict processing, withdraw consent at any time, export your data (including direct JSON backup in <em>Settings</em>), and lodge a complaint with a supervisory authority — in Romania, <strong>ANSPDCP</strong> (<em>Autoritatea Națională de Supraveghere a Prelucrării Datelor cu Caracter Personal</em>, <a href="https://www.dataprotection.ro/" target="_blank" rel="noopener noreferrer">dataprotection.ro</a>), or your local EU/EEA data protection authority. To exercise any right, email <a href="mailto:draghiciu75@gmail.com">draghiciu75@gmail.com</a>.
+      </p>
+      <p>
+        Intended for users <strong>16+</strong> in the EU/EEA (or with verifiable parental consent where local law allows, never under 13); not a substitute for licensed medical, psychiatric, or emergency crisis care (<strong>988</strong> US/CA · <strong>112</strong> EU).
       </p>
     </section>
 

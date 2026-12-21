@@ -516,6 +516,14 @@
           <p data-i="plansSub">Start free today. When you want higher daily limits and all guided plans, pick the rhythm that fits you.</p>
         </div>
 
+        <div class="free-strip" style="margin-bottom:14px;border-color:rgba(21,128,61,0.35);">
+          <div>
+            <strong>✓ Currently 100% Free &amp; Local-Only — No Online Payments Active</strong>
+            <p>Paid subscriptions, Stripe checkout, and cloud sync are not active yet on this GitHub Pages edition. Use the free local-only web app today with zero ads and zero card required. Contact: <a href="mailto:draghiciu75@gmail.com" style="text-decoration:underline;">draghiciu75@gmail.com</a>.</p>
+          </div>
+          <a href="./index.html?app=1" class="btn btn-primary">Open Free App →</a>
+        </div>
+
         <div class="free-strip">
           <div>
             <strong data-i="freeTitle">🎁 Free Plan — $0 / €0 forever</strong>
@@ -676,6 +684,7 @@
         android: ""
       };
       var API_BASE = "https://not-your-bible-chat.netlify.app";
+      var PAYMENTS_ACTIVE = false;
       async function getApiHeaders() {
         var tok = "";
         try { tok = JSON.parse(localStorage.getItem("nybc_token") || '""') || ""; } catch (_) {}
@@ -819,9 +828,20 @@
       });
 
       document.querySelectorAll("[data-checkout]").forEach(function (btn) {
+        if (!PAYMENTS_ACTIVE) {
+          btn.removeAttribute("data-i");
+          btn.disabled = true;
+          btn.textContent = "Not active yet · Use Free Edition";
+          btn.style.opacity = "0.65";
+          btn.style.cursor = "not-allowed";
+        }
         btn.addEventListener("click", async function () {
-          var interval = btn.getAttribute("data-checkout");
           var st = document.getElementById("checkoutStatus");
+          if (!PAYMENTS_ACTIVE) {
+            st.textContent = "Paid plans are not active yet. Enjoy the 100% free local-only edition — no payment processor is currently enabled.";
+            return;
+          }
+          var interval = btn.getAttribute("data-checkout");
           st.textContent = I18N[lang].redirecting;
           btn.disabled = true;
           try {
@@ -842,10 +862,18 @@
         });
       });
 
+      if (!PAYMENTS_ACTIVE) {
+        var rBox = document.querySelector(".redeem-box");
+        if (rBox) rBox.style.display = "none";
+      }
       document.getElementById("redeemForm").addEventListener("submit", async function (e) {
         e.preventDefault();
-        var code = document.getElementById("redeemInput").value.trim().toUpperCase();
         var st = document.getElementById("checkoutStatus");
+        if (!PAYMENTS_ACTIVE) {
+          st.textContent = "This edition is already 100% free and local-only — no access code needed.";
+          return;
+        }
+        var code = document.getElementById("redeemInput").value.trim().toUpperCase();
         if (!code) return;
         try {
           var res = await fetch(API_BASE + "/api/restore", {

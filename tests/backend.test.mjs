@@ -1230,11 +1230,15 @@ test("Cloud Sync edge cases: mesaje identice (<2s cu ID diferit), istoric legacy
 test("Confidențialitate unificată & securitate: zero Vercel/Gemini în privacy.html, distincție Free/Premium, DELETE cloud & zero logging conținut", async () => {
   const fs = await import("node:fs");
 
-  // 1. All 3 privacy policies match real architecture (Anthropic + Netlify Blobs + Stripe + Resend + DELETE /api/sync)
+  // 1. All 3 privacy policies match real architecture (no Vercel, no TODO_LAUNCH, Art. 9 + ANSPDCP + Formspree + optional Gemini BYOK + planned backend)
   for (const rel of ["../public/privacy.html", "../www/privacy.html", "../mobile/privacy.html"]) {
     const html = fs.readFileSync(new URL(rel, import.meta.url), "utf8");
     assert.doesNotMatch(html, /vercel\.app/i, `${rel} nu mai trebuie să menționeze Vercel`);
-    assert.doesNotMatch(html, /Google Gemini/i, `${rel} nu mai trebuie să menționeze Google Gemini`);
+    assert.doesNotMatch(html, /TODO_LAUNCH/i, `${rel} nu trebuie să mai aibă placeholder TODO_LAUNCH`);
+    assert.match(html, /Art\. 9/, `${rel} trebuie să includă baza Art. 9 GDPR`);
+    assert.match(html, /ANSPDCP/, `${rel} trebuie să numească autoritatea ANSPDCP`);
+    assert.match(html, /Formspree/, `${rel} trebuie să declare Formspree`);
+    assert.match(html, /not-your-church-en/, `${rel} trebuie să trimită spre ediția EN Not Your Church`);
     assert.match(html, /Anthropic/, `${rel} trebuie să declare Anthropic`);
     assert.match(html, /Netlify Blobs/, `${rel} trebuie să declare Netlify Blobs`);
     assert.match(html, /Stripe/, `${rel} trebuie să declare Stripe`);
@@ -1278,7 +1282,7 @@ test("Confidențialitate unificată & securitate: zero Vercel/Gemini în privacy
   for (const rel of ["../public/terms.html", "../www/terms.html", "../mobile/terms.html"]) {
     const tHtml = fs.readFileSync(new URL(rel, import.meta.url), "utf8");
     assert.equal(tHtml, canonicalTerms, `${rel} trebuie sincronizat identic din shared/terms.html`);
-    assert.doesNotMatch(tHtml, /Google Gemini|vercel\.app/i, `${rel} nu mai trebuie să menționeze Gemini/Vercel`);
+    assert.doesNotMatch(tHtml, /vercel\.app|TODO_LAUNCH/i, `${rel} nu trebuie să conțină Vercel sau TODO_LAUNCH`);
   }
   const tEn = canonicalTerms.split('id="en"')[1];
   for (const [label, sec] of [["EN", tEn]]) {

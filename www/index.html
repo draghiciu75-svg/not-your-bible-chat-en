@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://not-your-bible-chat.netlify.app https://draghiciu75-svg.github.io https://api.web3forms.com https://formspree.io https://generativelanguage.googleapis.com https://api.github.com; base-uri 'self'; form-action 'self' https://api.web3forms.com https://formspree.io; object-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://draghiciu75-svg.github.io https://formspree.io https://generativelanguage.googleapis.com https://api.github.com; base-uri 'self'; form-action 'self' https://formspree.io; object-src 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Not Your Bible Chat — Honest 24/7 Scripture Chat Without Sermons</title>
   <meta name="description" content="3-minute daily reflections, emotion-based Bible verses and 24/7 honest chat. Zero guilt, zero ads. Built by a theologian with 20+ years of real counseling." />
@@ -903,6 +903,10 @@
                 <label for="directContactMessage" id="contactLblMsg">Your message</label>
                 <textarea id="directContactMessage" name="message" required placeholder="Write a few lines about what is on your mind or how I can help..."></textarea>
               </div>
+              <label for="directContactConsent" style="display:flex;align-items:flex-start;gap:8px;font-size:0.8rem;color:var(--muted);line-height:1.45;margin:6px 0 12px;cursor:pointer;">
+                <input type="checkbox" id="directContactConsent" name="gdpr_consent" required style="width:16px;height:16px;min-width:16px;margin-top:2px;" />
+                <span>I confirm I am 16+ and explicitly consent under Art. 6(1)(a) &amp; Art. 9(2)(a) GDPR to Constantin Daniel Ziegler processing my message (including any religious/spiritual beliefs I share) via Formspree to reply. Contact: <a href="mailto:draghiciu75@gmail.com" style="text-decoration:underline;">draghiciu75@gmail.com</a> · <a href="./privacy.html" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Privacy Policy</a>.</span>
+              </label>
               <button type="submit" class="btn btn-dark" id="btnDirectContactSubmit">Send message →</button>
               <div class="status-note" id="directContactStatus" role="status" aria-live="polite"></div>
             </form>
@@ -925,6 +929,14 @@
           <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
 
           <div class="chips-bar" id="starterChips"></div>
+
+          <div id="chatConsentGate" style="background:var(--surface-2, #f5efe6);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:0.78rem;line-height:1.45;color:var(--muted);">
+            <label for="chatArt9Consent" style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;margin:0;">
+              <input type="checkbox" id="chatArt9Consent" style="width:16px;height:16px;min-width:16px;margin-top:2px;" />
+              <span><strong>Before chatting (GDPR Art. 9 &amp; 16+):</strong> I confirm I am at least 16 years old and explicitly consent under Art. 6(1)(a) &amp; Art. 9(2)(a) GDPR to using Bible Chat for personal faith/spiritual questions. This edition runs <strong>locally in your browser</strong> (sent to Google Gemini only if you paste your own optional API key in Settings). <a href="./privacy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;font-weight:600;">Privacy Policy</a></span>
+            </label>
+            <div id="chatConsentWarn" style="color:#b42318;font-weight:600;margin-top:4px;display:none;">Please confirm you are 16+ and tick the Art. 9 GDPR consent box before sending your first message.</div>
+          </div>
 
           <form class="chat-composer" id="chatForm">
             <input type="text" class="chat-input" id="chatInput" autocomplete="off" placeholder="Ask anything..." />
@@ -1075,8 +1087,17 @@
             </p>
           </div>
 
-          <!-- Currency & Billing Cycle Switcher (Web Only) -->
-          <div class="web-only-billing" id="supporterCurrencyBar" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+          <!-- Free Local-Only Edition Banner (GitHub Pages — no active payments or cloud accounts) -->
+          <div class="card card-cream" id="localOnlyEditionCard">
+            <span class="eyebrow" style="background:var(--sage-soft);color:var(--sage);">✓ 100% FREE &amp; LOCAL-ONLY EDITION · ZERO PAYMENTS ACTIVE</span>
+            <h3 style="font-size:1.2rem;margin-top:10px;">Everything stays on your device — no paid plans or cloud sync active</h3>
+            <p style="color:var(--muted);font-size:0.88rem;margin-top:6px;line-height:1.55;">
+              This GitHub Pages edition is completely free with zero ads, zero active payment processing, and zero cloud accounts. Your chat history, private journal, custom verses, and reading progress stay strictly in your browser (<code>localStorage</code>) and can be exported or erased anytime below. Questions or GDPR requests: <a href="mailto:draghiciu75@gmail.com" style="text-decoration:underline;">draghiciu75@gmail.com</a>.
+            </p>
+          </div>
+
+          <!-- Currency & Billing Cycle Switcher (Hidden in Local-Only Mode) -->
+          <div class="web-only-billing" id="supporterCurrencyBar" hidden style="display:none;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
             <div class="currency-switch" role="group" aria-label="Choose currency">
               <button type="button" class="curr-btn active" data-curr="USD">🇺🇸 USD ($)</button>
               <button type="button" class="curr-btn" data-curr="EUR">🇪🇺 EUR (€)</button>
@@ -1089,7 +1110,7 @@
             <div id="supporterActivePill" class="eyebrow" style="display:none;background:var(--sage-soft);color:var(--sage);">✓ Active Subscription</div>
           </div>
 
-          <div class="grid-2 web-only-billing" id="supporterPricingGrid" style="align-items:stretch;">
+          <div class="grid-2 web-only-billing" id="supporterPricingGrid" hidden style="display:none;align-items:stretch;">
             <div class="card card-cream">
               <h3 id="freeTierTitle">Open Community</h3>
               <div class="price-big" id="freeTierPrice">$0</div>
@@ -1157,8 +1178,8 @@
             </div>
           </div>
 
-          <!-- Access Code / Scholarship Card (Web Only) -->
-          <div class="card web-only-billing" id="redeemCard">
+          <!-- Access Code / Scholarship Card (Hidden in Local-Only Mode) -->
+          <div class="card web-only-billing" id="redeemCard" hidden style="display:none;">
             <h3 id="redeemTitle" style="font-size:1.1rem;margin-bottom:6px;">Have a supporter or free scholarship code?</h3>
             <p id="scholarshipNote" style="color:var(--muted);font-size:0.86rem;margin-bottom:12px;">Can't afford even $5 / €5 this month? No problem — message Constantin via "Not your church" and you'll receive a free scholarship code, no questions asked.</p>
             <form id="redeemForm" style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -1613,10 +1634,10 @@
   <script src="./verses.js?v=2" defer></script>
   <script src="./content.js?v=20261221-v3"></script>
   <script src="./editorial-data.js?v=20261221-m7"></script>
-  <script src="./app.js?v=20261221-m9"></script>
+  <script src="./app.js?v=20261221-m10"></script>
   <script type="module" src="./bible.js?v=20261220-b2"></script>
   <script src="./landing-i18n.js?v=20261221-v4"></script>
-  <script src="./landing.js?v=20261221-v5"></script>
+  <script src="./landing.js?v=20261221-v6"></script>
   <script src="./visuals.js?v=20261221-v4" defer></script>
 </body>
 </html>

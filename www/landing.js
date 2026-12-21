@@ -2,7 +2,6 @@
   "use strict";
 
   const FORMSPREE_ENDPOINT = "https://formspree.io/f/mrpkerqd";
-  const WEB3FORMS_KEY = "4a7d9765-b8ad-450d-9c22-73559e0d88c4";
   const escHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const TIERS = {
@@ -628,16 +627,7 @@
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload)
       });
-      if (r.ok) return true;
-    } catch (_) {}
-    try {
-      const r2 = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: `"Not your bible chat" — ${source}`, email, message: JSON.stringify(payload) })
-      });
-      const d = await r2.json();
-      return Boolean(r2.ok && d.success);
+      return Boolean(r.ok);
     } catch (_) {
       return false;
     }

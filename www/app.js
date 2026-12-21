@@ -188,7 +188,7 @@
   let selectedCurrency = store.get("nybc_curr", "USD");
   if (!CURRENCIES[selectedCurrency]) selectedCurrency = "USD";
 
-  let settings = store.get("nybc_settings", { aiMode: "hybrid", humor: "classic", geminiKey: "" });
+  let settings = store.get("nybc_settings", { aiMode: "offline", humor: "classic", geminiKey: "" });
   if (!["counseling", "classic", "standup"].includes(settings.humor)) settings.humor = "classic";
 
   let supporter = store.get("nybc_supporter", { active: false, plan: "", currency: "" });
@@ -224,9 +224,8 @@
   let cloudPlans = [];
   let cloudArticles = [];
   const DEFAULT_API_BASE = "https://not-your-bible-chat.netlify.app";
+  const LIVE_CLOUD_BACKEND_ENABLED = false;
   const GH_CLOUD_JSON = "https://draghiciu75-svg.github.io/not-your-bible-chat-en/cloud-content.json";
-  const WEB3FORMS_KEY = "4a7d9765-b8ad-450d-9c22-73559e0d88c4";
-  // Optional: paste your Formspree URL (e.g. "https://formspree.io/f/xxxxxxx") to switch from Web3Forms
   const FORMSPREE_ENDPOINT = "https://formspree.io/f/mrpkerqd";
 
   function isNativeApp() {
@@ -240,6 +239,7 @@
   }
 
   function canUseRemoteApi() {
+    if (!LIVE_CLOUD_BACKEND_ENABLED) return false;
     return location.protocol.startsWith("http") || isNativeApp();
   }
 
@@ -1228,6 +1228,9 @@
     if (adminUnlocked) {
       pill.textContent = t.quotaAdmin;
       pill.className = "quota-pill pro";
+    } else if (!LIVE_CLOUD_BACKEND_ENABLED) {
+      pill.textContent = settings.geminiKey ? "Free · Local + Personal Gemini" : "100% Free · Local-Only";
+      pill.className = "quota-pill pro";
     } else if (isNativeApp()) {
       pill.textContent = "✓ AI Live 24/7";
       pill.className = "quota-pill pro";
@@ -1851,9 +1854,59 @@
     }
   };
 
+  const ART9_CONSENT_KEY = "nybc_art9_consent_v1";
+  function hasChatArt9Consent() {
+    const cb = byId("chatArt9Consent");
+    if (cb && cb.checked) {
+      store.set(ART9_CONSENT_KEY, true);
+      return true;
+    }
+    return Boolean(store.get(ART9_CONSENT_KEY, false));
+  }
+  function syncChatConsentUI() {
+    const gate = byId("chatConsentGate");
+    const cb = byId("chatArt9Consent");
+    const warn = byId("chatConsentWarn");
+    const ok = Boolean(store.get(ART9_CONSENT_KEY, false));
+    if (cb) cb.checked = ok;
+    if (gate) gate.style.display = ok ? "none" : "block";
+    if (warn && ok) warn.style.display = "none";
+  }
+  if (byId("chatArt9Consent")) {
+    byId("chatArt9Consent").addEventListener("change", (e) => {
+      if (e.target.checked) {
+        store.set(ART9_CONSENT_KEY, true);
+        syncChatConsentUI();
+      }
+    });
+    syncChatConsentUI();
+  }
+
   async function sendQuestion(rawText) {
     const text = String(rawText || "").trim();
     if (!text) return;
+
+    // Instant client-side crisis safety guardrail (never blocked by consent gate, never sent to AI)
+    if (isClientCrisis(text)) {
+      byId("chatInput").value = "";
+      byId("sendBtn").classList.remove("is-ready");
+      chatHistory.push({ id: "u-" + Date.now(), role: "user", text });
+      const crisis = buildCrisisReply(lang);
+      chatHistory.push({ id: "b-" + Date.now(), role: "bot", ref: crisis.ref, text: crisis.text, moral: crisis.moral, reactions: {} });
+      store.set("nybc_chat", chatHistory);
+      renderChat();
+      return;
+    }
+
+    // Require explicit 16+ & GDPR Art. 9(2)(a) consent before first chat message
+    if (!hasChatArt9Consent()) {
+      const gate = byId("chatConsentGate");
+      const warn = byId("chatConsentWarn");
+      if (gate) gate.style.display = "block";
+      if (warn) warn.style.display = "block";
+      byId("chatArt9Consent")?.focus();
+      return;
+    }
 
     byId("chatInput").value = "";
     byId("sendBtn").classList.remove("is-ready");
@@ -1861,16 +1914,6 @@
     markDailyStep("chat");
 
     chatHistory.push({ id: "u-" + Date.now(), role: "user", text });
-
-    // Instant client-side crisis safety guardrail (never sent to AI, never uses quota)
-    if (isClientCrisis(text)) {
-      const crisis = buildCrisisReply(lang);
-      chatHistory.push({ id: "b-" + Date.now(), role: "bot", ref: crisis.ref, text: crisis.text, moral: crisis.moral, reactions: {} });
-      store.set("nybc_chat", chatHistory);
-      renderChat();
-      byId("sendBtn").disabled = false;
-      return;
-    }
 
     const WITTY_THINKING = {
       en: ["Consulting the heavenly WiFi…", "Dusting off the concordance…", "Asking Moses to hold the tablets…", "Counting angels on the head of a pin…", "Reading the footnotes so you don’t have to…", "Praying the server doesn’t crash…"],
@@ -3138,8 +3181,12 @@
   });
 
   byId("btnSubscribeNow").addEventListener("click", async () => {
-    trackMetric("checkout_start");
     const st = byId("subscribeStatus");
+    if (!LIVE_CLOUD_BACKEND_ENABLED) {
+      st.textContent = "Paid subscriptions and cloud accounts are not active on this 100% free local-only edition.";
+      return;
+    }
+    trackMetric("checkout_start");
     st.textContent = "Preparing secure checkout...";
     const directMap = {
       RON: publicConfig?.paymentLinks?.ronUrl || "",
@@ -3180,8 +3227,13 @@
 
   byId("redeemForm").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const code = byId("redeemCodeInput").value.trim().toUpperCase();
     const st = byId("redeemStatus");
+    if (!LIVE_CLOUD_BACKEND_ENABLED) {
+      st.className = "status-note";
+      st.textContent = "This live edition is already 100% free and local-only — no code needed.";
+      return;
+    }
+    const code = byId("redeemCodeInput").value.trim().toUpperCase();
     if (!code) return;
 
     // Server-verified restore code via Netlify /api/restore (no client-side bypass)
@@ -3831,6 +3883,12 @@
         statusEl.textContent = t.contactInvalid;
         return;
       }
+      const consentCb = byId("directContactConsent");
+      if (consentCb && !consentCb.checked) {
+        statusEl.className = "status-note error";
+        statusEl.textContent = "Please confirm you are 16+ and tick the GDPR consent box before sending.";
+        return;
+      }
 
       btn.disabled = true;
       btn.textContent = t.contactBtnSending;
@@ -3838,46 +3896,25 @@
 
       try {
         const subject = `"Not your bible chat" — ${topic} (${lang.toUpperCase()})`;
-        let res, data;
-        if (FORMSPREE_ENDPOINT) {
-          res = await fetch(FORMSPREE_ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({
-              _subject: subject,
-              _replyto: email,
-              name,
-              email,
-              topic,
-              language: lang.toUpperCase(),
-              message,
-              source: "\"Not your bible chat\"",
-              page_url: location.href
-            })
-          });
-          data = await res.json().catch(() => ({}));
-          if (!res.ok) throw new Error(data.error || "Formspree request failed");
-        } else {
-          res = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            headers: { "Content-Type": "application/json", "Accept": "application/json" },
-            body: JSON.stringify({
-              access_key: WEB3FORMS_KEY,
-              subject,
-              from_name: "\"Not your bible chat\" App",
-              replyto: email,
-              name,
-              email,
-              topic,
-              language: lang.toUpperCase(),
-              message,
-              source: "\"Not your bible chat\"",
-              page_url: location.href
-            })
-          });
-          data = await res.json().catch(() => ({}));
-          if (!res.ok || !data.success) throw new Error(data.message || "Web3Forms request failed");
-        }
+        if (!FORMSPREE_ENDPOINT) throw new Error("Formspree endpoint not configured");
+        const res = await fetch(FORMSPREE_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: subject,
+            _replyto: email,
+            name,
+            email,
+            topic,
+            language: lang.toUpperCase(),
+            message,
+            gdpr_art9_consent: "explicit_16plus_yes",
+            source: "\"Not your bible chat\"",
+            page_url: location.href
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) throw new Error(data.error || "Formspree request failed");
 
         directContactForm.reset();
         statusEl.className = "status-note";
