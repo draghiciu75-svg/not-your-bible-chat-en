@@ -148,7 +148,7 @@
   <link rel="stylesheet" href="./styles.css?v=20261220-r6" />
   <link rel="stylesheet" href="./landing.css?v=20261221-v2" />
   <link rel="stylesheet" href="./bible.css?v=20261220-b2" />
-  <link rel="stylesheet" href="./visuals.css?v=20261221-v3" />
+  <link rel="stylesheet" href="./visuals.css?v=20261221-v5" />
 </head>
 <body class="mode-landing">
   <!-- ==================== FLAGSHIP PRODUCT LANDING (7-PILLAR REDESIGN) ==================== -->
@@ -345,42 +345,126 @@
         <h2 class="tbc-h2">Find a verse for this moment</h2>
         <p class="tbc-sub">Pick what is closest to where you are today.</p>
         <div class="nybc-verse-grid">
-          <a class="nybc-verse" href="./?topic=anxiety&amp;lang=en">
+          <article class="nybc-verse" id="verse-anxiety" data-verse="anxiety">
             <span class="nybc-verse-tag">Anxious</span>
             <blockquote>Come to me, all you who labor and are heavily burdened, and I will give you rest.</blockquote>
             <cite>Matthew 11:28</cite>
-            <span class="nybc-verse-go">Talk it through &rarr;</span>
-          </a>
-          <a class="nybc-verse" href="./?topic=church_hurt&amp;lang=en">
+            <div class="nybc-verse-note"><strong>Constantin’s note</strong><p>You do not have to calm down before you come. The invitation is addressed to people who are still tired.</p></div>
+            <div class="nybc-verse-actions">
+              <button type="button" data-like aria-pressed="false">♡ Like</button>
+              <button type="button" data-share>Share</button>
+              <button type="button" data-comment aria-expanded="false">Comment</button>
+            </div>
+            <form hidden>
+              <input type="text" name="name" placeholder="Your name (optional)" aria-label="Your name" maxlength="80" />
+              <textarea name="comment" rows="3" placeholder="Your comment" aria-label="Your comment" maxlength="1500" required></textarea>
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+              <small>Sent privately to Constantin, not published. <a href="./privacy.html">Privacy</a></small>
+              <button type="submit">Send</button>
+            </form>
+            <div class="nybc-verse-status" role="status"></div>
+            <a class="nybc-verse-go" href="./?topic=anxiety&amp;lang=en">Talk it through &rarr;</a>
+          </article>
+          <article class="nybc-verse" id="verse-church_hurt" data-verse="church_hurt">
             <span class="nybc-verse-tag">Hurt by church</span>
             <blockquote>The LORD is near to those who have a broken heart, and saves those who have a crushed spirit.</blockquote>
             <cite>Psalm 34:18</cite>
-            <span class="nybc-verse-go">Talk it through &rarr;</span>
-          </a>
-          <a class="nybc-verse" href="./?topic=doubt&amp;lang=en">
+            <div class="nybc-verse-note"><strong>Constantin’s note</strong><p>A broken heart is not a sign that you failed at faith. If people in a church caused the break, you are allowed to say so.</p></div>
+            <div class="nybc-verse-actions">
+              <button type="button" data-like aria-pressed="false">♡ Like</button>
+              <button type="button" data-share>Share</button>
+              <button type="button" data-comment aria-expanded="false">Comment</button>
+            </div>
+            <form hidden>
+              <input type="text" name="name" placeholder="Your name (optional)" aria-label="Your name" maxlength="80" />
+              <textarea name="comment" rows="3" placeholder="Your comment" aria-label="Your comment" maxlength="1500" required></textarea>
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+              <small>Sent privately to Constantin, not published. <a href="./privacy.html">Privacy</a></small>
+              <button type="submit">Send</button>
+            </form>
+            <div class="nybc-verse-status" role="status"></div>
+            <a class="nybc-verse-go" href="./?topic=church_hurt&amp;lang=en">Talk it through &rarr;</a>
+          </article>
+          <article class="nybc-verse" id="verse-doubt" data-verse="doubt">
             <span class="nybc-verse-tag">Doubting</span>
             <blockquote>Immediately the father of the child cried out with tears, “I believe. Help my unbelief!”</blockquote>
             <cite>Mark 9:24</cite>
-            <span class="nybc-verse-go">Talk it through &rarr;</span>
-          </a>
-          <a class="nybc-verse" href="./?topic=grief&amp;lang=en">
+            <div class="nybc-verse-note"><strong>Constantin’s note</strong><p>This man believes and doubts in the same breath, and Jesus still helps him. I find that a great relief.</p></div>
+            <div class="nybc-verse-actions">
+              <button type="button" data-like aria-pressed="false">♡ Like</button>
+              <button type="button" data-share>Share</button>
+              <button type="button" data-comment aria-expanded="false">Comment</button>
+            </div>
+            <form hidden>
+              <input type="text" name="name" placeholder="Your name (optional)" aria-label="Your name" maxlength="80" />
+              <textarea name="comment" rows="3" placeholder="Your comment" aria-label="Your comment" maxlength="1500" required></textarea>
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+              <small>Sent privately to Constantin, not published. <a href="./privacy.html">Privacy</a></small>
+              <button type="submit">Send</button>
+            </form>
+            <div class="nybc-verse-status" role="status"></div>
+            <a class="nybc-verse-go" href="./?topic=doubt&amp;lang=en">Talk it through &rarr;</a>
+          </article>
+          <article class="nybc-verse" id="verse-grief" data-verse="grief">
             <span class="nybc-verse-tag">Grieving</span>
             <blockquote>Blessed are those who mourn, for they shall be comforted.</blockquote>
             <cite>Matthew 5:4</cite>
-            <span class="nybc-verse-go">Talk it through &rarr;</span>
-          </a>
-          <a class="nybc-verse" href="./?topic=forgiveness&amp;lang=en">
+            <div class="nybc-verse-note"><strong>Constantin’s note</strong><p>Grief does not need to be fixed quickly. This verse promises comfort, not a deadline.</p></div>
+            <div class="nybc-verse-actions">
+              <button type="button" data-like aria-pressed="false">♡ Like</button>
+              <button type="button" data-share>Share</button>
+              <button type="button" data-comment aria-expanded="false">Comment</button>
+            </div>
+            <form hidden>
+              <input type="text" name="name" placeholder="Your name (optional)" aria-label="Your name" maxlength="80" />
+              <textarea name="comment" rows="3" placeholder="Your comment" aria-label="Your comment" maxlength="1500" required></textarea>
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+              <small>Sent privately to Constantin, not published. <a href="./privacy.html">Privacy</a></small>
+              <button type="submit">Send</button>
+            </form>
+            <div class="nybc-verse-status" role="status"></div>
+            <a class="nybc-verse-go" href="./?topic=grief&amp;lang=en">Talk it through &rarr;</a>
+          </article>
+          <article class="nybc-verse" id="verse-forgiveness" data-verse="forgiveness">
             <span class="nybc-verse-tag">Guilt</span>
             <blockquote>There is therefore now no condemnation to those who are in Christ Jesus, who don’t walk according to the flesh, but according to the Spirit.</blockquote>
             <cite>Romans 8:1</cite>
-            <span class="nybc-verse-go">Talk it through &rarr;</span>
-          </a>
-          <a class="nybc-verse" href="./?topic=purpose&amp;lang=en">
+            <div class="nybc-verse-note"><strong>Constantin’s note</strong><p>Guilt can tell you the truth once. When it keeps shouting after that, it is no longer helping you.</p></div>
+            <div class="nybc-verse-actions">
+              <button type="button" data-like aria-pressed="false">♡ Like</button>
+              <button type="button" data-share>Share</button>
+              <button type="button" data-comment aria-expanded="false">Comment</button>
+            </div>
+            <form hidden>
+              <input type="text" name="name" placeholder="Your name (optional)" aria-label="Your name" maxlength="80" />
+              <textarea name="comment" rows="3" placeholder="Your comment" aria-label="Your comment" maxlength="1500" required></textarea>
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+              <small>Sent privately to Constantin, not published. <a href="./privacy.html">Privacy</a></small>
+              <button type="submit">Send</button>
+            </form>
+            <div class="nybc-verse-status" role="status"></div>
+            <a class="nybc-verse-go" href="./?topic=forgiveness&amp;lang=en">Talk it through &rarr;</a>
+          </article>
+          <article class="nybc-verse" id="verse-purpose" data-verse="purpose">
             <span class="nybc-verse-tag">Searching for purpose</span>
             <blockquote>He has shown you, O man, what is good. What does the LORD require of you, but to act justly, to love mercy, and to walk humbly with your God?</blockquote>
             <cite>Micah 6:8</cite>
-            <span class="nybc-verse-go">Talk it through &rarr;</span>
-          </a>
+            <div class="nybc-verse-note"><strong>Constantin’s note</strong><p>We like complicated answers about purpose. Micah gives three things you can start on today.</p></div>
+            <div class="nybc-verse-actions">
+              <button type="button" data-like aria-pressed="false">♡ Like</button>
+              <button type="button" data-share>Share</button>
+              <button type="button" data-comment aria-expanded="false">Comment</button>
+            </div>
+            <form hidden>
+              <input type="text" name="name" placeholder="Your name (optional)" aria-label="Your name" maxlength="80" />
+              <textarea name="comment" rows="3" placeholder="Your comment" aria-label="Your comment" maxlength="1500" required></textarea>
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
+              <small>Sent privately to Constantin, not published. <a href="./privacy.html">Privacy</a></small>
+              <button type="submit">Send</button>
+            </form>
+            <div class="nybc-verse-status" role="status"></div>
+            <a class="nybc-verse-go" href="./?topic=purpose&amp;lang=en">Talk it through &rarr;</a>
+          </article>
         </div>
         <p class="nybc-verse-credit">Verses from the World English Bible (public domain).</p>
       </div>
@@ -1727,6 +1811,7 @@
     </div>
   </div>
 
+  <script src="./verses.js?v=2" defer></script>
   <script src="./content.js?v=20261221-v3"></script>
   <script src="./editorial-data.js?v=20261221-m7"></script>
   <script src="./app.js?v=20261221-m9"></script>

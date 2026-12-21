@@ -473,3 +473,21 @@ dialog.nybc-photo-lightbox img {
 /* Calmer hero: no floating labels over the phone; the quick-start bar appears only after scrolling. */
 #landingShell .tbc-floating-notes { display: none; }
 .tbc-sticky-bar:not(.show) { visibility: hidden; }
+
+/* Verse cards: founder note and like / share / comment. */
+.nybc-verse-note { border-top: 1px solid rgba(23,38,56,.1); padding-top: 12px; font-size: .92rem; line-height: 1.6; }
+.nybc-verse-note strong { display: block; font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: #8a6738; }
+.nybc-verse-note p { margin: 4px 0 0; }
+.nybc-verse-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.nybc-verse button { font: inherit; font-size: .84rem; font-weight: 700; padding: 8px 14px; min-height: 40px; border-radius: 999px; border: 1px solid rgba(23,38,56,.18); background: #fff; color: #172638; cursor: pointer; }
+.nybc-verse button[aria-pressed="true"] { color: #b3361b; border-color: #b3361b; }
+.nybc-verse form { display: flex; flex-direction: column; gap: 8px; }
+.nybc-verse form[hidden] { display: none; }
+.nybc-verse input, .nybc-verse textarea { font: inherit; font-size: 1rem; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(23,38,56,.2); background: #fff; color: #172638; }
+.nybc-verse-status { font-size: .84rem; color: #637184; overflow-wrap: anywhere; }
+.nybc-verse-status:empty { display: none; }
+a.nybc-verse-go { color: #172638; text-decoration: none; }
+.nybc-verse-grid { align-items: start; }
+.nybc-verse[id] { scroll-margin-top: 130px; }
+.nybc-verse-today { max-width: 640px; margin: 28px auto 0; text-align: left; border-color: #b99a65; }
+.nybc-verse-today blockquote { font-size: 1.35rem; }
