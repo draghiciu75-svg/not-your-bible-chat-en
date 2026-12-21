@@ -153,6 +153,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   gap: 10px;
 }
 .side-quota {
+  min-height: 44px;
   font-size: 0.78rem;
   color: var(--muted);
   background: var(--bg);
@@ -238,6 +239,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .chip.sm { padding: 5px 11px; font-size: 0.78rem; }
 .chip:hover { border-color: var(--accent); background: var(--bg-alt); transform: translateY(-1px); }
+
+/* Prevent pre-hydration CLS while ES modules initialize */
+body.app-booting .views,
+body.app-booting .side-nav,
+body.app-booting .bottom-nav {
+  visibility: hidden;
+}
 
 /* Views Container */
 .views {

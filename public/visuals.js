@@ -66,6 +66,8 @@
     const img = document.createElement("img");
     img.src = imgData.src;
     img.alt = imgData.alt[getLang()] || imgData.alt.en;
+    img.width = 1000;
+    img.height = 430;
     img.loading = "lazy";
     img.decoding = "async";
     img.onerror = () => fig.remove();

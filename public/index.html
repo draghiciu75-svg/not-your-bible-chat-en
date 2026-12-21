@@ -19,9 +19,10 @@
   <link rel="preload" href="/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/brand-tokens.css?v=20261220-r5">
-  <link rel="stylesheet" href="/styles.css?v=20261221-m6">
+  <link rel="stylesheet" href="/styles.css?v=20261221-m7">
+  <noscript><style>body.app-booting .views,body.app-booting .side-nav,body.app-booting .bottom-nav{visibility:visible}</style></noscript>
 </head>
-<body>
+<body class="app-booting">
   <div id="app" class="app-shell">
     <!-- Desktop Sidebar -->
     <aside class="sidebar" aria-label="Primary navigation">
@@ -49,8 +50,8 @@
         <button id="brandTop" class="brand" type="button">
           <span class="brand-mark" aria-hidden="true">✝</span>
           <span class="brand-name">Not Your <em>Bible Chat</em></span>
-          <span id="proBadge" class="pro-badge" hidden>PRO</span>
           <span id="topSectionPill" class="top-section-pill"></span>
+          <span id="proBadge" class="pro-badge" hidden>PRO</span>
         </button>
         <div class="top-actions">
           <button id="langBtn" class="chip" type="button" aria-label="Language" hidden>EN</button>
@@ -73,6 +74,7 @@
               <div id="hStreak" class="streak-card"></div>
             </div>
 
+            <figure class="nybc-banner" data-key="home"><img src="./img/editorial/sunrise.webp" alt="Peaceful sunrise in nature" width="1000" height="430" decoding="async"></figure>
             <article id="votd" class="votd"></article>
 
             <section id="todayJourney" class="journey-card" aria-label="Daily progress"></section>

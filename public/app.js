@@ -3078,6 +3078,7 @@ applyTheme();
 applyLang();
 restoreHistory();
 switchView("home");
+document.body.classList.remove("app-booting");
 await refreshStatus();
 await handleReturn();
 await handleLogin();
