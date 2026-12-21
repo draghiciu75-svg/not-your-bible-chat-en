@@ -346,7 +346,11 @@
       .nav-links { display: none; }
       .devices { margin-top: 8px; }
     }
+    .seg[hidden] { display: none; }
     @media (max-width: 540px) {
+      .brand small { display: none; }
+      .brand strong { white-space: nowrap; font-size: 0.95rem; }
+      .nav #themeBtn { display: none; }
       .phone.android { display: none; }
       .store-btn { flex: 1 1 100%; justify-content: center; }
     }
@@ -393,11 +397,11 @@
             <div class="store-grid">
               <a href="#ios" id="heroIosBtn" class="store-btn">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.37 12.63c-.02-2.1 1.72-3.12 1.8-3.17-1-1.45-2.54-1.64-3.09-1.66-1.31-.13-2.56.78-3.22.78-.67 0-1.69-.76-2.79-.74-1.43.02-2.76.84-3.5 2.13-1.5 2.6-.38 6.45 1.07 8.56.71 1.03 1.56 2.18 2.68 2.14 1.07-.04 1.48-.69 2.78-.69 1.3 0 1.67.69 2.8.67 1.16-.02 1.89-1.05 2.6-2.08.82-1.2 1.15-2.36 1.17-2.42-.03-.01-2.27-.87-2.3-3.52zM14.24 6.26c.59-.72.99-1.71.88-2.7-.85.03-1.88.57-2.49 1.28-.55.63-1.02 1.64-.89 2.61.95.07 1.91-.48 2.5-1.19z"/></svg>
-                <span><small data-i="iosSmall">iPhone &amp; iPad</small><strong>Apple App (iOS)</strong></span>
+                <span><small data-i="iosSmall">iPhone &amp; iPad</small><strong>Add to Home Screen</strong></span>
               </a>
               <a href="#android" id="heroAndroidBtn" class="store-btn">
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.52 1.52 0 0 1-.61-1.22V3.034c0-.508.248-.955.61-1.22zm1.584-.862l11.466 6.53-2.452 2.452L5.194.952zm12.95 7.376l2.62 1.492c.83.473.83 1.667 0 2.14l-2.62 1.492-2.677-2.562 2.677-2.562zM14.208 14.066l2.452 2.452-11.466 6.53 9.014-8.982z"/></svg>
-                <span><small data-i="andSmall">Android App</small><strong>Google Play / Android</strong></span>
+                <span><small data-i="andSmall">Android</small><strong>Install web app</strong></span>
               </a>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
@@ -419,7 +423,7 @@
                 <div class="p-verse">
                   <small data-i="pVerseTag">Verse of the day</small>
                   <blockquote data-i="pVerseQ">“Come to me, all you who are weary and burdened, and I will give you rest.”</blockquote>
-                  <span>Matei 11:28 · + Audio</span>
+                  <span>Matthew 11:28 · + Audio</span>
                 </div>
                 <div class="p-bub me" data-i="pUserQ">Why does God feel silent sometimes?</div>
                 <div class="p-bub" data-i="pBotA">The Psalms ask that exact question — honest doubt has a home in Scripture.</div>
@@ -482,7 +486,7 @@
                 <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.61 1.814L13.793 12 3.61 22.186a1.52 1.52 0 0 1-.61-1.22V3.034c0-.508.248-.955.61-1.22zm1.584-.862l11.466 6.53-2.452 2.452L5.194.952zm12.95 7.376l2.62 1.492c.83.473.83 1.667 0 2.14l-2.62 1.492-2.677-2.562 2.677-2.562zM14.208 14.066l2.452 2.452-11.466 6.53 9.014-8.982z"/></svg>
               </div>
               <div>
-                <h3>Android (Chrome &amp; Google Play)</h3>
+                <h3>Android (Chrome)</h3>
                 <div style="font-size:0.84rem;color:var(--muted);" data-i="andMeta">Android App · 1-tap install</div>
               </div>
             </div>
@@ -700,7 +704,7 @@
           eyebrow: "iOS · Android · Web · English",
           heroTitle: "Peace of mind and honest answers — on iPhone, Android, and Web.",
           heroSub: "24/7 Bible chat with warm humor, 3-minute daily reflections, interactive quiz, and a private offline journal — shaped by Constantin Ziegler's 20+ years of real counseling.",
-          iosSmall: "iPhone & iPad", andSmall: "Android App",
+          iosSmall: "iPhone & iPad", andSmall: "Android",
           heroOffersCta: "See offers ($5 / $20 / $200) →", heroWebCta: "Start free in Web App ↗",
           t1: "5 free AI chats daily · 0 ads", t2: "3 tones: Warm Irony · Gentle · Counseling", t3: "Private, guilt-free · iOS, Android & Web",
           pVerseTag: "Verse of the day", pVerseQ: "“Come to me, all you who are weary and burdened, and I will give you rest.”",

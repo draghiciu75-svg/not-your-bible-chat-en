@@ -1102,7 +1102,7 @@
     const item = items[dailyIdx % items.length];
     if (!item) return;
 
-    byId("dailyVerseRef").textContent = (item.isCloud ? "☁️ " : "") + (item.ref || "Reflecția zilei");
+    byId("dailyVerseRef").textContent = (item.isCloud ? "☁️ " : "") + (item.ref || "Daily reflection");
     byId("dailyVerseTitle").textContent = item.title;
     byId("dailyVerseQuote").textContent = item.verse || "";
     byId("dailyVerseQuote").style.display = item.verse ? "block" : "none";
@@ -1924,7 +1924,7 @@
     });
 
     if (!filtered.length) {
-      listEl.innerHTML = `<div class="card card-cream" style="color:var(--muted);">Nicio lecție găsită. Poți adăuga una nouă din Admin Studio!</div>`;
+      listEl.innerHTML = `<div class="card card-cream" style="color:var(--muted);">No lessons found.</div>`;
       return;
     }
 
@@ -3140,7 +3140,7 @@
   byId("btnSubscribeNow").addEventListener("click", async () => {
     trackMetric("checkout_start");
     const st = byId("subscribeStatus");
-    st.textContent = "Se pregătește plata securizată...";
+    st.textContent = "Preparing secure checkout...";
     const directMap = {
       RON: publicConfig?.paymentLinks?.ronUrl || "",
       EUR: publicConfig?.paymentLinks?.eurUrl || "",
@@ -3175,7 +3175,7 @@
     }
 
     st.textContent =
-      "Configurează linkurile Stripe sau STRIPE_SECRET_KEY în panoul Founder Admin → ⚙️ AI & Plăți, sau activează cu un cod gratuit mai jos.";
+      "Checkout is temporarily unavailable. Please try again later, or activate with a free code below.";
   });
 
   byId("redeemForm").addEventListener("submit", async (e) => {
@@ -3199,7 +3199,7 @@
           store.set("nybc_supporter", supporter);
           trackMetric("restore_ok");
           st.className = "status-note";
-          st.textContent = "✓ Cod activat! Accesul tău Premium este activ.";
+          st.textContent = "✓ Code activated! Your Premium access is active.";
           byId("redeemCodeInput").value = "";
           updateSupporterUI();
           return;
@@ -3245,7 +3245,7 @@
     settings.geminiKey = byId("geminiKeyInput").value.trim();
     store.set("nybc_settings", settings);
     updateSupporterUI();
-    byId("settingsStatus").textContent = "✓ Setările au fost salvate!";
+    byId("settingsStatus").textContent = "✓ Settings saved!";
   });
   // JSON Backup Export & Import (journal, custom verses, custom characters, chat)
   if (byId("btnBackupExport")) {
@@ -3326,7 +3326,7 @@
     store.set("nybc_chat", []);
     seenChatIds.clear();
     renderChat();
-    byId("settingsStatus").textContent = "Istoricul chat a fost șters.";
+    byId("settingsStatus").textContent = "Chat history deleted.";
   });
   if (byId("btnResetAllData")) {
     byId("btnResetAllData").addEventListener("click", () => {
@@ -3335,7 +3335,7 @@
           ? "Delete all local data (chat history, private journal, streak, and settings) from this device?"
           : lang === "de"
           ? "Alle lokalen Daten (Chatverlauf, Tagebuch, Streak und Einstellungen) von diesem Gerät löschen?"
-          : "Ștergi toate datele locale (istoric chat, jurnal privat, serie zilnică și setări) de pe acest dispozitiv?";
+          : "Delete all local data (chat history, private journal, streak and settings) from this device?";
       if (!confirm(msg)) return;
       [
         "nybc_chat",
