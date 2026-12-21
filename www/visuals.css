@@ -491,3 +491,13 @@ a.nybc-verse-go { color: #172638; text-decoration: none; }
 .nybc-verse[id] { scroll-margin-top: 130px; }
 .nybc-verse-today { max-width: 640px; margin: 28px auto 0; text-align: left; border-color: #b99a65; }
 .nybc-verse-today blockquote { font-size: 1.35rem; }
+
+/* Spiritual discoveries: themed verse groups. */
+#tbcDiscover { scroll-margin-top: 124px; }
+.nybc-disc { padding: 22px; border-radius: 20px; background: #fff; border: 1px solid rgba(23,38,56,.1); color: #172638; }
+.nybc-disc h3 { margin: 0; font-family: "Fraunces", Georgia, serif; font-size: 1.3rem; }
+.nybc-disc-sub { margin: 4px 0 12px; font-size: .88rem; color: #637184; }
+.nybc-disc details { border-top: 1px solid rgba(23,38,56,.1); }
+.nybc-disc summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; font-weight: 700; font-size: .94rem; }
+.nybc-disc summary span { font-weight: 500; font-size: .8rem; color: #637184; text-align: right; }
+.nybc-disc details p { margin: 0 0 14px; font-family: "Fraunces", Georgia, serif; line-height: 1.6; }
