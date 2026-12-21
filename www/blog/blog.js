@@ -1,18 +1,30 @@
-/* Not Your Bible Chat — Blog Index, Pagination, Search Modal & Newsletter */
+/* Not Your Bible Chat — Blog Index, Featured Hero, Topic Filters,
+   Related Notes, Search Modal & Live Substack Subscribe */
 (function () {
   "use strict";
 
   const PAGE_SIZE = 9;
-  const FORMSPREE_ENDPOINT = "https://formspree.io/f/mrpkerqd";
+  const SUBSTACK_URL = "https://dandraghiciu.substack.com";
+  const AUTHOR_NAME = "Constantin Daniel Ziegler";
 
-  const SLUG_IMAGES = {
-    "church-hurt": "../img/editorial/healing.webp",
-    "anxiety-and-peace": "../img/editorial/ocean.webp",
-    "when-god-seems-silent": "../img/editorial/stars.webp",
-    "doubt-and-faith": "../img/editorial/mountain.webp",
-    "grief-and-loss": "../img/editorial/rain.webp",
-    "forgiveness-and-boundaries": "../img/editorial/sunrise.webp"
+  const TOPICS = [
+    { key: "all", label: "All" },
+    { key: "reading", label: "Reading" },
+    { key: "practice", label: "Practice" },
+    { key: "doubt", label: "Doubt" },
+    { key: "community", label: "Community" },
+    { key: "the-chat", label: "The chat" }
+  ];
+
+  const SLUG_META = {
+    "church-hurt": { topic: "community", label: "Community", image: "../img/editorial/healing.webp", date: "December 14, 2026" },
+    "anxiety-and-peace": { topic: "practice", label: "Practice", image: "../img/editorial/ocean.webp", date: "December 14, 2026" },
+    "when-god-seems-silent": { topic: "doubt", label: "Doubt", image: "../img/editorial/stars.webp", date: "December 14, 2026" },
+    "doubt-and-faith": { topic: "doubt", label: "Doubt", image: "../img/editorial/mountain.webp", date: "December 14, 2026" },
+    "grief-and-loss": { topic: "reading", label: "Reading", image: "../img/editorial/rain.webp", date: "December 14, 2026" },
+    "forgiveness-and-boundaries": { topic: "practice", label: "Practice", image: "../img/editorial/sunrise.webp", date: "December 14, 2026" }
   };
+
   const FALLBACK_IMAGES = [
     "../img/editorial/bible.webp",
     "../img/editorial/library.webp",
@@ -22,8 +34,29 @@
     "../img/editorial/books.webp"
   ];
 
-  function imageForSlug(slug, idx) {
-    if (SLUG_IMAGES[slug]) return SLUG_IMAGES[slug];
+  function normalizeTopicKey(raw) {
+    const s = String(raw || "").toLowerCase().trim().replace(/[\s_]+/g, "-");
+    if (!s || s === "all") return "all";
+    if (s === "chat" || s === "the-chat" || s === "thechat") return "the-chat";
+    if (TOPICS.some((t) => t.key === s)) return s;
+    return s;
+  }
+
+  function topicLabelFor(key) {
+    const found = TOPICS.find((t) => t.key === key);
+    return found ? found.label : (key ? key.charAt(0).toUpperCase() + key.slice(1) : "Reading");
+  }
+
+  function estimateReadTime(paras, dek) {
+    const text = [dek || "", ...(Array.isArray(paras) ? paras : [])].join(" ").trim();
+    const words = text ? text.split(/\s+/).length : 0;
+    const mins = Math.max(2, Math.ceil(words / 200));
+    return `${mins} min read`;
+  }
+
+  function imageForItem(item, idx) {
+    if (item.image) return item.image;
+    if (SLUG_META[item.slug]?.image) return SLUG_META[item.slug].image;
     return FALLBACK_IMAGES[idx % FALLBACK_IMAGES.length];
   }
 
@@ -37,7 +70,7 @@
     });
   }
 
-  // Newsletter form (Formspree, disabled until valid email)
+  // Live Substack Subscribe Form (opens Substack with pre-filled email — never a fake local list)
   const newsForm = document.getElementById("bNewsForm");
   const newsEmail = document.getElementById("bNewsEmail");
   const newsBtn = document.getElementById("bNewsBtn");
@@ -50,33 +83,15 @@
     newsEmail.addEventListener("input", syncBtn);
     syncBtn();
 
-    newsForm.addEventListener("submit", async (e) => {
+    newsForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const email = newsEmail.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
-      newsBtn.disabled = true;
-      newsStatus.className = "b-news-status";
-      newsStatus.textContent = "Subscribing…";
-      try {
-        const res = await fetch(FORMSPREE_ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            _subject: '"Not your bible chat" — Blog newsletter signup',
-            email,
-            source: "Blog newsletter",
-            page_url: location.href
-          })
-        });
-        if (!res.ok) throw new Error("Formspree error");
-        newsForm.reset();
-        newsStatus.textContent = "Thank you — you are subscribed.";
-      } catch (_) {
-        newsStatus.className = "b-news-status error";
-        newsStatus.textContent = "Could not subscribe right now. Email draghiciu75@gmail.com.";
-      } finally {
-        syncBtn();
-      }
+      const targetUrl = SUBSTACK_URL + "/subscribe?email=" + encodeURIComponent(email);
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
+      newsForm.reset();
+      syncBtn();
+      if (newsStatus) newsStatus.textContent = "Opening Substack to complete your subscription…";
     });
   }
 
@@ -96,29 +111,82 @@
 
     const seen = new Set();
     const items = [];
-    [...localArts, ...remoteArts].forEach((a) => {
-      if (!a || !a.slug || seen.has(a.slug)) return;
-      seen.add(a.slug);
+
+    const pushItem = (raw, idx) => {
+      if (!raw || !raw.slug || seen.has(raw.slug)) return;
+      seen.add(raw.slug);
+      const fallback = SLUG_META[raw.slug] || { topic: "reading", label: "Reading", date: "December 14, 2026" };
+      const topicKey = normalizeTopicKey(raw.category || raw.topic || fallback.topic);
+      const paras = raw.paras || raw.article?.en?.paras || [];
+      const dek = raw.dek || raw.article?.en?.dek || "";
       items.push({
-        slug: a.slug,
-        title: a.title || a.slug,
-        dek: a.dek || "",
-        date: a.date || "December 14, 2026",
-        image: a.image || ""
+        slug: raw.slug,
+        title: raw.title || raw.article?.en?.title || raw.slug,
+        dek,
+        paras,
+        topicKey: topicKey === "all" ? "reading" : topicKey,
+        topicLabel: raw.categoryLabel || topicLabelFor(topicKey === "all" ? "reading" : topicKey),
+        date: raw.date || fallback.date || "December 14, 2026",
+        readTime: raw.readTime || estimateReadTime(paras, dek),
+        author: raw.author || AUTHOR_NAME,
+        image: imageForItem(raw, idx)
       });
-    });
-    (window.NYBC_EDITORIAL_DATA || []).forEach((x) => {
-      if (!x || !x.slug || seen.has(x.slug)) return;
-      seen.add(x.slug);
-      items.push({
-        slug: x.slug,
-        title: x.article?.en?.title || x.slug,
-        dek: x.article?.en?.dek || "",
-        date: x.date || "December 14, 2026",
-        image: x.image || ""
-      });
-    });
+    };
+
+    [...localArts, ...remoteArts].forEach((a, i) => pushItem(a, i));
+    (window.NYBC_EDITORIAL_DATA || []).forEach((x, i) => pushItem(x, items.length + i));
     return items;
+  }
+
+  function buildCard(item, eager) {
+    const href = "article.html?slug=" + encodeURIComponent(item.slug);
+    const a = document.createElement("a");
+    a.className = "b-card";
+    a.href = href;
+
+    const media = document.createElement("div");
+    media.className = "b-card-media";
+    const img = document.createElement("img");
+    img.src = item.image;
+    img.alt = item.title;
+    img.loading = eager ? "eager" : "lazy";
+    img.width = 340;
+    img.height = 196;
+    media.appendChild(img);
+
+    const body = document.createElement("div");
+    body.className = "b-card-body";
+
+    const meta = document.createElement("div");
+    meta.className = "b-meta-row";
+    const cat = document.createElement("span");
+    cat.className = "b-cat-pill";
+    cat.textContent = item.topicLabel;
+    const dateSpan = document.createElement("span");
+    dateSpan.textContent = `${item.date} · ${item.readTime}`;
+    meta.append(cat, dateSpan);
+
+    const h3 = document.createElement("h3");
+    h3.className = "b-card-title";
+    h3.textContent = item.title;
+
+    const p = document.createElement("p");
+    p.className = "b-card-dek";
+    p.textContent = item.dek;
+
+    body.append(meta, h3, p);
+
+    const foot = document.createElement("div");
+    foot.className = "b-card-foot";
+    const author = document.createElement("span");
+    author.textContent = item.author;
+    const more = document.createElement("span");
+    more.className = "b-card-more";
+    more.textContent = "Read →";
+    foot.append(author, more);
+
+    a.append(media, body, foot);
+    return a;
   }
 
   // Search modal
@@ -134,13 +202,13 @@
     const renderMatches = (query) => {
       const q = String(query || "").toLowerCase().trim();
       const hits = q
-        ? allItems.filter((it) => (it.title + " " + it.dek + " " + it.slug).toLowerCase().includes(q))
+        ? allItems.filter((it) => (it.title + " " + it.dek + " " + it.topicLabel + " " + it.slug).toLowerCase().includes(q))
         : allItems.slice(0, 6);
       resultsEl.innerHTML = "";
       if (!hits.length) {
         const p = document.createElement("p");
         p.style.cssText = "margin:8px 0;color:#6b7280;font-size:0.9rem;";
-        p.textContent = "No matching articles found.";
+        p.textContent = "No matching notes found.";
         resultsEl.appendChild(p);
         return;
       }
@@ -149,9 +217,9 @@
         a.className = "b-modal-item";
         a.href = "article.html?slug=" + encodeURIComponent(it.slug);
         const st = document.createElement("strong");
-        st.textContent = it.title;
+        st.textContent = `${it.title}`;
         const sp = document.createElement("span");
-        sp.textContent = it.dek;
+        sp.textContent = `${it.topicLabel} · ${it.readTime} — ${it.dek}`;
         a.append(st, sp);
         resultsEl.appendChild(a);
       });
@@ -174,100 +242,176 @@
     if (form) form.addEventListener("submit", (e) => { e.preventDefault(); renderMatches(input.value); });
   }
 
-  // Feed rendering + pagination (only on blog/index.html)
+  // Render Related Notes on article.html
+  function renderRelatedNotes(allItems) {
+    const grid = document.getElementById("bRelatedGrid");
+    const sec = document.getElementById("bRelatedSec");
+    if (!grid || !sec) return;
+    const params = new URLSearchParams(location.search);
+    const curSlug = params.get("slug") || (allItems[0] && allItems[0].slug);
+    const current = allItems.find((x) => x.slug === curSlug) || allItems[0];
+    if (!current) return;
+
+    const others = allItems.filter((x) => x.slug !== current.slug);
+    const sameTopic = others.filter((x) => x.topicKey === current.topicKey);
+    const rest = others.filter((x) => x.topicKey !== current.topicKey);
+    const picked = [...sameTopic, ...rest].slice(0, 3);
+    if (!picked.length) return;
+
+    grid.innerHTML = "";
+    picked.forEach((item) => grid.appendChild(buildCard(item, false)));
+    sec.hidden = false;
+  }
+
+  // Boot index + article helpers
   (async () => {
     const allItems = await loadAllArticles();
     wireSearchModal(allItems);
+    renderRelatedNotes(allItems);
 
-    const feedEl = document.getElementById("bFeed");
-    if (!feedEl) return;
+    const featuredEl = document.getElementById("bFeatured");
+    const filtersEl = document.getElementById("bFilters");
+    const gridEl = document.getElementById("bCardsGrid");
+    if (!gridEl) return;
 
     const params = new URLSearchParams(location.search);
-    const rawTopic = (params.get("topic") || "").toLowerCase().trim();
-    let filtered = allItems;
-    if (rawTopic && rawTopic !== "all") {
-      const norm = rawTopic.replace(/_/g, "-");
-      const matches = allItems.filter((it) =>
-        it.slug.toLowerCase().includes(norm) ||
-        (it.title + " " + it.dek).toLowerCase().includes(rawTopic.replace(/[_-]/g, " "))
-      );
-      filtered = matches;
-      const topicBar = document.getElementById("bTopicBar");
-      const topicLbl = document.getElementById("bTopicLbl");
-      if (topicBar && topicLbl) {
-        topicLbl.textContent = `Showing articles for topic: "${rawTopic}" (${filtered.length})`;
-        topicBar.classList.add("open");
-      }
-    }
-
-    const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-    let currentPage = Math.min(totalPages, Math.max(1, parseInt(params.get("page") || "1", 10) || 1));
+    let activeTopic = normalizeTopicKey(params.get("topic") || "all");
+    let currentPage = Math.max(1, parseInt(params.get("page") || "1", 10) || 1);
 
     const prevBtn = document.getElementById("bPagePrev");
     const nextBtn = document.getElementById("bPageNext");
     const pageInput = document.getElementById("bPageInput");
     const pageTotal = document.getElementById("bPageTotal");
 
-    const calSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>';
+    function renderFeatured(item) {
+      if (!featuredEl) return;
+      if (!item) {
+        featuredEl.hidden = true;
+        return;
+      }
+      featuredEl.hidden = false;
+      const href = "article.html?slug=" + encodeURIComponent(item.slug);
+      featuredEl.innerHTML = "";
 
-    function renderPage(pageNum) {
-      currentPage = Math.min(totalPages, Math.max(1, pageNum));
-      feedEl.innerHTML = "";
+      const media = document.createElement("a");
+      media.className = "b-featured-media";
+      media.href = href;
+      const img = document.createElement("img");
+      img.src = item.image;
+      img.alt = item.title;
+      img.width = 560;
+      img.height = 320;
+      media.appendChild(img);
+
+      const body = document.createElement("div");
+      body.className = "b-featured-body";
+
+      const meta = document.createElement("div");
+      meta.className = "b-meta-row";
+      const cat = document.createElement("span");
+      cat.className = "b-cat-pill";
+      cat.textContent = item.topicLabel;
+      const info = document.createElement("span");
+      info.textContent = `${item.date} · ${item.readTime}`;
+      meta.append(cat, info);
+
+      const h2 = document.createElement("h2");
+      h2.className = "b-featured-title";
+      const tl = document.createElement("a");
+      tl.href = href;
+      tl.textContent = item.title;
+      h2.appendChild(tl);
+
+      const dek = document.createElement("p");
+      dek.className = "b-featured-dek";
+      dek.textContent = item.dek;
+
+      const author = document.createElement("div");
+      author.className = "b-featured-author";
+      author.textContent = `By ${item.author}`;
+
+      const cta = document.createElement("a");
+      cta.className = "b-read-btn";
+      cta.href = href;
+      cta.textContent = "Read article →";
+
+      body.append(meta, h2, dek, author, cta);
+      featuredEl.append(media, body);
+    }
+
+    function renderFilters(matchCount) {
+      if (!filtersEl) return;
+      filtersEl.innerHTML = "";
+      TOPICS.forEach((t) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "b-filter-pill" + (activeTopic === t.key ? " active" : "");
+        btn.setAttribute("aria-pressed", String(activeTopic === t.key));
+        btn.textContent = t.label;
+        btn.addEventListener("click", () => {
+          activeTopic = t.key;
+          currentPage = 1;
+          try {
+            const nextUrl = new URL(location.href);
+            nextUrl.searchParams.set("topic", t.key);
+            nextUrl.searchParams.delete("page");
+            history.replaceState(null, "", nextUrl.toString());
+          } catch (_) {}
+          renderView();
+        });
+        filtersEl.appendChild(btn);
+      });
+
+      const countSpan = document.createElement("span");
+      countSpan.className = "b-filter-count";
+      countSpan.textContent = `${matchCount} ${matchCount === 1 ? "note" : "notes"}`;
+      filtersEl.appendChild(countSpan);
+    }
+
+    function renderView() {
+      const filtered = activeTopic === "all"
+        ? allItems
+        : allItems.filter((it) => it.topicKey === activeTopic);
+
+      renderFilters(filtered.length);
+
+      // Show featured hero card on page 1 when viewing All
+      let listForGrid = filtered;
+      if (activeTopic === "all" && currentPage === 1 && filtered.length > 0) {
+        renderFeatured(filtered[0]);
+        listForGrid = filtered.slice(1);
+      } else {
+        renderFeatured(null);
+      }
+
+      const totalPages = Math.max(1, Math.ceil(listForGrid.length / PAGE_SIZE));
+      currentPage = Math.min(totalPages, Math.max(1, currentPage));
       const start = (currentPage - 1) * PAGE_SIZE;
-      const slice = filtered.slice(start, start + PAGE_SIZE);
+      const slice = listForGrid.slice(start, start + PAGE_SIZE);
 
+      gridEl.innerHTML = "";
       if (!slice.length) {
         const empty = document.createElement("div");
         empty.className = "b-empty";
-        empty.textContent = "No articles found for this topic yet.";
-        feedEl.appendChild(empty);
-      } else {
-        slice.forEach((item, idx) => {
-          const href = "article.html?slug=" + encodeURIComponent(item.slug);
-          const art = document.createElement("article");
-          art.className = "b-post";
-
-          const mediaLink = document.createElement("a");
-          mediaLink.className = "b-post-media";
-          mediaLink.href = href;
-          const img = document.createElement("img");
-          img.src = item.image || imageForSlug(item.slug, start + idx);
-          img.alt = item.title;
-          img.loading = idx < 2 ? "eager" : "lazy";
-          img.width = 350;
-          img.height = 250;
-          mediaLink.appendChild(img);
-
-          const body = document.createElement("div");
-          body.className = "b-post-body";
-
-          const dateRow = document.createElement("div");
-          dateRow.className = "b-post-date";
-          dateRow.innerHTML = calSvg;
-          const dateSpan = document.createElement("span");
-          dateSpan.textContent = "Published on · " + item.date;
-          dateRow.appendChild(dateSpan);
-
-          const h2 = document.createElement("h2");
-          h2.className = "b-post-title";
-          const titleLink = document.createElement("a");
-          titleLink.href = href;
-          titleLink.textContent = item.title;
-          h2.appendChild(titleLink);
-
-          const p = document.createElement("p");
-          p.className = "b-post-excerpt";
-          p.textContent = item.dek;
-
-          const cta = document.createElement("a");
-          cta.className = "b-read-btn";
-          cta.href = href;
-          cta.textContent = "Read More";
-
-          body.append(dateRow, h2, p, cta);
-          art.append(mediaLink, body);
-          feedEl.appendChild(art);
+        const msg = document.createElement("div");
+        msg.textContent = `No notes published under "${topicLabelFor(activeTopic)}" yet.`;
+        const resetBtn = document.createElement("button");
+        resetBtn.type = "button";
+        resetBtn.textContent = "Show all notes";
+        resetBtn.addEventListener("click", () => {
+          activeTopic = "all";
+          currentPage = 1;
+          try {
+            const nextUrl = new URL(location.href);
+            nextUrl.searchParams.set("topic", "all");
+            history.replaceState(null, "", nextUrl.toString());
+          } catch (_) {}
+          renderView();
         });
+        empty.append(msg, resetBtn);
+        gridEl.appendChild(empty);
+      } else {
+        slice.forEach((item, idx) => gridEl.appendChild(buildCard(item, idx < 3)));
       }
 
       if (pageInput) pageInput.value = String(currentPage);
@@ -276,16 +420,16 @@
       if (nextBtn) nextBtn.disabled = currentPage >= totalPages;
     }
 
-    if (prevBtn) prevBtn.addEventListener("click", () => { renderPage(currentPage - 1); window.scrollTo({ top: 0, behavior: "smooth" }); });
-    if (nextBtn) nextBtn.addEventListener("click", () => { renderPage(currentPage + 1); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    if (prevBtn) prevBtn.addEventListener("click", () => { currentPage -= 1; renderView(); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    if (nextBtn) nextBtn.addEventListener("click", () => { currentPage += 1; renderView(); window.scrollTo({ top: 0, behavior: "smooth" }); });
     if (pageInput) {
       pageInput.addEventListener("change", () => {
         const n = parseInt(pageInput.value, 10);
-        if (Number.isFinite(n)) renderPage(n);
+        if (Number.isFinite(n)) { currentPage = n; renderView(); }
         else pageInput.value = String(currentPage);
       });
     }
 
-    renderPage(currentPage);
+    renderView();
   })();
 })();

@@ -48,16 +48,17 @@
   const entry = map.get(slug) || list[0];
   if (!entry) return;
 
-  const SLUG_IMAGES = {
-    "church-hurt": "../img/editorial/healing.webp",
-    "anxiety-and-peace": "../img/editorial/ocean.webp",
-    "when-god-seems-silent": "../img/editorial/stars.webp",
-    "doubt-and-faith": "../img/editorial/mountain.webp",
-    "grief-and-loss": "../img/editorial/rain.webp",
-    "forgiveness-and-boundaries": "../img/editorial/sunrise.webp"
+  const SLUG_META = {
+    "church-hurt": { topic: "community", label: "Community", image: "../img/editorial/healing.webp", date: "December 14, 2026" },
+    "anxiety-and-peace": { topic: "practice", label: "Practice", image: "../img/editorial/ocean.webp", date: "December 14, 2026" },
+    "when-god-seems-silent": { topic: "doubt", label: "Doubt", image: "../img/editorial/stars.webp", date: "December 14, 2026" },
+    "doubt-and-faith": { topic: "doubt", label: "Doubt", image: "../img/editorial/mountain.webp", date: "December 14, 2026" },
+    "grief-and-loss": { topic: "reading", label: "Reading", image: "../img/editorial/rain.webp", date: "December 14, 2026" },
+    "forgiveness-and-boundaries": { topic: "practice", label: "Practice", image: "../img/editorial/sunrise.webp", date: "December 14, 2026" }
   };
 
   const v = entry[type].en;
+  const meta = SLUG_META[entry.slug] || { topic: "reading", label: "Reading", image: "../img/editorial/bible.webp", date: "December 14, 2026" };
   const $ = (id) => document.getElementById(id);
   document.documentElement.lang = "en";
   document.title = v.title + " | Not Your Bible Chat";
@@ -65,18 +66,39 @@
   if ($("dek")) $("dek").textContent = v.dek;
   if ($("crumbTitle")) $("crumbTitle").textContent = v.title;
   if ($("kind")) $("kind").textContent = type === "article" ? "Blog" : "Podcast";
-  if ($("readtime")) $("readtime").textContent = type === "article" ? "5 min read" : "Editorial script";
+  const items = type === "article" ? (v.paras || []) : (v.script || []);
+  const wordCount = [v.dek || "", ...items].join(" ").trim().split(/\s+/).filter(Boolean).length;
+  const estMins = Math.max(2, Math.ceil(wordCount / 200));
+  if ($("readtime")) $("readtime").textContent = type === "article" ? `${estMins} min read` : "Editorial script";
   const dateEl = $("pubdate");
-  if (dateEl && entry.date) dateEl.textContent = entry.date;
+  if (dateEl) dateEl.textContent = entry.date || meta.date;
+  const catEl = $("articleCat");
+  if (catEl) {
+    const tKey = String(entry.category || entry.topic || meta.topic).toLowerCase().replace(/[\s_]+/g, "-");
+    catEl.textContent = entry.categoryLabel || meta.label;
+    catEl.href = "./?topic=" + encodeURIComponent(tKey);
+  }
   const heroImg = $("heroImg");
   if (heroImg) {
-    heroImg.src = entry.image || SLUG_IMAGES[entry.slug] || "../img/editorial/bible.webp";
+    heroImg.src = entry.image || meta.image;
     heroImg.alt = v.title;
+  }
+
+  // Highlighted quote block (uses explicit article quote if present, otherwise highlights article dek cleanly)
+  const quoteBox = $("articleQuote");
+  const quoteText = $("articleQuoteText");
+  const quoteCite = $("articleQuoteCite");
+  if (quoteBox && quoteText) {
+    const qStr = entry.quote || v.quote || v.dek || "";
+    if (qStr) {
+      quoteText.textContent = `“${qStr}”`;
+      if (quoteCite) quoteCite.textContent = entry.quoteRef || v.quoteRef || "— Constantin Daniel Ziegler";
+      quoteBox.hidden = false;
+    }
   }
 
   const body = $("bodycopy");
   body.innerHTML = "";
-  const items = type === "article" ? (v.paras || []) : (v.script || []);
   items.forEach((t) => {
     const p = document.createElement("p");
     p.textContent = t;
@@ -103,12 +125,11 @@
       body.appendChild(ul);
     }
 
-    const cta = document.createElement("a");
-    cta.className = "b-app-cta";
-    const topicParam = entry.slug.replace(/-/g, "_");
-    cta.href = "../index.html?app=1&topic=" + encodeURIComponent(topicParam) + "&lang=en";
-    cta.textContent = "Talk this through in Not Your Bible Chat →";
-    body.appendChild(cta);
+    const askBtn = $("articleAskBtn");
+    if (askBtn) {
+      const topicParam = entry.slug.replace(/-/g, "_");
+      askBtn.href = "../index.html?app=1&topic=" + encodeURIComponent(topicParam) + "&lang=en";
+    }
 
     // Populate inline Table of Contents from any <h2> headings in the article
     const tocBox = $("tocBox");
@@ -138,7 +159,10 @@
 
   document.querySelectorAll("[data-lang]").forEach((a) => { a.hidden = true; });
   if ($("back")) {
-    $("back").href = "./";
-    if (type !== "article") $("back").textContent = "← Podcast";
+    $("back").href = "./?topic=all";
+    if (type !== "article") {
+      $("back").href = "./";
+      $("back").textContent = "← Podcast";
+    }
   }
 })();
