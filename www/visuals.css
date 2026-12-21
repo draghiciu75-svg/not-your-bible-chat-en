@@ -470,3 +470,6 @@ dialog.nybc-photo-lightbox img {
 .nybc-verse-credit { margin-top: 14px; font-size: .78rem; color: var(--tbc-muted, #637184); }
 .tbc-blog-signoff h3 { color: #fff; }
 .tbc-blog-signoff p { color: rgba(255,255,255,.78); }
+/* Calmer hero: no floating labels over the phone; the quick-start bar appears only after scrolling. */
+#landingShell .tbc-floating-notes { display: none; }
+.tbc-sticky-bar:not(.show) { visibility: hidden; }
