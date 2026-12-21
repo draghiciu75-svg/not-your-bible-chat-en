@@ -3157,7 +3157,7 @@
       });
       if (res.status === 409) {
         await syncServerStatus();
-        st.textContent = "✓ Abonamentul tău Premium este deja activ.";
+        st.textContent = "✓ Your Premium subscription is already active.";
         return;
       }
       if (res.ok) {

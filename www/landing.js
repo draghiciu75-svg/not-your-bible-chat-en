@@ -12,9 +12,9 @@
       annual: { price: "200 lei", period: "/ an", note: "2 luni gratuit · Până la 100 mesaje/zi · Anulezi oricând" }
     },
     EUR: {
-      weekly: { price: "5 €", period: "/ Wo.", note: "Bis zu 100 Nachrichten/Tag · Jederzeit kündbar" },
-      monthly: { price: "20 €", period: "/ Mo.", note: "Bis zu 100 Nachrichten/Tag · Flexibel" },
-      annual: { price: "200 €", period: "/ Jahr", note: "2 Monate gratis · Bis zu 100 Nachrichten/Tag · Jederzeit kündbar" }
+      weekly: { price: "5 €", period: "/ wk", note: "Up to 100 AI messages/day · Cancel anytime" },
+      monthly: { price: "20 €", period: "/ mo", note: "Up to 100 AI messages/day · Most flexible" },
+      annual: { price: "200 €", period: "/ yr", note: "2 months free · Up to 100 AI messages/day · Cancel anytime" }
     },
     USD: {
       weekly: { price: "$5", period: "/ wk", note: "Up to 100 AI messages/day · Cancel anytime" },

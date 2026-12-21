@@ -1,68 +1,65 @@
-# Ghid de editare și adăugare conținut — Not Your Bible Chat (English Edition)
+# Content Editing Guide — Not Your Bible Chat (English Edition)
 
-Poți modifica sau adăuga conținut în **două moduri simple**, fără să atingi codul aplicației:
+Edit or add content in **two simple ways** without touching application code:
 
 ---
 
-## Metoda 1 (cea mai ușoară): Admin Studio — direct din browser
+## Method 1 (Easiest): Admin Studio — Directly in Your Browser
 
-Deschide direct panoul de editare:
+Open the live content studio:
 `https://draghiciu75-svg.github.io/not-your-bible-chat-en/?app=1&tab=admin`
 
-### Ce poți adăuga, modifica sau șterge vizual din Admin Studio:
-- **+ Lessons** — lecții biblice & interpretări (apar în *Explore* și ghidează răspunsurile AI)
-- **+ Daily Reflections** — reflecțiile zilnice (poți adăuga noi sau apăsa **Edit** pe oricare existentă)
-- **+ Taboo Q&A** — întrebări și răspunsuri (apar pe Landing *Questions*, în *Explore* și în aplicația mobilă)
-- **+ Study Plans** — planuri ghidate pe 1–3 zile (apar în *Today* și în aplicația mobilă)
-- **+ Blog & Podcast** — articole de blog și scenarii de podcast (apar automat pe Landing *Blog*, în `/blog/` și în `/podcast/`, inclusiv editarea articolelor existente!)
-- **⚙️ AI & Payments** — instrucțiuni suplimentare pentru AI, linkuri Stripe și coduri gratuite de susținător/bursă
+### What you can add, edit, or delete visually:
+- **+ Lessons** — Bible lessons & interpretations (shown in *Explore* and fed into AI context)
+- **+ Daily Reflections** — all 30 English daily reflections (click **Edit** on any item or add new ones)
+- **+ Taboo Q&A** — questions & answers (shown on Landing *Questions*, in *Explore*, and in the mobile app)
+- **+ Study Plans** — 1–3 day guided plans (shown on *Today* and in the mobile app)
+- **+ Blog & Podcast** — edit the 6 built-in English articles/scripts or publish new ones (shown automatically on Landing *Blog*, `/blog/`, and `/podcast/`)
+- **⚙️ AI & Billing** — extra AI instructions, Stripe payment links, and free scholarship codes
 
-### Cum publici live (2 opțiuni):
-1. **Publicare automată cu 1 clic (GitHub Token — configurare de 60 de secunde):**
-   - Intră pe https://github.com/settings/personal-access-tokens/new
-   - La **Repository access**, alege **Only select repositories** → `not-your-bible-chat-en`.
-   - La **Repository permissions → Contents**, alege **Read and write**.
-   - Apasă **Generate token**, copiază token-ul (`github_pat_...`), lipește-l în Admin Studio și apasă **Unlock Admin**.
-   - De acum încolo, orice salvezi sau modifici face commit automat în `www/cloud-content.json` și apare live pe site + mobil în ~1 minut.
-2. **Fără token (preview local + descărcare JSON):**
-   - Poți adăuga/modifica conținut direct în Admin Studio (se salvează local pentru preview instant).
-   - Apasă **⬇ Download cloud-content.json** și înlocuiește fișierul `www/cloud-content.json` pe GitHub.
+### Publish live with 1 click (GitHub Token — 60-second setup):
+1. Open https://github.com/settings/personal-access-tokens/new
+2. Under **Repository access**, select **Only select repositories** → `not-your-bible-chat-en`.
+3. Under **Permissions → Contents**, select **Read and write** and click **Generate token**.
+4. Paste the token (`github_pat_...`) into Admin Studio and click **Unlock Admin**.
+5. Every save commits directly to `www/cloud-content.json` and deploys live in ~1–2 minutes.
+
+*(Without a token, edits save locally for instant preview and can be downloaded via **⬇ Download cloud-content.json**.)*
 
 ---
 
-## Metoda 2: Editare directă pe GitHub (fără token, fără build)
+## Method 2: Edit Directly on GitHub (No Token, No Build)
 
-Deschide cu creionul (Edit) pe GitHub:
+Edit `www/cloud-content.json` directly with the pencil icon on GitHub:
 https://github.com/draghiciu75-svg/not-your-bible-chat-en/edit/main/www/cloud-content.json
 
-Structura fișierului `www/cloud-content.json`:
-- `"daily": [...]` — reflecțiile zilnice (cele 30 existente + orice reflecție nouă pusă la începutul listei)
-- `"notes": [...]` — lecții și interpretări
-- `"qas": [...]` — întrebări Tabu Q&A
-- `"plans": [...]` — planuri ghidate
-- `"articles": [...]` — articole de blog și episoade podcast noi sau modificate
-
-După ce apeși **Commit changes**, site-ul se actualizează automat în ~1 minut.
+Top-level sections:
+- `"daily": [...]` — daily reflections
+- `"notes": [...]` — lessons & interpretations
+- `"qas": [...]` — Taboo Q&As
+- `"plans": [...]` — guided study plans
+- `"articles": [...]` — blog articles & podcast scripts
 
 ---
 
-## Unde se află celelalte texte (dacă vrei să le modifici direct în repo)
+## Other Files in the Repository
 
-| Ce vrei să modifici | Fișier | Note |
+| What you want to edit | File | Notes |
 | --- | --- | --- |
-| **Reflecții, lecții, Q&A, planuri, blog/podcast noi sau modificate** | `www/cloud-content.json` *(sau Admin Studio)* | Fără build — live în ~1 minut |
-| **Cele 6 articole & 6 episoade podcast inițiale** | `www/editorial-data.js` | Formatat lizibil; poți edita și din Admin Studio → `+ Blog & Podcast` |
-| **Texte UI (butoane, etichete aplicație)** | `www/content.js` | Rulează `npm run sync:surfaces` (copiază în `mobile/js/content.js`) |
-| **Texte Landing Page (Hero, Features, Pricing, FAQ)** | `www/index.html` și `www/landing.js` | Commit + push pe `main` |
-| **Pagini SEO întrebări (12 pagini EN)** | `www/questions/en/q01.html`–`q12.html` | Commit + push pe `main` |
-| **Politica de confidențialitate & Termeni** | `shared/privacy.html`, `shared/terms.html` | Rulează `npm run sync:surfaces` (propagă în `www/`, `public/`, `mobile/`) |
+| **Daily reflections, lessons, Q&As, plans, blog/podcast** | `www/cloud-content.json` *(or Admin Studio)* | No build needed — live in ~1–2 min |
+| **Initial 6 blog articles & 6 podcast scripts** | `www/editorial-data.js` | Pretty-printed JSON; also editable from Admin Studio → `+ Blog & Podcast` |
+| **App UI labels** | `www/content.js` | Run `npm run sync:surfaces` (syncs `mobile/js/content.js`) |
+| **Landing page copy** | `www/index.html`, `www/landing-i18n.js`, `www/landing.js` | Commit + push to `main` |
+| **12 English SEO question pages** | `www/questions/en/q01.html`–`q12.html` | Commit + push to `main` |
+| **Privacy Policy & Terms (real business/GDPR details)** | `shared/privacy.html`, `shared/terms.html` | Run `npm run sync:surfaces` (copies to `www/`, `public/`, `mobile/`) |
 
 ---
 
-## Verificare rapidă (opțional, local)
-
+## Local Verification
 ```bash
 npm run check:content
 npm run sync:surfaces:check
+npm run check:store
 npm test
+npm run check:launch:strict
 ```

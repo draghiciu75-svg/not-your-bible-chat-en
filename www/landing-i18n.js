@@ -281,7 +281,7 @@
         r3t: "3-Day Guided Plans",
         r3s: "Short daily steps for healing and clarity",
         m1: "3 voices: Counseling, Self-Irony, Theological Stand-Up",
-        m2: "Available in English, Romanian & German",
+        m2: "English Edition · Web, iOS & Android",
         m3: "Works instantly on Web, iOS & Android (PWA)",
         m4: "Built-in Audio for every daily reflection",
         m5: "Interactive Bible Quiz without boring clichés",
@@ -313,12 +313,12 @@
         f3quote: "“Here we laugh at rigidity and take people seriously.”"
       },
       carousel: [
-        { href: "./ghid/church-hurt.html", tag: "Church-Hurt", bg: "linear-gradient(135deg,#152520,#2b6e5d)", title: "Healing from church-hurt: keeping your soul whole", desc: "Why exhaustion with religious institutions is not the failure of your faith.", date: "Dec 2026", author: "Constantin Ziegler" },
-        { href: "./ghid/anxietate-si-pace.html", tag: "Anxiety & Peace", bg: "linear-gradient(135deg,#1e3a5f,#2563eb)", title: "2 a.m. anxiety: 3 minutes of peace without clichés", desc: "Guided breathing, Matthew 11:28, and simple steps when your mind won’t stop.", date: "Dec 2026", author: "Constantin Ziegler" },
-        { href: "./ghid/cand-dumnezeu-tace.html", tag: "Hard Questions", bg: "linear-gradient(135deg,#3b2619,#b84a2d)", title: "When God feels silent: why silence isn’t abandonment", desc: "Why heaven sometimes feels on Do Not Disturb and what Scripture says about free faith.", date: "Dec 2026", author: "Constantin Ziegler" },
-        { href: "./ghid/indoiala-si-credinta.html", tag: "Doubt", bg: "linear-gradient(135deg,#312e81,#6366f1)", title: "Doubt is not a sin: living honest faith without masks", desc: "Why doubt is proof your mind is still working and how biblical figures asked hard questions.", date: "Dec 2026", author: "Constantin Ziegler" },
-        { href: "./ghid/doliu-si-pierdere.html", tag: "Grief & Loss", bg: "linear-gradient(135deg,#1f2937,#4b5563)", title: "Grief and loss: what helps when words run out", desc: "Walking through sorrow without painful platitudes and verses that genuinely comfort.", date: "Dec 2026", author: "Constantin Ziegler" },
-        { href: "./ghid/iertare-fara-vinovatie.html", tag: "Boundaries & Grace", bg: "linear-gradient(135deg,#065f46,#10b981)", title: "Forgiveness without toxic guilt: grace keeps boundaries", desc: "The vital difference between releasing bitterness and welcoming abuse back.", date: "Dec 2026", author: "Constantin Ziegler" }
+        { href: "./blog/article.html?slug=church-hurt", tag: "Church-Hurt", bg: "linear-gradient(135deg,#152520,#2b6e5d)", title: "Healing from church-hurt: keeping your soul whole", desc: "Why exhaustion with religious institutions is not the failure of your faith.", date: "Dec 2026", author: "Constantin Ziegler" },
+        { href: "./blog/article.html?slug=anxiety-and-peace", tag: "Anxiety & Peace", bg: "linear-gradient(135deg,#1e3a5f,#2563eb)", title: "2 a.m. anxiety: 3 minutes of peace without clichés", desc: "Guided breathing, Matthew 11:28, and simple steps when your mind won’t stop.", date: "Dec 2026", author: "Constantin Ziegler" },
+        { href: "./blog/article.html?slug=when-god-seems-silent", tag: "Hard Questions", bg: "linear-gradient(135deg,#3b2619,#b84a2d)", title: "When God feels silent: why silence isn’t abandonment", desc: "Why heaven sometimes feels on Do Not Disturb and what Scripture says about free faith.", date: "Dec 2026", author: "Constantin Ziegler" },
+        { href: "./blog/article.html?slug=doubt-and-faith", tag: "Doubt", bg: "linear-gradient(135deg,#312e81,#6366f1)", title: "Doubt is not a sin: living honest faith without masks", desc: "Why doubt is proof your mind is still working and how biblical figures asked hard questions.", date: "Dec 2026", author: "Constantin Ziegler" },
+        { href: "./blog/article.html?slug=grief-and-loss", tag: "Grief & Loss", bg: "linear-gradient(135deg,#1f2937,#4b5563)", title: "Grief and loss: what helps when words run out", desc: "Walking through sorrow without painful platitudes and verses that genuinely comfort.", date: "Dec 2026", author: "Constantin Ziegler" },
+        { href: "./blog/article.html?slug=forgiveness-and-boundaries", tag: "Boundaries & Grace", bg: "linear-gradient(135deg,#065f46,#10b981)", title: "Forgiveness without toxic guilt: grace keeps boundaries", desc: "The vital difference between releasing bitterness and welcoming abuse back.", date: "Dec 2026", author: "Constantin Ziegler" }
       ],
       qa: {
         meta: "Updated: December 2026 · Constantin Ziegler",
@@ -374,13 +374,13 @@
       },
       faq: {
         q1: "How is \"Not your bible chat\" different from mainstream Bible Chat apps?",
-        a1Html: "\"Not your bible chat\" is crafted directly by <strong>Constantin Ziegler</strong> (M.A. Theology, Friedensau · 20+ years counseling), with real room for doubt, warm humor, zero guilt, and genuine connection to the human community <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"Not your church\"</a>.",
+        a1Html: "\"Not your bible chat\" is crafted directly by <strong>Constantin Ziegler</strong> (M.A. Theology, Friedensau · 20+ years counseling), with real room for doubt, warm humor, zero guilt, and genuine connection to the human community <a href=\"https://draghiciu75-svg.github.io/not-your-church-en/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"Not your church\"</a>.",
         q2: "Can I use the app for free?",
         a2: "Yes! Daily reflection, emotion-based verses, core library, Bible quiz, 60-second breath exercise, private journal, and 5 live AI chats every day are always free — with zero ads.",
         q3: "How do the 7-day free trial and cancellation work?",
         a3: "On Monthly and Annual plans you can try everything free for 7 days and cancel anytime with 1 click, with zero hidden contracts. If you’re going through a tough financial season, you can always request a free scholarship code.",
         q4: "Does it work on iPhone, Android, and desktop?",
-        a4: "Yes — it runs instantly in the browser on any device and installs cleanly to your home screen (PWA) like a native app, in English, Romanian, and German.",
+        a4: "Yes — it runs instantly in the browser on any device and installs cleanly to your home screen (PWA) like a native app.",
         q5: "Is this app a replacement for psychotherapy or medical care?",
         a5: "No. \"Not your bible chat\" offers spiritual reflection, biblical context, and daily guidance — not medical diagnosis or psychotherapy. In an acute crisis, please call emergency services immediately: 988 (US/Canada), 112 (EU), or 0800 111 0 111 (Germany)."
       },
@@ -444,7 +444,7 @@
           "✦ Zero guilt",
           "✦ 3-minute daily peace",
           "✦ \"Not your bible chat\"",
-          "✦ EN · RO · DE",
+          "✦ English Edition",
           "✦ Crafted by Constantin Ziegler (20+ yrs)",
           "✦ \"Not your church\""
         ],

@@ -628,9 +628,12 @@ test("www/offers.html: pagină Android & iOS + oferte 5/20/200 aliniate și link
   for (const id of ["ios", "android", "plans", "compare", "faq"]) {
     assert.match(offers, new RegExp(`id="${id}"`), `Lipsește #${id} în www/offers.html`);
   }
-  assert.match(offers, /5 lei/);
-  assert.match(offers, /20 lei/);
-  assert.match(offers, /200 lei/);
+  assert.match(offers, /\$5/);
+  assert.match(offers, /\$20/);
+  assert.match(offers, /\$200/);
+  assert.match(offers, /5 €/);
+  assert.match(offers, /20 €/);
+  assert.match(offers, /200 €/);
   assert.match(offers, /\/api\/checkout/);
 
   const styles = fs.readFileSync(new URL("../www/styles.css", import.meta.url), "utf8");
