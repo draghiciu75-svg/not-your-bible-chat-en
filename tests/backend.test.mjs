@@ -777,10 +777,10 @@ test("www/ landing, editorial & SW syntax + sitemap integrity", async () => {
   const pagesWf = fs.readFileSync(new URL("../.github/workflows/pages.yml", import.meta.url), "utf8");
   assert.match(pagesWf, /cp -r public\/media www\/media/);
   const sitemap = fs.readFileSync(new URL("../www/sitemap.xml", import.meta.url), "utf8");
-  assert.match(sitemap, /\/not-your-bible-chat\/offers\.html<\/loc>/);
-  assert.match(sitemap, /\/not-your-bible-chat\/blog\/<\/loc>/);
-  assert.match(sitemap, /\/not-your-bible-chat\/articles\/<\/loc>/);
-  assert.match(sitemap, /\/not-your-bible-chat\/podcast\/<\/loc>/);
+  assert.match(sitemap, /\/not-your-bible-chat-en\/offers\.html<\/loc>/);
+  assert.match(sitemap, /\/not-your-bible-chat-en\/blog\/<\/loc>/);
+  assert.match(sitemap, /\/not-your-bible-chat-en\/articles\/<\/loc>/);
+  assert.match(sitemap, /\/not-your-bible-chat-en\/podcast\/<\/loc>/);
 
   // Zero external Unsplash image requests in visuals.js (all localized as .webp)
   const wwwVis = fs.readFileSync(new URL("../www/visuals.js", import.meta.url), "utf8");
