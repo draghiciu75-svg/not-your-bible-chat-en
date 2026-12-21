@@ -247,8 +247,6 @@ try {
       await page.keyboard.press("Escape");
       assert.equal(await page.evaluate(() => !document.getElementById("tbcResourcesDrop").open), true);
 
-      await page.click('[data-ld-lang="en"]');
-      await page.waitForTimeout(100);
       assert.equal((await page.textContent("#tbcResourcesLbl")).trim(), "Resources");
 
       await page.click("#tbcCmdBtn");
