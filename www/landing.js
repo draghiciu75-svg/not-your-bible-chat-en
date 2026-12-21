@@ -819,7 +819,7 @@
       f4Cta: "Open Private Journal →",
       f1Bullets: [
         "Pick your tone: Warm Self-Irony, Gentle Counseling, or Theological Stand-up",
-        "Available instantly in English, Romanian, and German",
+        "Available instantly in English",
         "Automatic crisis safety detection with real emergency helplines"
       ],
       f2Bullets: [
