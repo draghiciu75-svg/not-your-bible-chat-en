@@ -316,8 +316,20 @@ async function loadCloud() {
     const r = await fetch(`${SITE}/cloud-content.json?v=${Math.floor(Date.now() / 3.6e6)}`, { signal: ctl.signal });
     if (!r.ok) return;
     const d = await r.json();
-    const ok = (x) => x && typeof x === "object" && (x.ro || x.en || x.de);
-    const merge = (dst, src) => (Array.isArray(src) ? src.filter(ok).forEach((x) => { if (!dst.some((y) => y.id && y.id === x.id)) dst.unshift(x); }) : 0);
+    const norm = (x) => {
+      if (!x || typeof x !== "object") return null;
+      if (x.en || x.ro || x.de) return x;
+      if (x.title || x.question) return { id: x.id, tag: x.tag, badge: x.badge, en: x };
+      return null;
+    };
+    const merge = (dst, src) => {
+      if (!Array.isArray(src)) return;
+      src.map(norm).filter(Boolean).forEach((x) => {
+        const idx = x.id ? dst.findIndex((y) => y.id === x.id) : -1;
+        if (idx >= 0) dst[idx] = x;
+        else dst.unshift(x);
+      });
+    };
     merge(C.daily, d.daily); merge(C.qas, d.qas); merge(C.plans, d.plans);
     renderAll();
   } catch (_) {}

@@ -68,10 +68,27 @@ export interface FounderConfig {
   updatedAt?: string;
 }
 
+export interface CloudArticle {
+  id: string;
+  slug: string;
+  cat: string;
+  tag: string;
+  date: string;
+  title: string;
+  dek: string;
+  paras: string[];
+  refs: [string, string][];
+  podcastTitle?: string;
+  podcastScript?: string[];
+  createdAt: string;
+  updatedAt?: string;
+}
+
 const NOTES_KEY = "all-notes";
 const DAILY_KEY = "daily-reflections";
 const QA_KEY = "taboo-qas";
 const PLANS_KEY = "study-plans";
+const ARTICLES_KEY = "cloud-articles";
 const CONFIG_KEY = "founder-config";
 
 const DEFAULT_CONFIG: FounderConfig = {
@@ -134,11 +151,12 @@ function safeUrl(val: unknown): string {
 }
 
 async function readAllContent(store: ReturnType<typeof getStore>) {
-  const [rawNotes, rawDaily, rawQas, rawPlans, rawCfg] = await Promise.all([
+  const [rawNotes, rawDaily, rawQas, rawPlans, rawArticles, rawCfg] = await Promise.all([
     store.get(NOTES_KEY, { type: "json" }).catch(() => null),
     store.get(DAILY_KEY, { type: "json" }).catch(() => null),
     store.get(QA_KEY, { type: "json" }).catch(() => null),
     store.get(PLANS_KEY, { type: "json" }).catch(() => null),
+    store.get(ARTICLES_KEY, { type: "json" }).catch(() => null),
     store.get(CONFIG_KEY, { type: "json" }).catch(() => null)
   ]);
 
@@ -146,6 +164,7 @@ async function readAllContent(store: ReturnType<typeof getStore>) {
   const daily: DailyReflection[] = Array.isArray(rawDaily) ? rawDaily : [];
   const qas: TabooQA[] = Array.isArray(rawQas) ? rawQas : [];
   const plans: StudyPlan[] = Array.isArray(rawPlans) ? rawPlans : [];
+  const articles: CloudArticle[] = Array.isArray(rawArticles) ? rawArticles : [];
   const cfg: FounderConfig = {
     ...DEFAULT_CONFIG,
     ...(rawCfg && typeof rawCfg === "object" ? rawCfg : {}),
@@ -160,7 +179,7 @@ async function readAllContent(store: ReturnType<typeof getStore>) {
       : []
   };
 
-  return { notes, daily, qas, plans, cfg };
+  return { notes, daily, qas, plans, articles, cfg };
 }
 
 export default async (req: Request, context: Context) => {
@@ -168,7 +187,7 @@ export default async (req: Request, context: Context) => {
 
   if (req.method === "GET") {
     try {
-      const { notes, daily, qas, plans, cfg } = await readAllContent(store);
+      const { notes, daily, qas, plans, articles, cfg } = await readAllContent(store);
       const paymentLinks = {
         ronUrl: Netlify.env.get("STRIPE_LINK_RON") || cfg.paymentLinks.ronUrl || "",
         eurUrl: Netlify.env.get("STRIPE_LINK_EUR") || cfg.paymentLinks.eurUrl || "",
@@ -181,6 +200,7 @@ export default async (req: Request, context: Context) => {
           daily,
           qas,
           plans,
+          articles,
           publicConfig: {
             paymentLinks,
             stripeApiReady: Boolean(Netlify.env.get("STRIPE_SECRET_KEY")),
@@ -217,14 +237,14 @@ export default async (req: Request, context: Context) => {
     const kind = typeof body.kind === "string" ? body.kind : "note";
 
     try {
-      const { notes, daily, qas, plans, cfg } = await readAllContent(store);
+      const { notes, daily, qas, plans, articles, cfg } = await readAllContent(store);
 
       if (action === "verify") {
         return Response.json({
           ok: true,
           cloudEnabled: true,
           adminConfig: cfg,
-          counts: { notes: notes.length, daily: daily.length, qas: qas.length, plans: plans.length }
+          counts: { notes: notes.length, daily: daily.length, qas: qas.length, plans: plans.length, articles: articles.length }
         });
       }
 
@@ -281,7 +301,7 @@ export default async (req: Request, context: Context) => {
             createdAt: new Date().toISOString()
           };
           const updated =
-            action === "edit"
+            action === "edit" && daily.some((d) => d.id === entry.id)
               ? daily.map((d) => (d.id === entry.id ? entry : d))
               : [entry, ...daily].slice(0, 150);
           await store.setJSON(DAILY_KEY, updated);
@@ -317,7 +337,7 @@ export default async (req: Request, context: Context) => {
             createdAt: new Date().toISOString()
           };
           const updated =
-            action === "edit"
+            action === "edit" && qas.some((q) => q.id === entry.id)
               ? qas.map((q) => (q.id === entry.id ? entry : q))
               : [entry, ...qas].slice(0, 150);
           await store.setJSON(QA_KEY, updated);
@@ -363,11 +383,66 @@ export default async (req: Request, context: Context) => {
             createdAt: new Date().toISOString()
           };
           const updated =
-            action === "edit"
+            action === "edit" && plans.some((p) => p.id === entry.id)
               ? plans.map((p) => (p.id === entry.id ? entry : p))
               : [entry, ...plans].slice(0, 40);
           await store.setJSON(PLANS_KEY, updated);
           return Response.json({ ok: true, item: entry, plans: updated });
+        }
+      }
+
+      /* ---------- KIND: BLOG ARTICLE & PODCAST SCRIPT ---------- */
+      if (kind === "article") {
+        if (action === "delete") {
+          const targetSlug = typeof body.slug === "string" ? body.slug : (typeof body.id === "string" ? body.id : "");
+          const filtered = articles.filter((a) => a.slug !== targetSlug && a.id !== targetSlug);
+          await store.setJSON(ARTICLES_KEY, filtered);
+          return Response.json({ ok: true, articles: filtered });
+        }
+        if (action === "add" || action === "edit") {
+          const title = typeof body.title === "string" ? body.title.trim().slice(0, 180) : "";
+          const paras = Array.isArray(body.paras)
+            ? body.paras.map((p: unknown) => String(p || "").trim().slice(0, 3000)).filter(Boolean).slice(0, 40)
+            : [];
+          if (!title || !paras.length) {
+            return Response.json({ error: "Article title and paragraphs are required." }, { status: 400 });
+          }
+          const slug = String(body.slug || body.id || title)
+            .toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-+|-+$/g, "")
+            .slice(0, 80) || `article-${Date.now()}`;
+          const podcastScript = Array.isArray(body.podcastScript)
+            ? body.podcastScript.map((p: unknown) => String(p || "").trim().slice(0, 3000)).filter(Boolean).slice(0, 40)
+            : [];
+          const refs: [string, string][] = Array.isArray(body.refs)
+            ? body.refs
+                .filter((r: unknown) => Array.isArray(r) && r.length >= 2)
+                .map((r: any) => [String(r[0] || "").trim().slice(0, 120), safeUrl(r[1])] as [string, string])
+                .filter(([l, u]) => Boolean(l && u))
+                .slice(0, 15)
+            : [];
+          const entry: CloudArticle = {
+            id: slug,
+            slug,
+            cat: typeof body.cat === "string" ? body.cat.trim().slice(0, 40) : "ideas",
+            tag: typeof body.tag === "string" && body.tag.trim() ? body.tag.trim().slice(0, 60) : "Ideas & reflections",
+            date: typeof body.date === "string" ? body.date.trim().slice(0, 60) : new Date().toISOString().slice(0, 10),
+            title,
+            dek: typeof body.dek === "string" ? body.dek.trim().slice(0, 400) : "",
+            paras,
+            refs,
+            podcastTitle: typeof body.podcastTitle === "string" ? body.podcastTitle.trim().slice(0, 180) : "",
+            podcastScript,
+            createdAt: new Date().toISOString(),
+            updatedAt: new Date().toISOString()
+          };
+          const updated =
+            action === "edit" && articles.some((a) => a.slug === slug)
+              ? articles.map((a) => (a.slug === slug ? entry : a))
+              : [entry, ...articles].slice(0, 100);
+          await store.setJSON(ARTICLES_KEY, updated);
+          return Response.json({ ok: true, item: entry, articles: updated });
         }
       }
 

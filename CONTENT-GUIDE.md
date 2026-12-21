@@ -1,103 +1,68 @@
-# Ghid de editare a conținutului — Not Your Bible Chat
+# Ghid de editare și adăugare conținut — Not Your Bible Chat (English Edition)
 
-Acest ghid arată exact **unde** și **cum** poți adăuga sau modifica conținut (reflecții, lecții, ghiduri, texte UI, întrebări SEO, pagini legale) fără să atingi codul de funcționare.
+Poți modifica sau adăuga conținut în **două moduri simple**, fără să atingi codul aplicației:
 
 ---
 
-## Rezumat rapid — ce editezi unde
+## Metoda 1 (cea mai ușoară): Admin Studio — direct din browser
 
-| Ce vrei să schimbi | Unde | Comenzi necesare |
+Deschide direct panoul de editare:
+`https://draghiciu75-svg.github.io/not-your-bible-chat-en/?app=1&tab=admin`
+
+### Ce poți adăuga, modifica sau șterge vizual din Admin Studio:
+- **+ Lessons** — lecții biblice & interpretări (apar în *Explore* și ghidează răspunsurile AI)
+- **+ Daily Reflections** — reflecțiile zilnice (poți adăuga noi sau apăsa **Edit** pe oricare existentă)
+- **+ Taboo Q&A** — întrebări și răspunsuri (apar pe Landing *Questions*, în *Explore* și în aplicația mobilă)
+- **+ Study Plans** — planuri ghidate pe 1–3 zile (apar în *Today* și în aplicația mobilă)
+- **+ Blog & Podcast** — articole de blog și scenarii de podcast (apar automat pe Landing *Blog*, în `/blog/` și în `/podcast/`, inclusiv editarea articolelor existente!)
+- **⚙️ AI & Payments** — instrucțiuni suplimentare pentru AI, linkuri Stripe și coduri gratuite de susținător/bursă
+
+### Cum publici live (2 opțiuni):
+1. **Publicare automată cu 1 clic (GitHub Token — configurare de 60 de secunde):**
+   - Intră pe https://github.com/settings/personal-access-tokens/new
+   - La **Repository access**, alege **Only select repositories** → `not-your-bible-chat-en`.
+   - La **Repository permissions → Contents**, alege **Read and write**.
+   - Apasă **Generate token**, copiază token-ul (`github_pat_...`), lipește-l în Admin Studio și apasă **Unlock Admin**.
+   - De acum încolo, orice salvezi sau modifici face commit automat în `www/cloud-content.json` și apare live pe site + mobil în ~1 minut.
+2. **Fără token (preview local + descărcare JSON):**
+   - Poți adăuga/modifica conținut direct în Admin Studio (se salvează local pentru preview instant).
+   - Apasă **⬇ Download cloud-content.json** și înlocuiește fișierul `www/cloud-content.json` pe GitHub.
+
+---
+
+## Metoda 2: Editare directă pe GitHub (fără token, fără build)
+
+Deschide cu creionul (Edit) pe GitHub:
+https://github.com/draghiciu75-svg/not-your-bible-chat-en/edit/main/www/cloud-content.json
+
+Structura fișierului `www/cloud-content.json`:
+- `"daily": [...]` — reflecțiile zilnice (cele 30 existente + orice reflecție nouă pusă la începutul listei)
+- `"notes": [...]` — lecții și interpretări
+- `"qas": [...]` — întrebări Tabu Q&A
+- `"plans": [...]` — planuri ghidate
+- `"articles": [...]` — articole de blog și episoade podcast noi sau modificate
+
+După ce apeși **Commit changes**, site-ul se actualizează automat în ~1 minut.
+
+---
+
+## Unde se află celelalte texte (dacă vrei să le modifici direct în repo)
+
+| Ce vrei să modifici | Fișier | Note |
 | --- | --- | --- |
-| **Reflecția zilei, lecții, întrebări tabu, planuri (live)** | **Admin Studio** din aplicație (`?app=1`) | Niciuna pentru `www/` (e live instant). Opțional `npm run sync:cloud` pentru a copia și în `public/` |
-| **Texte UI (butoane, meniuri, mesaje RO/EN/DE)** | `www/content.js` | `npm run sync:surfaces` (sincronizează automat `mobile/js/content.js`), apoi commit + push |
-| **Ghiduri lungi & scripturi podcast (în app)** | `www/editorial-data.js` | Commit + push pe `main` |
-| **Pagini SEO ghid (HTML)** | `www/ghid/*.html` | Commit + push pe `main` |
-| **Pagini SEO întrebări (36 pagini RO/EN/DE)** | `www/questions/{ro,en,de}/q01.html`–`q12.html` | Commit + push pe `main` |
-| **Landing page (prezentare, hero, carduri, prețuri)** | `www/index.html`, `www/landing-i18n.js`, `www/landing.js` | Commit + push pe `main` |
-| **Conținut PWA Netlify (versete, reflecții, planuri, quiz)** | `public/dashboard-data.js` și `public/app.js` | Commit + push pe `main` |
-| **Politica de confidențialitate & Termeni (GDPR / PFA)** | `shared/privacy.html`, `shared/terms.html` | `npm run sync:surfaces` (copiază în `www/`, `public/`, `mobile/`), apoi commit + push |
+| **Reflecții, lecții, Q&A, planuri, blog/podcast noi sau modificate** | `www/cloud-content.json` *(sau Admin Studio)* | Fără build — live în ~1 minut |
+| **Cele 6 articole & 6 episoade podcast inițiale** | `www/editorial-data.js` | Formatat lizibil; poți edita și din Admin Studio → `+ Blog & Podcast` |
+| **Texte UI (butoane, etichete aplicație)** | `www/content.js` | Rulează `npm run sync:surfaces` (copiază în `mobile/js/content.js`) |
+| **Texte Landing Page (Hero, Features, Pricing, FAQ)** | `www/index.html` și `www/landing.js` | Commit + push pe `main` |
+| **Pagini SEO întrebări (12 pagini EN)** | `www/questions/en/q01.html`–`q12.html` | Commit + push pe `main` |
+| **Politica de confidențialitate & Termeni** | `shared/privacy.html`, `shared/terms.html` | Rulează `npm run sync:surfaces` (propagă în `www/`, `public/`, `mobile/`) |
 
 ---
 
-## 1. Cel mai ușor: Admin Studio (publicare live, fără editare de fișiere)
+## Verificare rapidă (opțional, local)
 
-1. Deschide aplicația: `https://draghiciu75-svg.github.io/not-your-bible-chat/?app=1`
-2. Intră în meniul **Admin Studio**.
-3. Introdu fie:
-   - un **GitHub Personal Access Token** (`ghp_...` / `github_pat_...`) pentru publicare direct în repository, **sau**
-   - parola configurată în Netlify la *Site configuration → Environment variables →* **`ADMIN_PASSWORD`** (folosită de `netlify/functions/notes.mts`).
-4. De aici poți publica live:
-   - **+ Reflecția Zilei** (apare pe tab-ul „Astăzi”)
-   - **+ Lecție / Interpretare**
-   - **+ Întrebare Tabu**
-   - **+ Plan de Studiu (3 zile)**
-   - **AI & Plăți** (instrucțiuni pentru chat, linkuri Stripe, coduri de bursă)
-
-> **Notă:** conținutul publicat în cloud din Admin Studio apare imediat în aplicația de pe GitHub Pages (`www/`). Dacă vrei să aduci acest conținut și în pachetul PWA Netlify (`public/`), rulează local `npm run sync:cloud` și fă commit.
-
----
-
-## 2. Texte de interfață (butoane, mesaje — RO / EN / DE)
-
-- **Fișier:** `www/content.js` (obiectul `window.NYBC_UI` cu secțiunile `ro`, `en`, `de`).
-- După orice modificare în `www/content.js`, rulează obligatoriu:
-  ```bash
-  npm run sync:surfaces
-  ```
-  *(echivalent cu `npm run mobile:sync-content` — copiază automat `www/content.js` în `mobile/js/content.js`; verificarea CI verifică această sincronizare).*
-
----
-
-## 3. Ghiduri editoriale, podcast și pagini SEO
-
-- **Ghiduri & scripturi podcast din aplicație:** editează `www/editorial-data.js` (păstrează cheile obiectelor și cele 3 limbi `ro` / `en` / `de`).
-- **Pagini SEO ghid (HTML):** editează fișierele din `www/ghid/`:
-  - `church-hurt.html`
-  - `anxietate-si-pace.html`
-  - `cand-dumnezeu-tace.html`
-  - `doliu-si-pierdere.html`
-  - `iertare-fara-vinovatie.html`
-  - `indoiala-si-credinta.html`
-- **Pagini SEO întrebări (36 pagini):** editează fișierele `q01.html` … `q12.html` din `www/questions/ro/`, `www/questions/en/` și `www/questions/de/`.
-
----
-
-## 4. Landing page (pagina de prezentare)
-
-- **Texte RO / EN / DE:** `www/index.html` (textele implicite RO), `www/landing-i18n.js` și `www/landing.js` (traduceri hero, carduri, onboarding, prețuri, quiz).
-- **Stiluri vizuale (doar cod/design):** `www/landing.css`, `www/styles.css`, `www/visuals.css`.
-
----
-
-## 5. Aplicația PWA Netlify (`public/`)
-
-- **Versete, reflecții zilnice, planuri spirituale, întrebări quiz & personaje:** `public/dashboard-data.js`
-- **Texte UI ale aplicației PWA (EN / RO / DE):** `public/app.js`
-
----
-
-## 6. Pagini legale (Confidențialitate & Termeni)
-
-Nu edita direct copiile din `www/`, `public/` sau `mobile/`. Editează **doar sursa unică**:
-- `shared/privacy.html`
-- `shared/terms.html`
-
-Apoi rulează:
 ```bash
-npm run sync:surfaces
-npm run check:launch
+npm run check:content
+npm run sync:surfaces:check
+npm test
 ```
-Aceasta propagă automat modificările în toate cele 3 suprafețe și verifică dacă mai rămân câmpuri `[TODO_LAUNCH: ...]` necompletate.
-
----
-
-## Sfaturi practice înainte de push
-
-- **Nu modifica numele cheilor** din obiectele JS/JSON — modifică doar valorile textelor.
-- **Păstrează cele 3 limbi (`ro`, `en`, `de`) sincronizate.**
-- **Verificare rapidă înainte de commit:**
-  ```bash
-  npm run sync:surfaces:check
-  npm test
-  ```
-- **După push pe `main`:** așteaptă ~1–2 minute ca GitHub Pages să publice și folosește hard-refresh (`Cmd+Shift+R` pe Mac / `Ctrl+Shift+R` pe Windows).

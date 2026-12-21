@@ -68,6 +68,8 @@ jobs:
           node --check tests/e2e-browser.mjs
       - name: Verify single-source-of-truth surface sync
         run: npm run sync:surfaces:check
+      - name: Validate cloud-content.json
+        run: npm run check:content
       - name: Run backend test suite
         run: npm test
       - name: Run launch readiness check

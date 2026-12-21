@@ -256,8 +256,10 @@
 ]}
   };
   let activeQuestionCategory="all";
+  let cloudLandingQas = [];
+  let cloudLandingArticles = [];
   function renderCommunityQuestions(){
-    const d=COMMUNITY_QUESTIONS[ldLang]||COMMUNITY_QUESTIONS.ro,filters=$("tbcQuestionsFilters"),list=$("tbcQuestionsList"),search=$("tbcQuestionsSearch");if(!filters||!list)return;
+    const d=COMMUNITY_QUESTIONS[ldLang]||COMMUNITY_QUESTIONS.en,filters=$("tbcQuestionsFilters"),list=$("tbcQuestionsList"),search=$("tbcQuestionsSearch");if(!filters||!list)return;
     const set=(id,v)=>{if($(id))$(id).textContent=v;};
     set("tbc_questionsEyebrow",d.eyebrow);set("tbc_questionsTitle",d.title);set("tbc_questionsSub",d.sub);
     set("tbc_questionsSearchLabel",d.search);set("tbc_questionsCtaEyebrow",d.cta[0]);set("tbc_questionsCtaTitle",d.cta[1]);set("tbc_questionsCtaSub",d.cta[2]);set("tbc_questionsCtaLink",d.cta[3]);
@@ -265,10 +267,14 @@
     if(search){search.placeholder=d.search;search.setAttribute("aria-label",d.search);}
     filters.innerHTML="";
     [{id:"all",label:d.all},...d.cats.map(([id,label])=>({id,label}))].forEach(cat=>{const b=document.createElement("button");b.type="button";b.className="tbc-question-filter"+(activeQuestionCategory===cat.id?" active":"");b.textContent=cat.label;b.setAttribute("aria-pressed",String(activeQuestionCategory===cat.id));b.addEventListener("click",()=>{activeQuestionCategory=cat.id;renderCommunityQuestions();});filters.appendChild(b);});
-    const term=(search?.value||"").trim().toLocaleLowerCase(),items=d.items.filter(([cat,q,a])=>(activeQuestionCategory==="all"||cat===activeQuestionCategory)&&(!term||(q+" "+a).toLocaleLowerCase().includes(term)));
+    const combinedItems = [
+      ...cloudLandingQas.map((q) => ["faith", q.question, q.answer, q.tag || "Honest Faith", null]),
+      ...d.items.map((it, idx) => [it[0], it[1], it[2], (d.cats.find(x=>x[0]===it[0])||[])[1]||it[0], idx + 1])
+    ];
+    const term=(search?.value||"").trim().toLocaleLowerCase(),items=combinedItems.filter(([cat,q,a])=>(activeQuestionCategory==="all"||cat===activeQuestionCategory)&&(!term||(q+" "+a).toLocaleLowerCase().includes(term)));
     set("tbcQuestionsCount",items.length+" "+d.count);list.innerHTML="";
     if(!items.length){const e=document.createElement("div");e.className="tbc-questions-empty";e.textContent=d.empty;list.appendChild(e);return;}
-    items.forEach((item)=>{const [cat,q,a]=item;const questionIndex=d.items.indexOf(item)+1;const det=document.createElement("details");det.className="tbc-question-item";const sum=document.createElement("summary"),wrap=document.createElement("span");wrap.className="tbc-question-title";const tag=document.createElement("span");tag.className="tbc-question-tag";tag.textContent=(d.cats.find(x=>x[0]===cat)||[])[1]||cat;const title=document.createElement("span");title.textContent=q;wrap.append(tag,title);sum.appendChild(wrap);const answer=document.createElement("div");answer.className="tbc-question-answer";const p=document.createElement("p");p.textContent=a;answer.appendChild(p);const full=document.createElement("a");full.className="tbc-question-full-link";full.href="./questions/"+ldLang+"/q"+String(questionIndex).padStart(2,"0")+".html";full.textContent=ldLang==="ro"?"Citește răspunsul complet →":ldLang==="de"?"Vollständige Antwort lesen →":"Read the full answer →";answer.appendChild(full);det.append(sum,answer);list.appendChild(det);});
+    items.forEach((item)=>{const [cat,q,a,tagLbl,qIdx]=item;const det=document.createElement("details");det.className="tbc-question-item";const sum=document.createElement("summary"),wrap=document.createElement("span");wrap.className="tbc-question-title";const tag=document.createElement("span");tag.className="tbc-question-tag";tag.textContent=tagLbl;const title=document.createElement("span");title.textContent=q;wrap.append(tag,title);sum.appendChild(wrap);const answer=document.createElement("div");answer.className="tbc-question-answer";const p=document.createElement("p");p.textContent=a;answer.appendChild(p);if(qIdx){const full=document.createElement("a");full.className="tbc-question-full-link";full.href="./questions/en/q"+String(qIdx).padStart(2,"0")+".html";full.textContent="Read the full answer →";answer.appendChild(full);}det.append(sum,answer);list.appendChild(det);});
   }
   const BLOG_HUB = {
     ro: {
@@ -342,7 +348,36 @@
     });
     grid.innerHTML = "";
     const editorialSlugs = ["church-hurt","anxiety-and-peace","when-god-seems-silent","doubt-and-faith","grief-and-loss","forgiveness-and-boundaries"];
-    c.posts.filter((post) => activeBlogCategory === "all" || post.cat === activeBlogCategory).forEach((post) => {
+    const bgs = [
+      "linear-gradient(135deg,#183d34,#5b927b)",
+      "linear-gradient(135deg,#1d3557,#4d86c6)",
+      "linear-gradient(135deg,#312e81,#7772cf)",
+      "linear-gradient(135deg,#45251d,#b76543)",
+      "linear-gradient(135deg,#28313d,#788493)",
+      "linear-gradient(135deg,#075344,#36a58a)"
+    ];
+    const seenSlugs = new Set();
+    const mergedPosts = [];
+    cloudLandingArticles.forEach((a, idx) => {
+      if (!a || !a.slug || seenSlugs.has(a.slug)) return;
+      seenSlugs.add(a.slug);
+      mergedPosts.push({
+        slug: a.slug,
+        cat: a.cat || "ideas",
+        tag: a.tag || "Ideas & reflections",
+        date: a.date || "",
+        title: a.title || a.slug,
+        desc: a.dek || "",
+        bg: bgs[idx % bgs.length]
+      });
+    });
+    c.posts.forEach((post, idx) => {
+      const slug = editorialSlugs[idx] || "church-hurt";
+      if (seenSlugs.has(slug)) return;
+      seenSlugs.add(slug);
+      mergedPosts.push({ ...post, slug });
+    });
+    mergedPosts.filter((post) => activeBlogCategory === "all" || post.cat === activeBlogCategory).forEach((post) => {
       const card = document.createElement("article"); card.className = "tbc-blog-card";
       const art = document.createElement("div"); art.className = "tbc-blog-art"; art.style.background = post.bg;
       const tag = document.createElement("span"); tag.textContent = post.tag;
@@ -353,7 +388,7 @@
       const desc = document.createElement("p"); desc.textContent = post.desc;
       const meta = document.createElement("div"); meta.className = "tbc-blog-meta";
       const author = document.createElement("span"); author.textContent = c.author;
-      const link = document.createElement("a"); link.href = "./blog/article.html?slug=" + (editorialSlugs[c.posts.indexOf(post)] || "church-hurt") + "&lang=" + ldLang; link.textContent = c.read;
+      const link = document.createElement("a"); link.href = "./blog/article.html?slug=" + encodeURIComponent(post.slug); link.textContent = c.read;
       meta.append(author, link); body.append(title, desc, meta); card.append(art, body); grid.appendChild(card);
     });
   }
@@ -1910,6 +1945,28 @@
       renderCmd(cmdInput?.value || "");
       syncResourcesLabel();
     }, 30)));
+
+    // Merge live cloud-content.json + local Admin Studio preview into Landing Blog & Questions
+    (async () => {
+      let localArts = [], localQas = [];
+      try { localArts = JSON.parse(localStorage.getItem("nybc_custom_articles") || "[]") || []; } catch (_) {}
+      try { localQas = JSON.parse(localStorage.getItem("nybc_custom_qas") || "[]") || []; } catch (_) {}
+      let remoteArts = [], remoteQas = [];
+      if (location.protocol.startsWith("http")) {
+        try {
+          const res = await fetch("./cloud-content.json?v=" + Date.now(), { cache: "no-store" });
+          if (res.ok) {
+            const doc = await res.json();
+            if (Array.isArray(doc.articles)) remoteArts = doc.articles;
+            if (Array.isArray(doc.qas)) remoteQas = doc.qas.filter((q) => !q.lang || q.lang === "all" || q.lang === "en");
+          }
+        } catch (_) {}
+      }
+      cloudLandingArticles = [...localArts, ...remoteArts];
+      cloudLandingQas = [...localQas, ...remoteQas];
+      if (cloudLandingArticles.length) renderBlogHub();
+      if (cloudLandingQas.length) renderCommunityQuestions();
+    })();
   }
   if (document.getElementById("tbcHero")) bootLanding();
   else document.addEventListener("DOMContentLoaded", bootLanding);

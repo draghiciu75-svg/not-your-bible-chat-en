@@ -203,6 +203,10 @@
   let customVerses = store.get("nybc_custom_verses", []);
   let customCharacters = store.get("nybc_custom_characters", []);
   let customNotes = store.get("nybc_custom_notes", []);
+  let customDaily = store.get("nybc_custom_daily", []);
+  let customQas = store.get("nybc_custom_qas", []);
+  let customPlans = store.get("nybc_custom_plans", []);
+  let customArticles = store.get("nybc_custom_articles", []);
   let chatHistory = store.get("nybc_chat", []);
 
   let verseFilter = "all";
@@ -218,8 +222,9 @@
   let cloudDaily = [];
   let cloudQas = [];
   let cloudPlans = [];
+  let cloudArticles = [];
   const DEFAULT_API_BASE = "https://not-your-bible-chat.netlify.app";
-  const GH_CLOUD_JSON = "https://draghiciu75-svg.github.io/not-your-bible-chat/cloud-content.json";
+  const GH_CLOUD_JSON = "https://draghiciu75-svg.github.io/not-your-bible-chat-en/cloud-content.json";
   const WEB3FORMS_KEY = "4a7d9765-b8ad-450d-9c22-73559e0d88c4";
   // Optional: paste your Formspree URL (e.g. "https://formspree.io/f/xxxxxxx") to switch from Web3Forms
   const FORMSPREE_ENDPOINT = "https://formspree.io/f/mrpkerqd";
@@ -394,7 +399,7 @@
   let adminPassword = store.get("nybc_admin_pass", "");
   let adminUnlocked = false;
   let adminBackend = "netlify"; // "netlify" | "github"
-  const GH_REPO = "draghiciu75-svg/not-your-bible-chat";
+  const GH_REPO = "draghiciu75-svg/not-your-bible-chat-en";
   const GH_CONTENT_PATH = "www/cloud-content.json";
   let adminConfig = { aiInstructions: "", paymentLinks: { ronUrl: "", eurUrl: "", usdUrl: "" }, supporterCodes: [] };
 
@@ -507,61 +512,132 @@
   }
 
   function getDailyItems() {
-    const cloudList = cloudDaily
+    const seen = new Set();
+    const out = [];
+    const addItem = (item) => {
+      if (!item || !item.id || seen.has(item.id)) return;
+      seen.add(item.id);
+      out.push(item);
+    };
+    [...customDaily.map((d) => ({ ...d, isCloud: false })), ...cloudDaily.map((d) => ({ ...d, isCloud: true }))]
       .filter((d) => matchesLang(d.lang))
-      .map((d) => ({
+      .forEach((d) => addItem({
         id: d.id,
-        ref: d.ref || d.date,
+        date: d.date || "",
+        ref: d.ref || d.date || "",
         verse: d.verse || "",
         title: d.title,
         body: d.body,
         prompt: d.prompt || "",
-        isCloud: true
+        lang: d.lang || "en",
+        isCloud: d.isCloud
       }));
 
-    const builtinList = BUILTIN_DAILY.map((d) => {
-      const loc = d[lang] || d.ro;
-      return { id: d.id, ...loc, isCloud: false };
+    BUILTIN_DAILY.forEach((d) => {
+      const loc = d[lang] || d.en || d.ro;
+      addItem({ id: d.id, date: d.date || "", ...loc, lang: "en", isCloud: false, isBuiltin: true });
     });
 
-    return [...cloudList, ...builtinList];
+    return out;
   }
 
   function getCombinedQAs() {
-    const cloudList = cloudQas
+    const seen = new Set();
+    const out = [];
+    const addItem = (item) => {
+      if (!item || !item.id || seen.has(item.id)) return;
+      seen.add(item.id);
+      out.push(item);
+    };
+    [...customQas.map((q) => ({ ...q, isCloud: false })), ...cloudQas.map((q) => ({ ...q, isCloud: true }))]
       .filter((q) => matchesLang(q.lang))
-      .map((q) => ({
+      .forEach((q) => addItem({
         id: q.id,
         tag: q.tag || "Honest Faith",
         askedCount: q.askedCount || 85,
         question: q.question,
         answer: q.answer,
         moral: q.moral || "",
-        isCloud: true
+        lang: q.lang || "en",
+        isCloud: q.isCloud
       }));
-    const builtinList = BUILTIN_QAS.map((q) => {
-      const loc = q[lang] || q.ro;
-      return { id: q.id, tag: q.tag, askedCount: q.askedCount, ...loc, isCloud: false };
+    BUILTIN_QAS.forEach((q) => {
+      const loc = q[lang] || q.en || q.ro;
+      addItem({ id: q.id, tag: q.tag, askedCount: q.askedCount, ...loc, lang: "en", isCloud: false, isBuiltin: true });
     });
-    return [...cloudList, ...builtinList];
+    return out;
   }
 
   function getCombinedPlans() {
-    const cloudList = cloudPlans
+    const seen = new Set();
+    const out = [];
+    const addItem = (item) => {
+      if (!item || !item.id || seen.has(item.id)) return;
+      seen.add(item.id);
+      out.push(item);
+    };
+    [...customPlans.map((p) => ({ ...p, isCloud: false })), ...cloudPlans.map((p) => ({ ...p, isCloud: true }))]
       .filter((p) => matchesLang(p.lang))
-      .map((p) => ({
+      .forEach((p) => addItem({
         id: p.id,
         badge: p.badge || `${(p.days || []).length} Days`,
         title: p.title,
         subtitle: p.subtitle || "",
         days: p.days || [],
-        isCloud: true
+        lang: p.lang || "en",
+        isCloud: p.isCloud
       }));
-    const builtinList = BUILTIN_PLANS.map((p) => {
-      const loc = p[lang] || p.ro;
-      return { id: p.id, badge: p.badge, ...loc, isCloud: false };
+    BUILTIN_PLANS.forEach((p) => {
+      const loc = p[lang] || p.en || p.ro;
+      addItem({ id: p.id, badge: p.badge, ...loc, lang: "en", isCloud: false, isBuiltin: true });
     });
-    return [...cloudList, ...builtinList];
+    return out;
+  }
+
+  function getCombinedArticles() {
+    const seen = new Set();
+    const out = [];
+    const addItem = (item) => {
+      const key = item && (item.slug || item.id);
+      if (!key || seen.has(key)) return;
+      seen.add(key);
+      out.push(item);
+    };
+    [...customArticles.map((a) => ({ ...a, isCloud: false })), ...cloudArticles.map((a) => ({ ...a, isCloud: true }))]
+      .forEach((a) => addItem({
+        id: a.id || a.slug,
+        slug: a.slug || a.id,
+        cat: a.cat || "ideas",
+        tag: a.tag || "Ideas & reflections",
+        date: a.date || "",
+        title: a.title || "",
+        dek: a.dek || "",
+        paras: Array.isArray(a.paras) ? a.paras : [],
+        refs: Array.isArray(a.refs) ? a.refs : [],
+        podcastTitle: a.podcastTitle || "",
+        podcastScript: Array.isArray(a.podcastScript) ? a.podcastScript : [],
+        isCloud: a.isCloud
+      }));
+    (window.NYBC_EDITORIAL_DATA || []).forEach((e) => {
+      const art = e.article?.en || e.article?.ro || {};
+      const pod = e.podcast?.en || e.podcast?.ro || {};
+      addItem({
+        id: e.slug,
+        slug: e.slug,
+        cat: "ideas",
+        tag: "Editorial",
+        date: "December 14, 2026",
+        title: art.title || e.slug,
+        dek: art.dek || "",
+        paras: Array.isArray(art.paras) ? art.paras : [],
+        refs: Array.isArray(art.refs) ? art.refs : [],
+        podcastTitle: pod.title || "",
+        podcastScript: Array.isArray(pod.script) ? pod.script : [],
+        isCloud: false,
+        isBuiltin: true
+      });
+    });
+    return out;
   }
 
   /* ==================== CLOUD API SYNC (NETLIFY, VERCEL OR GITHUB PAGES) ==================== */
@@ -578,6 +654,7 @@
           if (Array.isArray(data.daily)) cloudDaily = data.daily.map((d) => ({ ...d, isCloud: true }));
           if (Array.isArray(data.qas)) cloudQas = data.qas.map((q) => ({ ...q, isCloud: true }));
           if (Array.isArray(data.plans)) cloudPlans = data.plans.map((p) => ({ ...p, isCloud: true }));
+          if (Array.isArray(data.articles)) cloudArticles = data.articles.map((a) => ({ ...a, isCloud: true }));
           if (data.publicConfig) publicConfig = { ...publicConfig, ...data.publicConfig };
           loaded = true;
         }
@@ -594,6 +671,7 @@
             if (Array.isArray(data.daily)) cloudDaily = data.daily.map((d) => ({ ...d, isCloud: true }));
             if (Array.isArray(data.qas)) cloudQas = data.qas.map((q) => ({ ...q, isCloud: true }));
             if (Array.isArray(data.plans)) cloudPlans = data.plans.map((p) => ({ ...p, isCloud: true }));
+            if (Array.isArray(data.articles)) cloudArticles = data.articles.map((a) => ({ ...a, isCloud: true }));
             if (data.publicConfig) publicConfig = { ...publicConfig, ...data.publicConfig };
             loaded = true;
           }
@@ -610,6 +688,7 @@
           if (Array.isArray(data.daily)) cloudDaily = data.daily.map((d) => ({ ...d, isCloud: true }));
           if (Array.isArray(data.qas)) cloudQas = data.qas.map((q) => ({ ...q, isCloud: true }));
           if (Array.isArray(data.plans)) cloudPlans = data.plans.map((p) => ({ ...p, isCloud: true }));
+          if (Array.isArray(data.articles)) cloudArticles = data.articles.map((a) => ({ ...a, isCloud: true }));
           if (data.publicConfig) publicConfig = { ...publicConfig, ...data.publicConfig };
         }
       } catch (_) {}
@@ -642,7 +721,7 @@
             updateSupporterUI();
             if (!silent) {
               byId("adminStatus").className = "status-note";
-              byId("adminStatus").textContent = "☁️ GitHub Admin conectat — tot ce publici face commit direct pe GitHub Pages!";
+              byId("adminStatus").textContent = "☁️ GitHub Admin connected — every save commits live to www/cloud-content.json!";
             }
             return true;
           }
@@ -681,7 +760,7 @@
     updateAdminUI();
     if (!silent) {
       byId("adminStatus").className = "status-note error";
-      byId("adminStatus").textContent = "Token GitHub (cu permisiune Contents: Read & Write) sau Parolă Admin invalidă.";
+      byId("adminStatus").textContent = "Invalid GitHub Token (needs Contents: Read & Write) or Admin Password.";
     }
     return false;
   }
@@ -2185,6 +2264,7 @@
       daily: [],
       qas: [],
       plans: [],
+      articles: [],
       publicConfig: { paymentLinks: { ronUrl: "", eurUrl: "", usdUrl: "" }, supporterCodeHashes: [] }
     };
 
@@ -2199,6 +2279,17 @@
 
     const action = payload.action || "add";
     const kind = payload.kind || "note";
+    const upsert = (arr, item, key = "id") => {
+      const list = Array.isArray(arr) ? arr : [];
+      const exists = list.some((x) => x && x[key] === item[key]);
+      return exists ? list.map((x) => (x && x[key] === item[key] ? { ...x, ...item } : x)) : [item, ...list];
+    };
+    const stripMeta = (obj) => {
+      const copy = { ...obj };
+      delete copy.action;
+      delete copy.kind;
+      return copy;
+    };
 
     if (action === "save_config") {
       const hashes = [];
@@ -2214,17 +2305,24 @@
       };
     } else if (kind === "daily") {
       if (action === "delete") doc.daily = (doc.daily || []).filter((d) => d.id !== payload.id);
-      else doc.daily = [{ id: `daily-${Date.now()}`, ...payload, createdAt: new Date().toISOString() }, ...(doc.daily || [])];
+      else if (action === "edit" && payload.id) doc.daily = upsert(doc.daily, { ...stripMeta(payload), updatedAt: new Date().toISOString() });
+      else doc.daily = [{ id: `daily-${Date.now()}`, ...stripMeta(payload), createdAt: new Date().toISOString() }, ...(doc.daily || [])];
     } else if (kind === "qa") {
       if (action === "delete") doc.qas = (doc.qas || []).filter((q) => q.id !== payload.id);
-      else doc.qas = [{ id: `qa-${Date.now()}`, askedCount: 50, ...payload, createdAt: new Date().toISOString() }, ...(doc.qas || [])];
+      else if (action === "edit" && payload.id) doc.qas = upsert(doc.qas, { ...stripMeta(payload), updatedAt: new Date().toISOString() });
+      else doc.qas = [{ id: `qa-${Date.now()}`, askedCount: 50, ...stripMeta(payload), createdAt: new Date().toISOString() }, ...(doc.qas || [])];
     } else if (kind === "plan") {
       if (action === "delete") doc.plans = (doc.plans || []).filter((p) => p.id !== payload.id);
-      else doc.plans = [{ id: `plan-${Date.now()}`, ...payload, createdAt: new Date().toISOString() }, ...(doc.plans || [])];
+      else if (action === "edit" && payload.id) doc.plans = upsert(doc.plans, { ...stripMeta(payload), updatedAt: new Date().toISOString() });
+      else doc.plans = [{ id: `plan-${Date.now()}`, ...stripMeta(payload), createdAt: new Date().toISOString() }, ...(doc.plans || [])];
+    } else if (kind === "article") {
+      if (action === "delete") doc.articles = (doc.articles || []).filter((a) => a.slug !== payload.slug && a.id !== payload.id);
+      else if (action === "edit" && (payload.slug || payload.id)) doc.articles = upsert(doc.articles, { ...stripMeta(payload), updatedAt: new Date().toISOString() }, "slug");
+      else doc.articles = [{ id: payload.slug || `art-${Date.now()}`, ...stripMeta(payload), createdAt: new Date().toISOString() }, ...(doc.articles || [])];
     } else {
       if (action === "delete") doc.notes = (doc.notes || []).filter((n) => n.id !== payload.id);
-      else if (action === "edit") doc.notes = (doc.notes || []).map((n) => (n.id === payload.id ? { ...n, ...payload } : n));
-      else doc.notes = [{ id: `cloud-${Date.now()}`, ...payload, createdAt: new Date().toISOString() }, ...(doc.notes || [])];
+      else if (action === "edit" && payload.id) doc.notes = upsert(doc.notes, { ...stripMeta(payload), updatedAt: new Date().toISOString() });
+      else doc.notes = [{ id: `cloud-${Date.now()}`, ...stripMeta(payload), createdAt: new Date().toISOString() }, ...(doc.notes || [])];
     }
 
     doc.updatedAt = new Date().toISOString();
@@ -2234,7 +2332,7 @@
       headers,
       body: JSON.stringify({
         message: `Admin CMS: ${action} ${kind}`,
-        content: toBase64Utf8(JSON.stringify(doc, null, 2)),
+        content: toBase64Utf8(JSON.stringify(doc, null, 2) + "\n"),
         ...(sha ? { sha } : {})
       })
     });
@@ -2250,6 +2348,7 @@
       daily: doc.daily,
       qas: doc.qas,
       plans: doc.plans,
+      articles: doc.articles || [],
       adminConfig: {
         aiInstructions: payload.aiInstructions || adminConfig.aiInstructions || "",
         paymentLinks: doc.publicConfig.paymentLinks,
@@ -2270,6 +2369,29 @@
     return data;
   }
 
+  function buildCloudExportDoc() {
+    const mergeBy = (arrA, arrB, key = "id") => {
+      const map = new Map();
+      [...(arrB || []), ...(arrA || [])].forEach((x) => {
+        if (!x || !x[key]) return;
+        const clean = { ...x };
+        delete clean.isCloud;
+        delete clean.isBuiltin;
+        map.set(x[key], clean);
+      });
+      return [...map.values()];
+    };
+    return {
+      notes: mergeBy(customNotes, cloudNotes, "id"),
+      daily: mergeBy(customDaily, cloudDaily, "id"),
+      qas: mergeBy(customQas, cloudQas, "id"),
+      plans: mergeBy(customPlans, cloudPlans, "id"),
+      articles: mergeBy(customArticles, cloudArticles, "slug"),
+      publicConfig,
+      updatedAt: new Date().toISOString()
+    };
+  }
+
   function renderAdminLists() {
     // 1. Lessons
     const lsBox = byId("adminLessonsList");
@@ -2281,7 +2403,7 @@
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
           <div>
             <strong>${n.isCloud ? "☁️ " : "📱 "}${esc(n.title)}</strong>
-            <div style="font-size:0.78rem;color:var(--muted);">${esc(n.ref || n.cat)} · ${esc(n.lang || "all")}</div>
+            <div style="font-size:0.78rem;color:var(--muted);">${esc(n.ref || n.cat)}</div>
           </div>
           <div style="display:flex;gap:6px;">
             <button type="button" class="btn btn-outline btn-sm btn-ed">${esc(UI[lang].editBtn)}</button>
@@ -2295,11 +2417,11 @@
         byId("lsTitle").value = n.title;
         byId("lsRef").value = n.ref || "";
         byId("lsCat").value = n.cat || "doctrine";
-        byId("lsLang").value = n.lang || "all";
+        byId("lsLang").value = "en";
         byId("lsKeywords").value = n.keywords || "";
         byId("lsBody").value = n.joke || "";
         byId("lsMoral").value = n.moral || "";
-        byId("btnSaveLesson").textContent = "Actualizează lecția";
+        byId("btnSaveLesson").textContent = "Update lesson";
         byId("btnCancelLessonEdit").style.display = "inline-flex";
         byId("lessonForm").scrollIntoView({ behavior: "smooth" });
       });
@@ -2321,70 +2443,216 @@
       lsBox.appendChild(card);
     });
 
-    // 2. Daily Reflections
+    // 2. Daily Reflections (Edit + Delete)
     const daBox = byId("adminDailyList");
     daBox.innerHTML = "";
-    cloudDaily.forEach((d) => {
+    getDailyItems().forEach((d) => {
       const card = document.createElement("div");
       card.className = "card";
+      const badge = d.isCloud ? "☁️ " : (d.isBuiltin ? "📘 " : "📱 ");
       card.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <div><strong>☁️ ${esc(d.title)}</strong><div style="font-size:0.78rem;color:var(--muted);">${esc(d.date)} · ${esc(d.ref)} (${esc(d.lang)})</div></div>
-          <button type="button" class="btn btn-danger btn-sm">${esc(UI[lang].deleteBtn)}</button>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+          <div><strong>${badge}${esc(d.title)}</strong><div style="font-size:0.78rem;color:var(--muted);">${esc(d.date || "")} ${d.ref ? "· " + esc(d.ref) : ""}</div></div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm btn-ed">${esc(UI[lang].editBtn)}</button>
+            ${!d.isBuiltin ? `<button type="button" class="btn btn-danger btn-sm btn-del">${esc(UI[lang].deleteBtn)}</button>` : ""}
+          </div>
         </div>
         <p style="font-size:0.86rem;color:var(--ink-soft);margin-top:8px;">${esc(d.body)}</p>
       `;
-      card.querySelector("button").addEventListener("click", async () => {
-        if (!adminUnlocked) return;
-        const data = await adminPost({ action: "delete", kind: "daily", id: d.id });
-        cloudDaily = (data.daily || []).map((x) => ({ ...x, isCloud: true }));
-        renderAll();
+      card.querySelector(".btn-ed").addEventListener("click", () => {
+        if (byId("daEditId")) byId("daEditId").value = d.id;
+        byId("daDate").value = d.date || todayKey();
+        byId("daLang").value = "en";
+        byId("daRef").value = d.ref || "";
+        byId("daTitle").value = d.title || "";
+        byId("daVerse").value = d.verse || "";
+        byId("daBody").value = d.body || "";
+        byId("daPrompt").value = d.prompt || "";
+        byId("btnSaveDaily").textContent = "Update Daily Reflection";
+        if (byId("btnCancelDailyEdit")) byId("btnCancelDailyEdit").style.display = "inline-flex";
+        byId("dailyAdminForm").scrollIntoView({ behavior: "smooth" });
       });
+      const delBtn = card.querySelector(".btn-del");
+      if (delBtn) {
+        delBtn.addEventListener("click", async () => {
+          if (d.isCloud && adminUnlocked) {
+            try {
+              const data = await adminPost({ action: "delete", kind: "daily", id: d.id });
+              cloudDaily = (data.daily || []).map((x) => ({ ...x, isCloud: true }));
+              renderAll();
+            } catch (err) {
+              byId("dailyAdminStatus").textContent = err.message;
+            }
+            return;
+          }
+          customDaily = customDaily.filter((x) => x.id !== d.id);
+          store.set("nybc_custom_daily", customDaily);
+          renderAll();
+        });
+      }
       daBox.appendChild(card);
     });
 
-    // 3. Q&As
+    // 3. Q&As (Edit + Delete)
     const qaBox = byId("adminQaList");
     qaBox.innerHTML = "";
-    cloudQas.forEach((q) => {
+    getCombinedQAs().forEach((q) => {
       const card = document.createElement("div");
       card.className = "card";
+      const badge = q.isCloud ? "☁️ " : (q.isBuiltin ? "📘 " : "📱 ");
       card.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <div><strong>☁️ ${esc(q.question)}</strong><div style="font-size:0.78rem;color:var(--muted);">${esc(q.tag)} (${esc(q.lang)})</div></div>
-          <button type="button" class="btn btn-danger btn-sm">${esc(UI[lang].deleteBtn)}</button>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+          <div><strong>${badge}${esc(q.question)}</strong><div style="font-size:0.78rem;color:var(--muted);">${esc(q.tag)}</div></div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm btn-ed">${esc(UI[lang].editBtn)}</button>
+            ${!q.isBuiltin ? `<button type="button" class="btn btn-danger btn-sm btn-del">${esc(UI[lang].deleteBtn)}</button>` : ""}
+          </div>
         </div>
         <p style="font-size:0.86rem;color:var(--ink-soft);margin-top:8px;">${esc(q.answer)}</p>
       `;
-      card.querySelector("button").addEventListener("click", async () => {
-        if (!adminUnlocked) return;
-        const data = await adminPost({ action: "delete", kind: "qa", id: q.id });
-        cloudQas = (data.qas || []).map((x) => ({ ...x, isCloud: true }));
-        renderAll();
+      card.querySelector(".btn-ed").addEventListener("click", () => {
+        if (byId("qaEditId")) byId("qaEditId").value = q.id;
+        byId("qaTag").value = q.tag || "";
+        byId("qaLang").value = "en";
+        byId("qaQuestion").value = q.question || "";
+        byId("qaAnswer").value = q.answer || "";
+        byId("qaMoral").value = q.moral || "";
+        byId("btnSaveQa").textContent = "Update Q&A";
+        if (byId("btnCancelQaEdit")) byId("btnCancelQaEdit").style.display = "inline-flex";
+        byId("qaAdminForm").scrollIntoView({ behavior: "smooth" });
       });
+      const delBtn = card.querySelector(".btn-del");
+      if (delBtn) {
+        delBtn.addEventListener("click", async () => {
+          if (q.isCloud && adminUnlocked) {
+            try {
+              const data = await adminPost({ action: "delete", kind: "qa", id: q.id });
+              cloudQas = (data.qas || []).map((x) => ({ ...x, isCloud: true }));
+              renderAll();
+            } catch (err) {
+              byId("qaAdminStatus").textContent = err.message;
+            }
+            return;
+          }
+          customQas = customQas.filter((x) => x.id !== q.id);
+          store.set("nybc_custom_qas", customQas);
+          renderAll();
+        });
+      }
       qaBox.appendChild(card);
     });
 
-    // 4. Plans
+    // 4. Plans (Edit + Delete)
     const plBox = byId("adminPlansList");
     plBox.innerHTML = "";
-    cloudPlans.forEach((p) => {
+    getCombinedPlans().forEach((p) => {
       const card = document.createElement("div");
       card.className = "card";
+      const badge = p.isCloud ? "☁️ " : (p.isBuiltin ? "📘 " : "📱 ");
       card.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <div><strong>☁️ ${esc(p.title)}</strong><div style="font-size:0.78rem;color:var(--muted);">${esc(p.badge)} (${esc(p.lang)})</div></div>
-          <button type="button" class="btn btn-danger btn-sm">${esc(UI[lang].deleteBtn)}</button>
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+          <div><strong>${badge}${esc(p.title)}</strong><div style="font-size:0.78rem;color:var(--muted);">${esc(p.badge || "")} · ${(p.days || []).length} day(s)</div></div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn btn-outline btn-sm btn-ed">${esc(UI[lang].editBtn)}</button>
+            ${!p.isBuiltin ? `<button type="button" class="btn btn-danger btn-sm btn-del">${esc(UI[lang].deleteBtn)}</button>` : ""}
+          </div>
         </div>
+        ${p.subtitle ? `<p style="font-size:0.86rem;color:var(--ink-soft);margin-top:8px;">${esc(p.subtitle)}</p>` : ""}
       `;
-      card.querySelector("button").addEventListener("click", async () => {
-        if (!adminUnlocked) return;
-        const data = await adminPost({ action: "delete", kind: "plan", id: p.id });
-        cloudPlans = (data.plans || []).map((x) => ({ ...x, isCloud: true }));
-        renderAll();
+      card.querySelector(".btn-ed").addEventListener("click", () => {
+        if (byId("plEditId")) byId("plEditId").value = p.id;
+        byId("plTitle").value = p.title || "";
+        byId("plLang").value = "en";
+        byId("plSub").value = p.subtitle || "";
+        const days = Array.isArray(p.days) ? p.days : [];
+        byId("plDay1").value = days[0]?.body || "";
+        byId("plDay2").value = days[1]?.body || "";
+        byId("plDay3").value = days[2]?.body || "";
+        byId("btnSavePlan").textContent = "Update Study Plan";
+        if (byId("btnCancelPlanEdit")) byId("btnCancelPlanEdit").style.display = "inline-flex";
+        byId("planAdminForm").scrollIntoView({ behavior: "smooth" });
       });
+      const delBtn = card.querySelector(".btn-del");
+      if (delBtn) {
+        delBtn.addEventListener("click", async () => {
+          if (p.isCloud && adminUnlocked) {
+            try {
+              const data = await adminPost({ action: "delete", kind: "plan", id: p.id });
+              cloudPlans = (data.plans || []).map((x) => ({ ...x, isCloud: true }));
+              renderAll();
+            } catch (err) {
+              byId("planAdminStatus").textContent = err.message;
+            }
+            return;
+          }
+          customPlans = customPlans.filter((x) => x.id !== p.id);
+          store.set("nybc_custom_plans", customPlans);
+          renderAll();
+        });
+      }
       plBox.appendChild(card);
     });
+
+    // 5. Blog Articles & Podcast Scripts (Edit + Delete)
+    const arBox = byId("adminArticlesList");
+    if (arBox) {
+      arBox.innerHTML = "";
+      getCombinedArticles().forEach((a) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        const badge = a.isCloud ? "☁️ " : (a.isBuiltin ? "📘 " : "📱 ");
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+            <div>
+              <strong>${badge}${esc(a.title)}</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">/${esc(a.slug)} · ${esc(a.tag || a.cat)}${a.podcastScript?.length ? " · 🎙 Podcast" : ""}</div>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <a class="btn btn-outline btn-sm" href="./blog/article.html?slug=${encodeURIComponent(a.slug)}" target="_blank" rel="noopener noreferrer">Open ↗</a>
+              <button type="button" class="btn btn-outline btn-sm btn-ed">${esc(UI[lang].editBtn)}</button>
+              ${!a.isBuiltin ? `<button type="button" class="btn btn-danger btn-sm btn-del">${esc(UI[lang].deleteBtn)}</button>` : ""}
+            </div>
+          </div>
+          <p style="font-size:0.86rem;color:var(--ink-soft);margin-top:8px;">${esc(a.dek)}</p>
+        `;
+        card.querySelector(".btn-ed").addEventListener("click", () => {
+          byId("arEditId").value = a.slug;
+          byId("arTitle").value = a.title || "";
+          byId("arSlug").value = a.slug || "";
+          byId("arCat").value = a.cat || "ideas";
+          byId("arTag").value = a.tag || "";
+          byId("arDate").value = a.date || "";
+          byId("arDek").value = a.dek || "";
+          byId("arBody").value = (a.paras || []).join("\n\n");
+          byId("arPodcastTitle").value = a.podcastTitle || "";
+          byId("arPodcast").value = (a.podcastScript || []).join("\n\n");
+          byId("arRefs").value = (a.refs || []).map((r) => Array.isArray(r) ? `${r[0]} | ${r[1]}` : "").filter(Boolean).join("\n");
+          byId("btnSaveArticle").textContent = "Update Article";
+          byId("btnCancelArticleEdit").style.display = "inline-flex";
+          byId("articleAdminForm").scrollIntoView({ behavior: "smooth" });
+        });
+        const delBtn = card.querySelector(".btn-del");
+        if (delBtn) {
+          delBtn.addEventListener("click", async () => {
+            if (a.isCloud && adminUnlocked) {
+              try {
+                const data = await adminPost({ action: "delete", kind: "article", id: a.slug, slug: a.slug });
+                cloudArticles = (data.articles || []).map((x) => ({ ...x, isCloud: true }));
+                renderAll();
+              } catch (err) {
+                byId("articleAdminStatus").textContent = err.message;
+              }
+              return;
+            }
+            customArticles = customArticles.filter((x) => x.slug !== a.slug);
+            store.set("nybc_custom_articles", customArticles);
+            renderAll();
+          });
+        }
+        arBox.appendChild(card);
+      });
+    }
   }
 
   /* ==================== NAVIGATION & LANGUAGE ==================== */
@@ -3078,11 +3346,29 @@
     b.addEventListener("click", () => {
       document.querySelectorAll("#adminSubtabs .subtab-btn").forEach((x) => x.classList.remove("active"));
       b.classList.add("active");
-      ["lesson", "daily", "qa", "plan", "config"].forEach((s) => {
-        byId(`adm-${s}`).style.display = s === b.dataset.asub ? "flex" : "none";
+      ["lesson", "daily", "qa", "plan", "article", "config"].forEach((s) => {
+        const panel = byId(`adm-${s}`);
+        if (panel) panel.style.display = s === b.dataset.asub ? "flex" : "none";
       });
     });
   });
+
+  if (byId("btnDownloadCloudJson")) {
+    byId("btnDownloadCloudJson").addEventListener("click", () => {
+      const doc = buildCloudExportDoc();
+      const blob = new Blob([JSON.stringify(doc, null, 2) + "\n"], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = Object.assign(document.createElement("a"), { href: url, download: "cloud-content.json" });
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      if (byId("adminStatus")) {
+        byId("adminStatus").className = "status-note";
+        byId("adminStatus").textContent = "✓ Downloaded cloud-content.json — upload or paste into www/cloud-content.json on GitHub.";
+      }
+    });
+  }
 
   byId("adminLoginForm").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -3098,13 +3384,13 @@
     store.set("nybc_admin_pass", "");
     updateAdminUI();
     updateSupporterUI();
-    byId("adminStatus").textContent = "Deconectat din Admin Cloud.";
+    byId("adminStatus").textContent = "Signed out of Admin Cloud.";
   });
 
   byId("btnCancelLessonEdit").addEventListener("click", () => {
     byId("lessonForm").reset();
     byId("lsEditId").value = "";
-    byId("btnSaveLesson").textContent = "Publică lecția";
+    byId("btnSaveLesson").textContent = "Publish lesson";
     byId("btnCancelLessonEdit").style.display = "none";
   });
 
@@ -3118,7 +3404,7 @@
       title: byId("lsTitle").value.trim(),
       ref: byId("lsRef").value.trim(),
       cat: byId("lsCat").value,
-      lang: byId("lsLang").value,
+      lang: "en",
       keywords: byId("lsKeywords").value.trim(),
       joke: byId("lsBody").value.trim(),
       moral: byId("lsMoral").value.trim()
@@ -3131,10 +3417,10 @@
         cloudNotes = (data.notes || []).map((x) => ({ ...x, isCloud: true }));
         byId("lessonForm").reset();
         byId("lsEditId").value = "";
-        byId("btnSaveLesson").textContent = "Publică lecția";
+        byId("btnSaveLesson").textContent = "Publish lesson";
         byId("btnCancelLessonEdit").style.display = "none";
         byId("lessonStatus").className = "status-note";
-        byId("lessonStatus").textContent = "☁️ Publicat live în Cloud pentru toți utilizatorii și AI!";
+        byId("lessonStatus").textContent = "☁️ Published live to GitHub / Cloud!";
         renderAll();
       } catch (err) {
         byId("lessonStatus").className = "status-note error";
@@ -3144,118 +3430,284 @@
     }
 
     if (editId) {
-      customNotes = customNotes.map((n) => (n.id === editId ? { ...n, ...payload, id: editId } : n));
+      const idx = customNotes.findIndex((n) => n.id === editId);
+      if (idx >= 0) customNotes[idx] = { ...customNotes[idx], ...payload, id: editId };
+      else customNotes.unshift({ ...payload, id: editId });
     } else {
       customNotes.unshift({ id: "local-" + Date.now(), ...payload });
     }
     store.set("nybc_custom_notes", customNotes);
     byId("lessonForm").reset();
     byId("lsEditId").value = "";
-    byId("btnSaveLesson").textContent = "Publică lecția";
+    byId("btnSaveLesson").textContent = "Publish lesson";
     byId("btnCancelLessonEdit").style.display = "none";
-    byId("lessonStatus").textContent = "📱 Salvat local (conectează Admin Cloud pentru publicare globală).";
+    byId("lessonStatus").textContent = "📱 Saved locally for preview. Unlock Admin above or click Download cloud-content.json to publish.";
     renderAll();
   });
+
+  if (byId("btnCancelDailyEdit")) {
+    byId("btnCancelDailyEdit").addEventListener("click", () => {
+      byId("dailyAdminForm").reset();
+      byId("daDate").value = todayKey();
+      if (byId("daEditId")) byId("daEditId").value = "";
+      byId("btnSaveDaily").textContent = "Publish Daily Reflection";
+      byId("btnCancelDailyEdit").style.display = "none";
+    });
+  }
 
   byId("dailyAdminForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const st = byId("dailyAdminStatus");
-    if (!adminUnlocked) {
-      st.className = "status-note error";
-      st.textContent = "Deblochează întâi parola de Admin mai sus pentru a publica Reflecția Zilei în Cloud.";
+    const editId = (byId("daEditId")?.value || "").trim();
+    const payload = {
+      kind: "daily",
+      action: editId ? "edit" : "add",
+      id: editId || undefined,
+      date: byId("daDate").value || todayKey(),
+      lang: "en",
+      ref: byId("daRef").value.trim(),
+      title: byId("daTitle").value.trim(),
+      verse: byId("daVerse").value.trim(),
+      body: byId("daBody").value.trim(),
+      prompt: byId("daPrompt").value.trim()
+    };
+    if (!payload.title || !payload.body) return;
+
+    if (adminUnlocked && adminPassword) {
+      try {
+        const data = await adminPost(payload);
+        cloudDaily = (data.daily || []).map((x) => ({ ...x, isCloud: true }));
+        byId("dailyAdminForm").reset();
+        byId("daDate").value = todayKey();
+        if (byId("daEditId")) byId("daEditId").value = "";
+        byId("btnSaveDaily").textContent = "Publish Daily Reflection";
+        if (byId("btnCancelDailyEdit")) byId("btnCancelDailyEdit").style.display = "none";
+        dailyIdx = 0;
+        st.className = "status-note";
+        st.textContent = editId ? "☁️ Daily Reflection updated live!" : "☁️ Daily Reflection published live!";
+        renderAll();
+      } catch (err) {
+        st.className = "status-note error";
+        st.textContent = err.message;
+      }
       return;
     }
-    try {
-      const data = await adminPost({
-        kind: "daily",
-        action: "add",
-        date: byId("daDate").value || todayKey(),
-        lang: byId("daLang").value,
-        ref: byId("daRef").value.trim(),
-        title: byId("daTitle").value.trim(),
-        verse: byId("daVerse").value.trim(),
-        body: byId("daBody").value.trim(),
-        prompt: byId("daPrompt").value.trim()
-      });
-      cloudDaily = (data.daily || []).map((x) => ({ ...x, isCloud: true }));
-      byId("dailyAdminForm").reset();
-      dailyIdx = 0;
-      st.className = "status-note";
-      st.textContent = "☁️ Reflecția Zilei a fost publicată live!";
-      renderAll();
-    } catch (err) {
-      st.className = "status-note error";
-      st.textContent = err.message;
-    }
+
+    const localId = editId || ("daily-" + Date.now());
+    const idx = customDaily.findIndex((d) => d.id === localId);
+    if (idx >= 0) customDaily[idx] = { ...customDaily[idx], ...payload, id: localId };
+    else customDaily.unshift({ ...payload, id: localId });
+    store.set("nybc_custom_daily", customDaily);
+    byId("dailyAdminForm").reset();
+    byId("daDate").value = todayKey();
+    if (byId("daEditId")) byId("daEditId").value = "";
+    byId("btnSaveDaily").textContent = "Publish Daily Reflection";
+    if (byId("btnCancelDailyEdit")) byId("btnCancelDailyEdit").style.display = "none";
+    dailyIdx = 0;
+    st.className = "status-note";
+    st.textContent = "📱 Saved locally for preview. Unlock Admin above or click Download cloud-content.json to publish.";
+    renderAll();
   });
+
+  if (byId("btnCancelQaEdit")) {
+    byId("btnCancelQaEdit").addEventListener("click", () => {
+      byId("qaAdminForm").reset();
+      if (byId("qaEditId")) byId("qaEditId").value = "";
+      byId("btnSaveQa").textContent = "Publish Q&A";
+      byId("btnCancelQaEdit").style.display = "none";
+    });
+  }
 
   byId("qaAdminForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const st = byId("qaAdminStatus");
-    if (!adminUnlocked) {
-      st.className = "status-note error";
-      st.textContent = "Deblochează întâi parola de Admin mai sus.";
+    const editId = (byId("qaEditId")?.value || "").trim();
+    const payload = {
+      kind: "qa",
+      action: editId ? "edit" : "add",
+      id: editId || undefined,
+      tag: byId("qaTag").value.trim() || "Honest Faith",
+      lang: "en",
+      question: byId("qaQuestion").value.trim(),
+      answer: byId("qaAnswer").value.trim(),
+      moral: byId("qaMoral").value.trim()
+    };
+    if (!payload.question || !payload.answer) return;
+
+    if (adminUnlocked && adminPassword) {
+      try {
+        const data = await adminPost(payload);
+        cloudQas = (data.qas || []).map((x) => ({ ...x, isCloud: true }));
+        byId("qaAdminForm").reset();
+        if (byId("qaEditId")) byId("qaEditId").value = "";
+        byId("btnSaveQa").textContent = "Publish Q&A";
+        if (byId("btnCancelQaEdit")) byId("btnCancelQaEdit").style.display = "none";
+        st.className = "status-note";
+        st.textContent = editId ? "☁️ Q&A updated live!" : "☁️ Q&A published live!";
+        renderAll();
+      } catch (err) {
+        st.className = "status-note error";
+        st.textContent = err.message;
+      }
       return;
     }
-    try {
-      const data = await adminPost({
-        kind: "qa",
-        action: "add",
-        tag: byId("qaTag").value.trim(),
-        lang: byId("qaLang").value,
-        question: byId("qaQuestion").value.trim(),
-        answer: byId("qaAnswer").value.trim(),
-        moral: byId("qaMoral").value.trim()
-      });
-      cloudQas = (data.qas || []).map((x) => ({ ...x, isCloud: true }));
-      byId("qaAdminForm").reset();
-      st.className = "status-note";
-      st.textContent = "☁️ Întrebarea a fost publicată live în Explorează & AI!";
-      renderAll();
-    } catch (err) {
-      st.className = "status-note error";
-      st.textContent = err.message;
-    }
+
+    const localId = editId || ("qa-" + Date.now());
+    const idx = customQas.findIndex((q) => q.id === localId);
+    if (idx >= 0) customQas[idx] = { ...customQas[idx], ...payload, id: localId };
+    else customQas.unshift({ askedCount: 50, ...payload, id: localId });
+    store.set("nybc_custom_qas", customQas);
+    byId("qaAdminForm").reset();
+    if (byId("qaEditId")) byId("qaEditId").value = "";
+    byId("btnSaveQa").textContent = "Publish Q&A";
+    if (byId("btnCancelQaEdit")) byId("btnCancelQaEdit").style.display = "none";
+    st.className = "status-note";
+    st.textContent = "📱 Saved locally for preview. Unlock Admin above or click Download cloud-content.json to publish.";
+    renderAll();
   });
+
+  if (byId("btnCancelPlanEdit")) {
+    byId("btnCancelPlanEdit").addEventListener("click", () => {
+      byId("planAdminForm").reset();
+      if (byId("plEditId")) byId("plEditId").value = "";
+      byId("btnSavePlan").textContent = "Publish Study Plan";
+      byId("btnCancelPlanEdit").style.display = "none";
+    });
+  }
 
   byId("planAdminForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const st = byId("planAdminStatus");
-    if (!adminUnlocked) {
-      st.className = "status-note error";
-      st.textContent = "Deblochează întâi parola de Admin mai sus.";
-      return;
-    }
+    const editId = (byId("plEditId")?.value || "").trim();
     const days = [byId("plDay1").value.trim(), byId("plDay2").value.trim(), byId("plDay3").value.trim()]
       .filter(Boolean)
       .map((body, idx) => ({ day: idx + 1, title: `Day ${idx + 1}`, ref: "", body, prompt: "" }));
-    try {
-      const data = await adminPost({
-        kind: "plan",
-        action: "add",
-        title: byId("plTitle").value.trim(),
-        subtitle: byId("plSub").value.trim(),
-        lang: byId("plLang").value,
-        badge: `${days.length} Days · Founder`,
-        days
-      });
-      cloudPlans = (data.plans || []).map((x) => ({ ...x, isCloud: true }));
-      byId("planAdminForm").reset();
-      st.className = "status-note";
-      st.textContent = "☁️ Planul de studiu a fost publicat live!";
-      renderAll();
-    } catch (err) {
-      st.className = "status-note error";
-      st.textContent = err.message;
+    const payload = {
+      kind: "plan",
+      action: editId ? "edit" : "add",
+      id: editId || undefined,
+      title: byId("plTitle").value.trim(),
+      subtitle: byId("plSub").value.trim(),
+      lang: "en",
+      badge: `${days.length} Days`,
+      days
+    };
+    if (!payload.title || !days.length) return;
+
+    if (adminUnlocked && adminPassword) {
+      try {
+        const data = await adminPost(payload);
+        cloudPlans = (data.plans || []).map((x) => ({ ...x, isCloud: true }));
+        byId("planAdminForm").reset();
+        if (byId("plEditId")) byId("plEditId").value = "";
+        byId("btnSavePlan").textContent = "Publish Study Plan";
+        if (byId("btnCancelPlanEdit")) byId("btnCancelPlanEdit").style.display = "none";
+        st.className = "status-note";
+        st.textContent = editId ? "☁️ Study Plan updated live!" : "☁️ Study Plan published live!";
+        renderAll();
+      } catch (err) {
+        st.className = "status-note error";
+        st.textContent = err.message;
+      }
+      return;
     }
+
+    const localId = editId || ("plan-" + Date.now());
+    const idx = customPlans.findIndex((p) => p.id === localId);
+    if (idx >= 0) customPlans[idx] = { ...customPlans[idx], ...payload, id: localId };
+    else customPlans.unshift({ ...payload, id: localId });
+    store.set("nybc_custom_plans", customPlans);
+    byId("planAdminForm").reset();
+    if (byId("plEditId")) byId("plEditId").value = "";
+    byId("btnSavePlan").textContent = "Publish Study Plan";
+    if (byId("btnCancelPlanEdit")) byId("btnCancelPlanEdit").style.display = "none";
+    st.className = "status-note";
+    st.textContent = "📱 Saved locally for preview. Unlock Admin above or click Download cloud-content.json to publish.";
+    renderAll();
   });
+
+  if (byId("btnCancelArticleEdit")) {
+    byId("btnCancelArticleEdit").addEventListener("click", () => {
+      byId("articleAdminForm").reset();
+      byId("arEditId").value = "";
+      byId("btnSaveArticle").textContent = "Publish Article";
+      byId("btnCancelArticleEdit").style.display = "none";
+    });
+  }
+
+  if (byId("articleAdminForm")) {
+    byId("articleAdminForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const st = byId("articleAdminStatus");
+      const editSlug = (byId("arEditId")?.value || "").trim();
+      const title = byId("arTitle").value.trim();
+      const rawSlug = (byId("arSlug").value.trim() || editSlug || title)
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "")
+        .slice(0, 80) || ("article-" + Date.now());
+      const paras = byId("arBody").value.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
+      const podcastScript = byId("arPodcast").value.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
+      const refs = byId("arRefs").value
+        .split("\n")
+        .map((line) => line.split("|").map((s) => s.trim()))
+        .filter((parts) => parts.length >= 2 && parts[0] && /^https?:\/\//i.test(parts[1]))
+        .map(([label, url]) => [label, url]);
+      const payload = {
+        kind: "article",
+        action: editSlug ? "edit" : "add",
+        id: rawSlug,
+        slug: rawSlug,
+        cat: byId("arCat").value || "ideas",
+        tag: byId("arTag").value.trim() || "Ideas & reflections",
+        date: byId("arDate").value.trim() || new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" }),
+        title,
+        dek: byId("arDek").value.trim(),
+        paras,
+        refs,
+        podcastTitle: byId("arPodcastTitle").value.trim(),
+        podcastScript
+      };
+      if (!payload.title || !payload.paras.length) return;
+
+      if (adminUnlocked && adminPassword) {
+        try {
+          const data = await adminPost(payload);
+          cloudArticles = (data.articles || []).map((x) => ({ ...x, isCloud: true }));
+          byId("articleAdminForm").reset();
+          byId("arEditId").value = "";
+          byId("btnSaveArticle").textContent = "Publish Article";
+          byId("btnCancelArticleEdit").style.display = "none";
+          st.className = "status-note";
+          st.textContent = editSlug ? "☁️ Article updated live!" : "☁️ Article published live to Blog & Landing!";
+          renderAll();
+        } catch (err) {
+          st.className = "status-note error";
+          st.textContent = err.message;
+        }
+        return;
+      }
+
+      const idx = customArticles.findIndex((a) => a.slug === rawSlug);
+      if (idx >= 0) customArticles[idx] = { ...customArticles[idx], ...payload };
+      else customArticles.unshift(payload);
+      store.set("nybc_custom_articles", customArticles);
+      byId("articleAdminForm").reset();
+      byId("arEditId").value = "";
+      byId("btnSaveArticle").textContent = "Publish Article";
+      byId("btnCancelArticleEdit").style.display = "none";
+      st.className = "status-note";
+      st.textContent = "📱 Saved locally for preview. Unlock Admin above or click Download cloud-content.json to publish.";
+      renderAll();
+    });
+  }
 
   byId("configAdminForm").addEventListener("submit", async (e) => {
     e.preventDefault();
     const st = byId("configAdminStatus");
     if (!adminUnlocked) {
       st.className = "status-note error";
-      st.textContent = "Deblochează întâi parola de Admin mai sus.";
+      st.textContent = "Unlock Admin above first.";
       return;
     }
     const codes = byId("cfgCodes")
@@ -3277,7 +3729,7 @@
       adminConfig = data.adminConfig || adminConfig;
       if (byId("cfgApiBase")) adminConfig.apiBaseUrl = byId("cfgApiBase").value.trim();
       st.className = "status-note";
-      st.textContent = "☁️ Instrucțiunile AI, linkurile Stripe (5 lei / 1 € / 1 $) și codurile au fost salvate!";
+      st.textContent = "☁️ Configuration saved to Cloud!";
       loadCloudContent();
     } catch (err) {
       st.className = "status-note error";
@@ -3286,10 +3738,10 @@
   });
 
   byId("btnExportJson").addEventListener("click", async () => {
-    const json = JSON.stringify({ notes: getCombinedNotes(), daily: cloudDaily, qas: cloudQas, plans: cloudPlans }, null, 2);
+    const json = JSON.stringify(buildCloudExportDoc(), null, 2);
     try {
       await navigator.clipboard.writeText(json);
-      byId("lessonStatus").textContent = "✓ Backup JSON copiat în clipboard!";
+      byId("lessonStatus").textContent = "✓ cloud-content.json copied to clipboard!";
     } catch (_) {}
   });
 
@@ -3431,8 +3883,10 @@
   const bootTopic = (bootParams.get("topic") || "").toLowerCase().trim();
   const bootQ = (bootParams.get("q") || "").trim().slice(0, 500);
   const bootStart = bootParams.get("start") === "1";
+  const bootTab = (bootParams.get("tab") || "").toLowerCase().trim();
   const hash = (location.hash || "").replace("#", "");
-  if (["today", "chat", "explore", "supporter", "admin"].includes(hash)) switchTab(hash);
+  if (["today", "chat", "explore", "supporter", "admin"].includes(bootTab)) switchTab(bootTab);
+  else if (["today", "chat", "explore", "supporter", "admin"].includes(hash)) switchTab(hash);
   if (bootTopic || bootQ || bootStart) {
     switchTab("chat");
     if (bootTopic) {

@@ -1362,8 +1362,8 @@
       <section class="view" id="view-admin">
         <div class="container">
           <div>
-            <span class="eyebrow">FOUNDER &amp; ADMINISTRATOR CMS · CLOUD SYNC</span>
-            <h1 id="adminTitle" style="font-size:1.75rem;margin-top:8px;">Admin Studio — Panou Fondator &amp; Administrator</h1>
+            <span class="eyebrow">FOUNDER &amp; ADMINISTRATOR CMS · LIVE CONTENT STUDIO</span>
+            <h1 id="adminTitle" style="font-size:1.75rem;margin-top:8px;">Admin Studio — Content Editor &amp; Publisher</h1>
             <p id="adminSub" style="color:var(--muted);font-size:0.92rem;margin-top:4px;"></p>
           </div>
 
@@ -1371,79 +1371,92 @@
           <div class="card card-outlined" id="adminAuthCard">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
               <div>
-                <div style="font-family:var(--font-mono);font-size:0.7rem;font-weight:800;color:var(--coral);text-transform:uppercase;">Cloud Admin (GitHub / Netlify)</div>
+                <div style="font-family:var(--font-mono);font-size:0.7rem;font-weight:800;color:var(--coral);text-transform:uppercase;">Live Publishing (GitHub / Netlify)</div>
                 <div id="adminStateText" style="font-size:0.9rem;font-weight:700;margin-top:3px;"></div>
               </div>
-              <button type="button" class="btn btn-outline btn-sm" id="btnAdminLogout" style="display:none;">Deconectare</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <button type="button" class="btn btn-outline btn-sm" id="btnDownloadCloudJson">⬇ Download cloud-content.json</button>
+                <a class="btn btn-outline btn-sm" href="https://github.com/draghiciu75-svg/not-your-bible-chat-en/edit/main/www/cloud-content.json" target="_blank" rel="noopener noreferrer">Edit on GitHub ↗</a>
+                <button type="button" class="btn btn-outline btn-sm" id="btnAdminLogout" style="display:none;">Sign out</button>
+              </div>
             </div>
             <form id="adminLoginForm" style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
-              <input type="password" class="input" id="adminPasswordInput" style="flex:1;min-width:190px;" placeholder="GitHub Token (ghp_ / github_pat_) sau Parolă Admin Netlify..." />
-              <button type="submit" class="btn btn-dark" id="btnAdminLogin">Deblochează Admin</button>
+              <input type="password" class="input" id="adminPasswordInput" style="flex:1;min-width:190px;" placeholder="GitHub Token (github_pat_... / ghp_...) or Netlify Admin Password..." />
+              <button type="submit" class="btn btn-dark" id="btnAdminLogin">Unlock Admin</button>
             </form>
+            <details style="margin-top:10px;font-size:0.82rem;color:var(--muted);">
+              <summary style="cursor:pointer;font-weight:700;color:var(--ink-soft);">How to publish directly to GitHub (60-second setup)</summary>
+              <ol style="margin:8px 0 0 18px;line-height:1.6;">
+                <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">GitHub Fine-Grained Tokens</a>.</li>
+                <li>Under <strong>Repository access</strong>, select <strong>Only select repositories</strong> → <code>not-your-bible-chat-en</code>.</li>
+                <li>Under <strong>Repository permissions → Contents</strong>, choose <strong>Read and write</strong>, then click <strong>Generate token</strong>.</li>
+                <li>Paste the token above and click <strong>Unlock Admin</strong>. Every edit or new post commits live to <code>www/cloud-content.json</code> (~1 min to deploy).</li>
+              </ol>
+              <p style="margin-top:6px;">No token? You can still add/edit content locally below for instant preview, then click <strong>⬇ Download cloud-content.json</strong> and upload it to <code>www/cloud-content.json</code> on GitHub.</p>
+            </details>
             <div class="status-note" id="adminStatus"></div>
           </div>
 
           <!-- Admin CMS Subtabs -->
           <div class="subtabs" id="adminSubtabs">
-            <button type="button" class="subtab-btn active" data-asub="lesson" id="asubLesson">+ Lecție / Interpretare</button>
-            <button type="button" class="subtab-btn" data-asub="daily" id="asubDaily">+ Reflecția Zilei</button>
-            <button type="button" class="subtab-btn" data-asub="qa" id="asubQa">+ Întrebare Tabu</button>
-            <button type="button" class="subtab-btn" data-asub="plan" id="asubPlan">+ Plan de Studiu</button>
-            <button type="button" class="subtab-btn" data-asub="config" id="asubConfig">⚙️ AI &amp; Plăți (5 lei/1€/1$)</button>
+            <button type="button" class="subtab-btn active" data-asub="lesson" id="asubLesson">+ Lessons</button>
+            <button type="button" class="subtab-btn" data-asub="daily" id="asubDaily">+ Daily Reflections</button>
+            <button type="button" class="subtab-btn" data-asub="qa" id="asubQa">+ Taboo Q&amp;A</button>
+            <button type="button" class="subtab-btn" data-asub="plan" id="asubPlan">+ Study Plans</button>
+            <button type="button" class="subtab-btn" data-asub="article" id="asubArticle">+ Blog &amp; Podcast</button>
+            <button type="button" class="subtab-btn" data-asub="config" id="asubConfig">⚙️ AI &amp; Payments</button>
           </div>
 
           <!-- ADMIN SUBTAB 1: BIBLE / DOCTRINE LESSON -->
           <div id="adm-lesson" style="display:flex;flex-direction:column;gap:16px;">
             <div class="card">
-              <h3 id="admLessonTitle" style="margin-bottom:12px;">Publică sau editează o lecție / interpretare biblică</h3>
+              <h3 id="admLessonTitle" style="margin-bottom:12px;">Add or edit a Bible / Doctrine lesson</h3>
               <form id="lessonForm">
                 <input type="hidden" id="lsEditId" value="" />
                 <div class="grid-2">
                   <div class="field">
-                    <label for="lsTitle">Titlu *</label>
-                    <input type="text" id="lsTitle" required placeholder="Ex: Pilda talanților fără anxietate" />
+                    <label for="lsTitle">Title *</label>
+                    <input type="text" id="lsTitle" required placeholder="Lesson title..." />
                   </div>
                   <div class="field">
-                    <label for="lsRef">Referință biblică / Temă</label>
-                    <input type="text" id="lsRef" placeholder="Ex: Matei 25:14–30" />
+                    <label for="lsRef">Bible Reference / Topic</label>
+                    <input type="text" id="lsRef" placeholder="e.g. Matthew 25:14–30" />
                   </div>
                 </div>
-                <div class="grid-3">
+                <div class="grid-2">
                   <div class="field">
-                    <label for="lsCat">Categorie</label>
+                    <label for="lsCat">Category</label>
                     <select id="lsCat">
-                      <option value="ot">Vechiul Testament</option>
-                      <option value="nt">Noul Testament</option>
-                      <option value="doctrine">Doctrină</option>
-                      <option value="life">Viață &amp; Counseling</option>
+                      <option value="ot">Old Testament</option>
+                      <option value="nt">New Testament</option>
+                      <option value="doctrine">Doctrine</option>
+                      <option value="life">Life &amp; Counseling</option>
                     </select>
                   </div>
-                  <div class="field">
-                    <label for="lsLang">Limbă</label>
+                  <div class="field" hidden>
+                    <label for="lsLang">Language</label>
                     <select id="lsLang">
-                      <option value="all">Toate (RO / EN / DE)</option>
-                      <option value="ro">Română</option>
-                      <option value="en">English</option>
-                      <option value="de">Deutsch</option>
+                      <option value="en" selected>English</option>
+                      <option value="all">All</option>
                     </select>
                   </div>
                   <div class="field">
-                    <label for="lsKeywords">Cuvinte-cheie chat (cu virgulă)</label>
-                    <input type="text" id="lsKeywords" placeholder="talanti, bani, frica, matei 25" />
+                    <label for="lsKeywords">Chat keywords (comma-separated)</label>
+                    <input type="text" id="lsKeywords" placeholder="grace, doubt, fear, matthew 25" />
                   </div>
                 </div>
                 <div class="field">
-                  <label for="lsBody">Conținutul / Interpretarea ta *</label>
-                  <textarea id="lsBody" required placeholder="Scrie interpretarea ta — va apărea în Bibliotecă și va ghida automat răspunsurile AI-ului..."></textarea>
+                  <label for="lsBody">Content / Interpretation *</label>
+                  <textarea id="lsBody" required placeholder="Write your lesson content..."></textarea>
                 </div>
                 <div class="field">
-                  <label for="lsMoral">Gând de luat cu tine (1 propoziție)</label>
-                  <input type="text" id="lsMoral" placeholder="Ex: Harul nu se măsoară în frică." />
+                  <label for="lsMoral">Takeaway thought (1 sentence)</label>
+                  <input type="text" id="lsMoral" placeholder="Short takeaway..." />
                 </div>
                 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-                  <button type="submit" class="btn btn-dark" id="btnSaveLesson">Publică lecția</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="btnCancelLessonEdit" style="display:none;">Anulează editarea</button>
-                  <button type="button" class="btn btn-outline btn-sm" id="btnExportJson">Exportă JSON</button>
+                  <button type="submit" class="btn btn-dark" id="btnSaveLesson">Publish lesson</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnCancelLessonEdit" style="display:none;">Cancel edit</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnExportJson">Copy JSON</button>
                 </div>
                 <div class="status-note" id="lessonStatus"></div>
               </form>
@@ -1454,44 +1467,46 @@
           <!-- ADMIN SUBTAB 2: DAILY REFLECTION / VERSE -->
           <div id="adm-daily" style="display:none;flex-direction:column;gap:16px;">
             <div class="card">
-              <h3 id="admDailyTitle" style="margin-bottom:12px;">Publică Reflecția &amp; Versetul Zilei (apare prima pe tab-ul Astăzi)</h3>
+              <h3 id="admDailyTitle" style="margin-bottom:12px;">Add or edit a Daily Reflection</h3>
               <form id="dailyAdminForm">
-                <div class="grid-3">
+                <input type="hidden" id="daEditId" value="" />
+                <div class="grid-2">
                   <div class="field">
-                    <label for="daDate">Data</label>
+                    <label for="daDate">Date</label>
                     <input type="date" id="daDate" />
                   </div>
-                  <div class="field">
-                    <label for="daLang">Limbă</label>
+                  <div class="field" hidden>
+                    <label for="daLang">Language</label>
                     <select id="daLang">
-                      <option value="all">Toate</option>
-                      <option value="ro">Română</option>
-                      <option value="en">English</option>
-                      <option value="de">Deutsch</option>
+                      <option value="en" selected>English</option>
+                      <option value="all">All</option>
                     </select>
                   </div>
                   <div class="field">
-                    <label for="daRef">Referință biblică</label>
-                    <input type="text" id="daRef" placeholder="Ex: Psalmul 23:1–3" />
+                    <label for="daRef">Bible Reference</label>
+                    <input type="text" id="daRef" placeholder="e.g. Psalm 23:1–3" />
                   </div>
                 </div>
                 <div class="field">
-                  <label for="daTitle">Titlul reflecției *</label>
-                  <input type="text" id="daTitle" required placeholder="Ex: Liniștea nu se cumpără cu epuizare" />
+                  <label for="daTitle">Reflection Title *</label>
+                  <input type="text" id="daTitle" required placeholder="Reflection title..." />
                 </div>
                 <div class="field">
-                  <label for="daVerse">Citat / Verset</label>
-                  <input type="text" id="daVerse" placeholder="Textul versetului..." />
+                  <label for="daVerse">Quote / Verse (optional)</label>
+                  <input type="text" id="daVerse" placeholder="Verse text..." />
                 </div>
                 <div class="field">
-                  <label for="daBody">Comentariul tău *</label>
-                  <textarea id="daBody" required placeholder="Gândul tău din experiența de counseling..."></textarea>
+                  <label for="daBody">Reflection Text *</label>
+                  <textarea id="daBody" required placeholder="Write the daily reflection..."></textarea>
                 </div>
                 <div class="field">
-                  <label for="daPrompt">Întrebare de jurnal pentru cititor</label>
-                  <input type="text" id="daPrompt" placeholder="Ex: Ce grijă poți lăsa jos astăzi?" />
+                  <label for="daPrompt">Journal Prompt</label>
+                  <input type="text" id="daPrompt" placeholder="Reflection question..." />
                 </div>
-                <button type="submit" class="btn btn-dark" id="btnSaveDaily">Publică Reflecția Zilei</button>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <button type="submit" class="btn btn-dark" id="btnSaveDaily">Publish Daily Reflection</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnCancelDailyEdit" style="display:none;">Cancel edit</button>
+                </div>
                 <div class="status-note" id="dailyAdminStatus"></div>
               </form>
             </div>
@@ -1501,36 +1516,38 @@
           <!-- ADMIN SUBTAB 3: TABOO Q&A -->
           <div id="adm-qa" style="display:none;flex-direction:column;gap:16px;">
             <div class="card">
-              <h3 id="admQaTitle" style="margin-bottom:12px;">Adaugă o Întrebare Tabu (apare în Explorează &amp; antrenează AI-ul)</h3>
+              <h3 id="admQaTitle" style="margin-bottom:12px;">Add or edit a Taboo Q&amp;A</h3>
               <form id="qaAdminForm">
+                <input type="hidden" id="qaEditId" value="" />
                 <div class="grid-2">
                   <div class="field">
-                    <label for="qaTag">Etichetă temă</label>
-                    <input type="text" id="qaTag" placeholder="Ex: Church Hurt / Deconstrucție / Credință" />
+                    <label for="qaTag">Topic Tag</label>
+                    <input type="text" id="qaTag" placeholder="e.g. Church Hurt / Doubt / Faith" />
                   </div>
-                  <div class="field">
-                    <label for="qaLang">Limbă</label>
+                  <div class="field" hidden>
+                    <label for="qaLang">Language</label>
                     <select id="qaLang">
-                      <option value="all">Toate</option>
-                      <option value="ro">Română</option>
-                      <option value="en">English</option>
-                      <option value="de">Deutsch</option>
+                      <option value="en" selected>English</option>
+                      <option value="all">All</option>
                     </select>
                   </div>
                 </div>
                 <div class="field">
-                  <label for="qaQuestion">Întrebarea *</label>
-                  <input type="text" id="qaQuestion" required placeholder="Ex: Ce fac dacă familia mă judecă pentru că nu mai merg la biserică?" />
+                  <label for="qaQuestion">Question *</label>
+                  <input type="text" id="qaQuestion" required placeholder="Question..." />
                 </div>
                 <div class="field">
-                  <label for="qaAnswer">Răspunsul tău sincer *</label>
-                  <textarea id="qaAnswer" required placeholder="Răspunsul tău cald și direct..."></textarea>
+                  <label for="qaAnswer">Answer *</label>
+                  <textarea id="qaAnswer" required placeholder="Write your answer..."></textarea>
                 </div>
                 <div class="field">
-                  <label for="qaMoral">Concluzie scurtă</label>
-                  <input type="text" id="qaMoral" placeholder="1 propoziție de sprijin" />
+                  <label for="qaMoral">Short takeaway</label>
+                  <input type="text" id="qaMoral" placeholder="1-sentence takeaway..." />
                 </div>
-                <button type="submit" class="btn btn-dark" id="btnSaveQa">Publică Întrebarea</button>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <button type="submit" class="btn btn-dark" id="btnSaveQa">Publish Q&amp;A</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnCancelQaEdit" style="display:none;">Cancel edit</button>
+                </div>
                 <div class="status-note" id="qaAdminStatus"></div>
               </form>
             </div>
@@ -1540,81 +1557,148 @@
           <!-- ADMIN SUBTAB 4: STUDY PLAN -->
           <div id="adm-plan" style="display:none;flex-direction:column;gap:16px;">
             <div class="card">
-              <h3 id="admPlanTitle" style="margin-bottom:12px;">Creează un Plan Ghidat (3 zile)</h3>
+              <h3 id="admPlanTitle" style="margin-bottom:12px;">Add or edit a Guided Study Plan</h3>
               <form id="planAdminForm">
+                <input type="hidden" id="plEditId" value="" />
                 <div class="grid-2">
                   <div class="field">
-                    <label for="plTitle">Titlul planului *</label>
-                    <input type="text" id="plTitle" required placeholder="Ex: 3 zile de liniște fără vinovăție" />
+                    <label for="plTitle">Plan Title *</label>
+                    <input type="text" id="plTitle" required placeholder="Plan title..." />
                   </div>
-                  <div class="field">
-                    <label for="plLang">Limbă</label>
+                  <div class="field" hidden>
+                    <label for="plLang">Language</label>
                     <select id="plLang">
-                      <option value="all">Toate</option>
-                      <option value="ro">Română</option>
-                      <option value="en">English</option>
-                      <option value="de">Deutsch</option>
+                      <option value="en" selected>English</option>
+                      <option value="all">All</option>
                     </select>
                   </div>
                 </div>
                 <div class="field">
-                  <label for="plSub">Descriere scurtă</label>
-                  <input type="text" id="plSub" placeholder="Pentru cine este acest plan..." />
+                  <label for="plSub">Short Description</label>
+                  <input type="text" id="plSub" placeholder="Who this plan is for..." />
                 </div>
                 <div class="field">
-                  <label for="plDay1">Ziua 1 — Titlu | Referință | Text *</label>
-                  <textarea id="plDay1" required placeholder="Scrie textul pentru Ziua 1..."></textarea>
+                  <label for="plDay1">Day 1 — Text *</label>
+                  <textarea id="plDay1" required placeholder="Write Day 1 text..."></textarea>
                 </div>
                 <div class="field">
-                  <label for="plDay2">Ziua 2 — Text (opțional)</label>
-                  <textarea id="plDay2" placeholder="Scrie textul pentru Ziua 2..."></textarea>
+                  <label for="plDay2">Day 2 — Text (optional)</label>
+                  <textarea id="plDay2" placeholder="Write Day 2 text..."></textarea>
                 </div>
                 <div class="field">
-                  <label for="plDay3">Ziua 3 — Text (opțional)</label>
-                  <textarea id="plDay3" placeholder="Scrie textul pentru Ziua 3..."></textarea>
+                  <label for="plDay3">Day 3 — Text (optional)</label>
+                  <textarea id="plDay3" placeholder="Write Day 3 text..."></textarea>
                 </div>
-                <button type="submit" class="btn btn-dark" id="btnSavePlan">Publică Planul de Studiu</button>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <button type="submit" class="btn btn-dark" id="btnSavePlan">Publish Study Plan</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnCancelPlanEdit" style="display:none;">Cancel edit</button>
+                </div>
                 <div class="status-note" id="planAdminStatus"></div>
               </form>
             </div>
             <div id="adminPlansList" style="display:grid;gap:12px;"></div>
           </div>
 
-          <!-- ADMIN SUBTAB 5: AI PERSONA & STRIPE LINKS (5 LEI / 1 EUR / 1 USD) -->
-          <div id="adm-config" style="display:none;flex-direction:column;gap:16px;">
+          <!-- ADMIN SUBTAB 5: BLOG ARTICLE & PODCAST SCRIPT -->
+          <div id="adm-article" style="display:none;flex-direction:column;gap:16px;">
             <div class="card">
-              <h3 id="admConfigTitle" style="margin-bottom:6px;">Creierul AI al lui Constantin &amp; Linkuri de Plată (5 lei / 1 € / 1 $)</h3>
-              <p id="admConfigDesc" style="font-size:0.85rem;color:var(--muted);margin-bottom:14px;">
-                Aici poți adăuga instrucțiuni directe pentru modul în care răspunde chat-ul AI și poți lipi cele 3 Payment Links din Stripe (5 RON, 1 EUR, 1 USD) + coduri de acces gratuite pentru burse.
-              </p>
-              <form id="configAdminForm">
-                <div class="field">
-                  <label for="cfgApiBase">Backend AI URL (Vercel gratuit — ex: https://not-your-bible-chat.vercel.app)</label>
-                  <input type="url" id="cfgApiBase" placeholder="https://not-your-bible-chat.vercel.app (lasă gol dacă rulezi direct pe Vercel/Netlify)" />
-                </div>
-                <div class="field">
-                  <label for="cfgAi">Instrucțiuni suplimentare pentru AI (se injectează live în /api/chat)</label>
-                  <textarea id="cfgAi" placeholder="Ex: Menționează întotdeauna că nu judecăm pe nimeni; recomandă cercurile Zoom atunci când cineva se simte singur..."></textarea>
+              <h3 id="admArticleTitle" style="margin-bottom:12px;">Add or edit a Blog Article / Podcast Script</h3>
+              <form id="articleAdminForm">
+                <input type="hidden" id="arEditId" value="" />
+                <div class="grid-2">
+                  <div class="field">
+                    <label for="arTitle">Article Title *</label>
+                    <input type="text" id="arTitle" required placeholder="Article title..." />
+                  </div>
+                  <div class="field">
+                    <label for="arSlug">URL Slug (auto-generated if blank)</label>
+                    <input type="text" id="arSlug" placeholder="e.g. my-new-article" />
+                  </div>
                 </div>
                 <div class="grid-3">
                   <div class="field">
-                    <label for="cfgLinkRon">Stripe Link — 5 lei / lună (RON)</label>
+                    <label for="arCat">Category</label>
+                    <select id="arCat">
+                      <option value="ideas">Ideas &amp; reflections</option>
+                      <option value="guides">App guides</option>
+                      <option value="updates">Updates</option>
+                      <option value="community">Community</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="arTag">Badge Label</label>
+                    <input type="text" id="arTag" placeholder="e.g. Ideas &amp; reflections" />
+                  </div>
+                  <div class="field">
+                    <label for="arDate">Publish Date</label>
+                    <input type="text" id="arDate" placeholder="e.g. December 21, 2026" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="arDek">Short Summary / Subtitle *</label>
+                  <input type="text" id="arDek" required placeholder="1–2 sentence summary shown on cards..." />
+                </div>
+                <div class="field">
+                  <label for="arBody">Article Paragraphs * (separate paragraphs with a blank line)</label>
+                  <textarea id="arBody" rows="6" required placeholder="Paragraph 1&#10;&#10;Paragraph 2&#10;&#10;Paragraph 3"></textarea>
+                </div>
+                <div class="field">
+                  <label for="arPodcastTitle">Podcast Episode Title (optional — leave blank if article-only)</label>
+                  <input type="text" id="arPodcastTitle" placeholder="Podcast episode title..." />
+                </div>
+                <div class="field">
+                  <label for="arPodcast">Podcast Script Paragraphs (optional — separate paragraphs with a blank line)</label>
+                  <textarea id="arPodcast" rows="4" placeholder="Optional podcast script paragraphs..."></textarea>
+                </div>
+                <div class="field">
+                  <label for="arRefs">References (optional — one per line: Label | https://...)</label>
+                  <textarea id="arRefs" rows="2" placeholder="Bible Odyssey | https://www.bibleodyssey.org/"></textarea>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <button type="submit" class="btn btn-dark" id="btnSaveArticle">Publish Article</button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btnCancelArticleEdit" style="display:none;">Cancel edit</button>
+                </div>
+                <div class="status-note" id="articleAdminStatus"></div>
+              </form>
+            </div>
+            <div id="adminArticlesList" style="display:grid;gap:12px;"></div>
+          </div>
+
+          <!-- ADMIN SUBTAB 6: AI PERSONA & STRIPE LINKS -->
+          <div id="adm-config" style="display:none;flex-direction:column;gap:16px;">
+            <div class="card">
+              <h3 id="admConfigTitle" style="margin-bottom:6px;">AI Instructions &amp; Payment Links</h3>
+              <p id="admConfigDesc" style="font-size:0.85rem;color:var(--muted);margin-bottom:14px;">
+                Configure live AI instructions, Stripe Payment Links, and free supporter/scholarship codes.
+              </p>
+              <form id="configAdminForm">
+                <div class="field">
+                  <label for="cfgApiBase">Backend AI URL (leave blank if running on Netlify)</label>
+                  <input type="url" id="cfgApiBase" placeholder="https://not-your-bible-chat.netlify.app" />
+                </div>
+                <div class="field">
+                  <label for="cfgAi">Additional AI instructions (injected live into /api/chat)</label>
+                  <textarea id="cfgAi" placeholder="AI tone / guidance instructions..."></textarea>
+                </div>
+                <div class="grid-3">
+                  <div class="field">
+                    <label for="cfgLinkRon">Stripe Link — RON</label>
                     <input type="url" id="cfgLinkRon" placeholder="https://buy.stripe.com/..." />
                   </div>
                   <div class="field">
-                    <label for="cfgLinkEur">Stripe Link — 1 € / lună (EUR)</label>
+                    <label for="cfgLinkEur">Stripe Link — EUR</label>
                     <input type="url" id="cfgLinkEur" placeholder="https://buy.stripe.com/..." />
                   </div>
                   <div class="field">
-                    <label for="cfgLinkUsd">Stripe Link — 1 $ / month (USD)</label>
+                    <label for="cfgLinkUsd">Stripe Link — USD</label>
                     <input type="url" id="cfgLinkUsd" placeholder="https://buy.stripe.com/..." />
                   </div>
                 </div>
                 <div class="field">
-                  <label for="cfgCodes">Coduri Susținător / Bursă gratuită (separate prin virgulă)</label>
-                  <input type="text" id="cfgCodes" placeholder="Ex: PRIETEN2026, BURSA-LIBERA, FOUNDING" />
+                  <label for="cfgCodes">Supporter / Scholarship Codes (comma-separated)</label>
+                  <input type="text" id="cfgCodes" placeholder="FRIEND2026, SCHOLARSHIP" />
                 </div>
-                <button type="submit" class="btn btn-gold" id="btnSaveConfig">Salvează Configurația în Cloud</button>
+                <button type="submit" class="btn btn-gold" id="btnSaveConfig">Save Configuration</button>
                 <div class="status-note" id="configAdminStatus"></div>
               </form>
             </div>
@@ -1667,10 +1751,11 @@
   </div>
 
   <script src="./content.js?v=20261214-p13"></script>
-  <script src="./app.js?v=20261220-r3"></script>
+  <script src="./editorial-data.js?v=20261221-m7"></script>
+  <script src="./app.js?v=20261221-m7"></script>
   <script type="module" src="./bible.js?v=20261220-b2"></script>
   <script src="./landing-i18n.js?v=20261213-p8"></script>
-  <script src="./landing.js?v=20261221-m6"></script>
+  <script src="./landing.js?v=20261221-m7"></script>
   <script src="./visuals.js?v=20261221-m5" defer></script>
 </body>
 </html>
