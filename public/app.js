@@ -4,11 +4,9 @@ import { BIBLE_BOOKS } from "./bible-books.js";
 import { BIBLE_TABS, BIBLE_VERSIONS, COMMENTS } from "./bible-data.js";
 import { VERSES, MOODS, DAILY_REFLECTIONS, PLANS, TABOO_QAS, TRIVIA, JOURNAL_PROMPTS, ORACLE_THOUGHTS, CERTIFICATE_TITLES, CHARACTERS } from "./dashboard-data.js";
 
-/* ---------- Displayed Pricing (aligned 5 / 20 / 200 in RON, EUR, USD) ---------- */
+/* ---------- Displayed Pricing (Single Annual Plan: 7-day free trial, then $50 / year) ---------- */
 const PRICES = {
-  weekly:  { amount: { en: "$5",   ro: "5 lei",   de: "5 €"   }, per: { en: "/ week",  ro: "/ săptămână", de: "/ Woche" } },
-  monthly: { amount: { en: "$20",  ro: "20 lei",  de: "20 €"  }, per: { en: "/ month", ro: "/ lună",      de: "/ Monat" } },
-  yearly:  { amount: { en: "$200", ro: "200 lei", de: "200 €" }, per: { en: "/ year",  ro: "/ an",        de: "/ Jahr"  } },
+  yearly: { amount: { en: "$50", ro: "$50", de: "$50" }, per: { en: "/ year", ro: "/ an", de: "/ Jahr" } },
 };
 
 const T = {
@@ -39,7 +37,7 @@ const T = {
     pwTitle: "Plot twist: you ran out of free messages",
     pwSub: "Premium removes the daily limit. Deeper answers, Cloud Sync across devices, still zero sermons.",
     perks: ["Up to 100 messages a day", "Deeper, longer answers with real context", "Automatic Cloud Sync (Chat, Journal & Plans)", "Support an independent, ad-free project", "Cancel anytime in two taps"],
-    best: "BEST VALUE", weekly: "Weekly", monthly: "Monthly", yearly: "Yearly", save: "2 months free",
+    best: "7-DAY FREE TRIAL", yearly: "Annual Plan", save: "7 days free, then $50/year",
     restore: "Already subscribed? Restore access",
     fine: "Payments by Stripe. Exact price, billing period & applicable tax (VAT) are shown before payment; subscriptions renew automatically and can be cancelled in 2 taps anytime in Profile. Not a substitute for pastoral or professional care.",
     exEyebrow: "Library & Discovery", exTitle: "Explore",
@@ -134,7 +132,7 @@ const T = {
     pwTitle: "Răsturnare de situație: ți-ai epuizat mesajele gratuite",
     pwSub: "Premium scoate limita zilnică. Răspunsuri mai profunde, sincronizare Cloud între dispozitive, predici tot zero.",
     perks: ["Până la 100 de mesaje pe zi", "Răspunsuri mai profunde și mai lungi", "Sincronizare Cloud (Chat, Jurnal & Planuri)", "Susții un proiect independent, fără reclame", "Anulezi oricând, în două atingeri"],
-    best: "CEL MAI AVANTAJOS", weekly: "Săptămânal", monthly: "Lunar", yearly: "Anual", save: "2 luni gratuit",
+    best: "7 ZILE GRATUIT", yearly: "Plan Anual", save: "7 zile gratuit, apoi $50/an",
     restore: "Ai deja abonament? Restaurează accesul",
     fine: "Plăți securizate prin Stripe. Prețul exact, perioada de facturare și TVA-ul aplicabil apar înainte de plată; abonamentele se reînnoiesc automat și pot fi anulate oricând în 2 click-uri din Profil. Nu înlocuiește consilierea pastorală sau profesională.",
     exEyebrow: "Bibliotecă & Descoperire", exTitle: "Explorează",
@@ -2733,7 +2731,7 @@ function renderPaywallPlans() {
     b.onclick = () => checkout(key);
     return b;
   };
-  $("plans").replaceChildren(mk("yearly", true), mk("monthly", false), mk("weekly", false));
+  $("plans").replaceChildren(mk("yearly", true));
 }
 
 function trackMetric(event) {

@@ -8,7 +8,7 @@ process.env.ANTHROPIC_API_KEY = "sk-test";
 process.env.STRIPE_SECRET_KEY = "sk_test_x";
 process.env.STRIPE_WEBHOOK_SECRET = "whsec_test";
 process.env.SITE_URL = "https://example.test";
-process.env.PRICE_MONTHLY = "price_m";
+process.env.PRICE_YEARLY = "price_y";
 process.env.FREE_DAILY = "2";
 process.env.RESEND_API_KEY = "re_test";
 process.env.EMAIL_FROM = "Bible Chat <hi@example.test>";
@@ -128,11 +128,15 @@ test("checkout: cere plan valid, creează sesiune Stripe cu client_reference_id"
   };
   const bad = await checkout(req("/api/checkout", { token, body: { plan: "nope" } }));
   assert.equal(bad.status, 400);
-  const ok = await checkout(req("/api/checkout", { token, body: { plan: "monthly", lang: "ro" } }));
+  const badMonthly = await checkout(req("/api/checkout", { token, body: { plan: "monthly", lang: "en" } }));
+  assert.equal(badMonthly.status, 400, "monthly plan must be rejected (annual only)");
+  const badWeekly = await checkout(req("/api/checkout", { token, body: { plan: "weekly", lang: "en" } }));
+  assert.equal(badWeekly.status, 400, "weekly plan must be rejected (annual only)");
+  const ok = await checkout(req("/api/checkout", { token, body: { plan: "yearly", lang: "en" } }));
   assert.equal((await ok.json()).url, "https://checkout.stripe.test/x");
   assert.equal(sent.get("client_reference_id"), common.parseToken(token));
-  assert.equal(sent.get("line_items[0][price]"), "price_m");
-  assert.equal(sent.get("subscription_data[trial_period_days]"), "7", "monthly has the advertised 7-day trial");
+  assert.equal(sent.get("line_items[0][price]"), "price_y");
+  assert.equal(sent.get("subscription_data[trial_period_days]"), "7", "annual plan has the advertised 7-day trial");
 });
 
 function stripeMock({ clientRef, paid = true, status = "active" }) {
@@ -525,12 +529,12 @@ test("Stripe Tax: checkout.mjs activează automatic_tax doar când STRIPE_TAX_EN
   };
 
   delete process.env.STRIPE_TAX_ENABLED;
-  await checkout(req("/api/checkout", { token, body: { plan: "monthly", lang: "ro" } }));
+  await checkout(req("/api/checkout", { token, body: { plan: "yearly", lang: "en" } }));
   assert.equal(sent.get("automatic_tax[enabled]"), null);
 
   process.env.STRIPE_TAX_ENABLED = "1";
   try {
-    await checkout(req("/api/checkout", { token, body: { plan: "monthly", lang: "ro" } }));
+    await checkout(req("/api/checkout", { token, body: { plan: "yearly", lang: "en" } }));
     assert.equal(sent.get("automatic_tax[enabled]"), "true");
     assert.equal(sent.get("tax_id_collection[enabled]"), "true");
   } finally {
@@ -620,7 +624,7 @@ test("Not your church integration: deep-links (church_hurt/hell_fear/prayer_mute
   }
 });
 
-test("www/offers.html: pagină Android & iOS + oferte 5/20/200 aliniate și linkuită din www/index.html", async () => {
+test("www/offers.html: pagină Android & iOS + plan unic anual ($50/an · 7 zile gratuit) linkuită din www/index.html", async () => {
   const fs = await import("node:fs");
   const offers = fs.readFileSync(new URL("../www/offers.html", import.meta.url), "utf8");
   const idx = fs.readFileSync(new URL("../www/index.html", import.meta.url), "utf8");
@@ -629,12 +633,11 @@ test("www/offers.html: pagină Android & iOS + oferte 5/20/200 aliniate și link
   for (const id of ["ios", "android", "plans", "compare", "faq"]) {
     assert.match(offers, new RegExp(`id="${id}"`), `Lipsește #${id} în www/offers.html`);
   }
-  assert.match(offers, /\$5/);
-  assert.match(offers, /\$20/);
-  assert.match(offers, /\$200/);
-  assert.match(offers, /5 €/);
-  assert.match(offers, /20 €/);
-  assert.match(offers, /200 €/);
+  assert.match(offers, /\$50/);
+  assert.match(offers, /7-day free trial/i);
+  assert.doesNotMatch(offers, /id="pWeekly"/);
+  assert.doesNotMatch(offers, /id="pMonthly"/);
+  assert.doesNotMatch(offers, /\$200/);
   assert.match(offers, /\/api\/checkout/);
 
   const styles = fs.readFileSync(new URL("../www/styles.css", import.meta.url), "utf8");

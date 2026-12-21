@@ -883,7 +883,7 @@ function openSupport(limit = false) {
     <h3>${esc(limit ? X.limitT : web ? X.premT : X.supportP)}</h3>
     ${limit ? `<p style="opacity:.8;font-size:14.5px">${esc(X.limitP)}</p>` : ""}
     ${web ? `<ul>${X.premB.map((b) => `<li>${ic("check", "sm")}<span>${esc(b)}</span></li>`).join("")}</ul>
-      <div class="plans">${[["weekly", "weekly", ""], ["monthly", "monthly", X.trial], ["annual", "yearly", X.trial]].map(([k, l, s]) => `<button class="plan ${planPick === k ? "on" : ""}" data-act="planPick" data-k="${k}"><span><b>${esc(X[l])}${k === "annual" ? `<span class="best">${esc(X.best)}</span>` : ""}</b>${s ? `<small>${esc(s)}</small>` : ""}</span><span class="pr">${esc(pr[k])}</span></button>`).join("")}</div>
+      <div class="plans">${[["annual", "yearly", X.trial]].map(([k, l, s]) => `<button class="plan ${planPick === k ? "on" : ""}" data-act="planPick" data-k="${k}"><span><b>${esc(X[l])}<span class="best">${esc(X.best)}</span></b>${s ? `<small>${esc(s)}</small>` : ""}</span><span class="pr">${esc(pr[k])}</span></button>`).join("")}</div>
       <button class="btn gold block" data-act="checkout">${esc(X.subscribe)}</button><p style="text-align:center;font-size:12px;opacity:.65;margin-top:10px">${esc(X.sub7)}</p>` : `<ul style="margin-top:12px"><li>${ic("heart", "sm")}<span>${esc(X.premB[2])}</span></li></ul>`}
     ${codeBlock}</div>`, "pw");
 }

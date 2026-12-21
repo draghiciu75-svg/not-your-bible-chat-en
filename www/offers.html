@@ -266,7 +266,7 @@
     .curr-btn.active { background: var(--forest); color: #fff; border-color: var(--forest); }
     html.dark .curr-btn.active { background: var(--gold); color: var(--on-gold); border-color: var(--gold); }
 
-    .tier-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+    .tier-grid { display: grid; grid-template-columns: minmax(0, 460px); justify-content: center; gap: 18px; align-items: stretch; }
     .tier {
       position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
       background: var(--paper); border: 1px solid var(--line); border-radius: 24px;
@@ -408,7 +408,7 @@
               </a>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:10px;">
-              <a href="#plans" class="btn btn-gold" data-i="heroOffersCta">See offers ($5 / $20 / $200) →</a>
+              <a href="#plans" class="btn btn-gold" data-i="heroOffersCta">See plan (7-day trial · $50/yr) →</a>
               <a href="./index.html?start=1" class="btn btn-ghost" data-i="heroWebCta">Start free in Web App ↗</a>
             </div>
             <ul class="trust-list">
@@ -507,13 +507,13 @@
       </div>
     </section>
 
-    <!-- 3. OFFERS / 3-TIER PLANS (5 / 20 / 200) -->
+    <!-- 3. OFFERS / SINGLE ANNUAL PLAN (7-day free trial · $50 / yr) -->
     <section class="sec" id="plans">
       <div class="wrap">
         <div class="sec-head">
-          <span class="eyebrow" data-i="plansEyebrow">7-day free trial · Cancel in 1 click</span>
-          <h2 data-i="plansTitle">Simple, transparent plans — zero pressure</h2>
-          <p data-i="plansSub">Start free today. When you want higher daily limits and all guided plans, pick the rhythm that fits you.</p>
+          <span class="eyebrow" data-i="plansEyebrow">7-day free trial · $50 / year · Cancel in 1 click</span>
+          <h2 data-i="plansTitle">One simple annual plan — zero pressure</h2>
+          <p data-i="plansSub">Start free today. When paid plans open, it is just one transparent option: a 7-day free trial, then $50/year. No monthly or weekly plans.</p>
         </div>
 
         <div class="free-strip" style="margin-bottom:14px;border-color:rgba(21,128,61,0.35);">
@@ -526,62 +526,27 @@
 
         <div class="free-strip">
           <div>
-            <strong data-i="freeTitle">🎁 Free Plan — $0 / €0 forever</strong>
-            <p data-i="freeDesc">Includes 5 AI chats daily, Daily Reflection, Mood Verses, Bible Quiz, and Private Offline Journal. Zero ads.</p>
+            <strong data-i="freeTitle">🎁 Free Plan — $0 forever</strong>
+            <p data-i="freeDesc">Includes Daily Reflection, Mood Verses, Bible Quiz, Private Offline Journal, and local chat. Zero ads.</p>
           </div>
           <a href="./index.html?app=1" class="btn btn-ghost" data-i="freeBtn">Start free →</a>
         </div>
 
-        <div class="curr-row" role="group" aria-label="Currency">
-          <button type="button" class="curr-btn active" data-curr="USD">🇺🇸 USD ($)</button>
-          <button type="button" class="curr-btn" data-curr="EUR">🇪🇺 EUR (€)</button>
-        </div>
-
         <div class="tier-grid">
-          <article class="tier">
-            <div>
-              <div class="tier-name" data-i="wName">Weekly</div>
-              <div class="tier-price" id="pWeekly">$5 <span>/ wk</span></div>
-              <div class="tier-sub" data-i="wSub">Up to 100 messages/day · Cancel anytime</div>
-              <ul class="tier-list">
-                <li data-i="li1">Extended 24/7 Chat in all 3 tones</li>
-                <li data-i="li2">All guided plans &amp; full library</li>
-                <li data-i="li3">Audio, PNG Story Cards &amp; Offline Journal</li>
-                <li data-i="li4w">Ad-free · Cancel anytime</li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn-ghost" data-checkout="weekly" data-i="ctaWeek">Choose weekly →</button>
-          </article>
-
           <article class="tier best">
-            <span class="tier-badge" data-i="bestBadge">RECOMMENDED · BEST VALUE</span>
+            <span class="tier-badge" data-i="bestBadge">7-DAY FREE TRIAL · ANNUAL ONLY</span>
             <div>
-              <div class="tier-name" data-i="aName">Annual</div>
-              <div class="tier-price" id="pAnnual">$200 <span>/ yr</span></div>
-              <div class="tier-sub" data-i="aSub">Best value · 7-day free trial · Cancel in 1 click</div>
+              <div class="tier-name" data-i="aName">Annual Plan</div>
+              <div class="tier-price" id="pAnnual">$50 <span>/ yr</span></div>
+              <div class="tier-sub" data-i="aSub">7-day free trial · Then $50/year · Cancel in 1 click</div>
               <ul class="tier-list">
                 <li data-i="li1">Extended 24/7 Chat in all 3 tones</li>
                 <li data-i="li2">All guided plans &amp; full library</li>
                 <li data-i="li3">Audio, PNG Story Cards &amp; Offline Journal</li>
-                <li data-i="li4a">Ad-free · 7 days free · 1-click cancel</li>
+                <li data-i="li4a">Ad-free · 7-day free trial · 1-click cancel</li>
               </ul>
             </div>
-            <button type="button" class="btn btn-gold" data-checkout="annual" data-i="ctaTrial">Start 7 days free →</button>
-          </article>
-
-          <article class="tier">
-            <div>
-              <div class="tier-name" data-i="mName">Monthly</div>
-              <div class="tier-price" id="pMonthly">$20 <span>/ mo</span></div>
-              <div class="tier-sub" data-i="mSub">7-day free trial · Most flexible</div>
-              <ul class="tier-list">
-                <li data-i="li1">Extended 24/7 Chat in all 3 tones</li>
-                <li data-i="li2">All guided plans &amp; full library</li>
-                <li data-i="li3">Audio, PNG Story Cards &amp; Offline Journal</li>
-                <li data-i="li4m">Ad-free · Cancel anytime in 1 click</li>
-              </ul>
-            </div>
-            <button type="button" class="btn btn-primary" data-checkout="monthly" data-i="ctaTrial">Start 7 days free →</button>
+            <button type="button" class="btn btn-gold" data-checkout="annual" data-i="ctaTrial">Start 7-day free trial · $50/yr →</button>
           </article>
         </div>
 
@@ -617,7 +582,7 @@
               <tr>
                 <th data-i="cmpFeat">Feature</th>
                 <th data-i="cmpFree">Free ($0)</th>
-                <th data-i="cmpPro">Pro ($5 / $20 / $200)</th>
+                <th data-i="cmpPro">Pro ($50 / yr · 7-day trial)</th>
               </tr>
             </thead>
             <tbody>
@@ -647,7 +612,7 @@
           </details>
           <details class="faq">
             <summary data-i="fq2">How do the 7-day free trial and cancellation work?</summary>
-            <p data-i="fa2">Monthly and Annual plans include a 7-day free trial. Cancel anytime in 1 click with zero hidden contracts — and free scholarship codes are always available if money is tight.</p>
+            <p data-i="fa2">The single Annual plan ($50/year) includes a 7-day free trial. Cancel anytime in 1 click with zero hidden contracts — and free scholarship codes are always available if money is tight.</p>
           </details>
           <details class="faq">
             <summary data-i="fq3">Does it work on iPhone, Android, and desktop?</summary>
@@ -706,19 +671,18 @@
       }
 
       var PRICES = {
-        USD: { w: ["$5", "/ wk"], m: ["$20", "/ mo"], a: ["$200", "/ yr"] },
-        EUR: { w: ["5 €", "/ wk"], m: ["20 €", "/ mo"], a: ["200 €", "/ yr"] }
+        USD: { a: ["$50", "/ yr"] }
       };
 
       var I18N = {
         en: {
-          navPlat: "Android & iPhone", navPlans: "Offers", navCompare: "Free vs. Pro", navFaq: "FAQ", navOpen: "Open App →",
+          navPlat: "Android & iPhone", navPlans: "Pricing", navCompare: "Free vs. Pro", navFaq: "FAQ", navOpen: "Open App →",
           eyebrow: "Web App for iPhone, Android & Desktop · English",
           heroTitle: "Peace of mind and honest answers — on iPhone, Android, and Web.",
           heroSub: "24/7 Bible chat with warm humor, 3-minute daily reflections, interactive quiz, and a private offline journal — shaped by Constantin Ziegler's 20+ years of real counseling.",
           iosSmall: "iPhone & iPad", andSmall: "Android",
-          heroOffersCta: "See offers ($5 / $20 / $200) →", heroWebCta: "Start free in Web App ↗",
-          t1: "5 free AI chats daily · 0 ads", t2: "3 tones: Warm Irony · Gentle · Counseling", t3: "Web app — add to iPhone & Android home screen (store apps coming later)",
+          heroOffersCta: "See plan (7-day trial · $50/yr) →", heroWebCta: "Start free in Web App ↗",
+          t1: "Free local-only edition · 0 ads", t2: "3 tones: Warm Irony · Gentle · Counseling", t3: "Web app — add to iPhone & Android home screen (store apps coming later)",
           pVerseTag: "Verse of the day", pVerseQ: "“Come to me, all you who are weary and burdened, and I will give you rest.”",
           pUserQ: "Why does God feel silent sometimes?", pBotA: "The Psalms ask that exact question — honest doubt has a home in Scripture.",
           pAndQ: "I was hurt by church. Where do I start?", pAndA: "Being tired of rigid systems does not mean you gave up on truth or peace.",
@@ -731,25 +695,23 @@
           andMeta: "Web app via Chrome · Add to Home Screen in 1 tap",
           andS1: "Open the app in Chrome on your Android phone.", andS2: "Tap Install on Android below (or menu ⋮ → Install app / Add to Home screen).", andS3: "Enjoy offline Journal, Daily Reflections, and 24/7 Bible Chat.",
           andInstall: "Install on Android →", andWeb: "Open in Chrome ↗",
-          plansEyebrow: "7-day free trial · Cancel in 1 click", plansTitle: "Simple, transparent plans — zero pressure",
-          plansSub: "Start free today. When you want higher daily limits and all guided plans, pick the rhythm that fits you.",
-          freeTitle: "🎁 Free Plan — $0 / €0 forever",
-          freeDesc: "Includes 5 AI chats daily, Daily Reflection, Mood Verses, Bible Quiz, and Private Offline Journal. Zero ads.",
+          plansEyebrow: "7-day free trial · $50 / year · Cancel in 1 click", plansTitle: "One simple annual plan — zero pressure",
+          plansSub: "Start free today. When paid plans open, it is just one transparent option: a 7-day free trial, then $50/year. No monthly or weekly plans.",
+          freeTitle: "🎁 Free Plan — $0 forever",
+          freeDesc: "Includes Daily Reflection, Mood Verses, Bible Quiz, Private Offline Journal, and local chat. Zero ads.",
           freeBtn: "Start free →",
-          wName: "Weekly", wSub: "Up to 100 messages/day · Cancel anytime",
-          aName: "Annual", aSub: "Best value · 7-day free trial · Cancel in 1 click", bestBadge: "RECOMMENDED · BEST VALUE",
-          mName: "Monthly", mSub: "7-day free trial · Most flexible",
+          aName: "Annual Plan", aSub: "7-day free trial · Then $50/year · Cancel in 1 click", bestBadge: "7-DAY FREE TRIAL · ANNUAL ONLY",
           li1: "Extended 24/7 Chat in all 3 tones", li2: "All guided plans & full library", li3: "Audio, PNG Story Cards & Offline Journal",
-          li4w: "Ad-free · Cancel anytime", li4a: "Ad-free · 7 days free · 1-click cancel", li4m: "Ad-free · Cancel anytime in 1 click",
-          ctaWeek: "Choose weekly →", ctaTrial: "Start 7 days free →",
+          li4a: "Ad-free · 7-day free trial · 1-click cancel",
+          ctaTrial: "Start 7-day free trial · $50/yr →",
           redeemTitle: "Have an access or scholarship code?", redeemSub: "Unlock Pro access immediately on this device.", redeemBtn: "Redeem",
-          cmpEyebrow: "Clear comparison", cmpTitle: "Free vs. Pro", cmpFeat: "Feature", cmpFree: "Free ($0)", cmpPro: "Pro ($5 / $20 / $200)",
+          cmpEyebrow: "Clear comparison", cmpTitle: "Free vs. Pro", cmpFeat: "Feature", cmpFree: "Free ($0)", cmpPro: "Pro ($50 / yr · 7-day trial)",
           c1: "24/7 Bible Chat (English)", c1p: "Up to 100 / day",
           c2: "3 tones (Warm Irony · Gentle · Counseling)", c3: "Daily Reflection, Audio & PNG Story Card", c4: "Mood Verses, 60s Breathing & Bible Quiz",
           c5: "100% private offline Journal", c6: "Deeper answers & all guided plans", c7: "Zero ads & automatic crisis safety",
           faqTitle: "Frequently Asked Questions",
-          fq1: "Can I use the app for free?", fa1: "Yes! Daily reflections, mood verses, core library, Bible quiz, 60-second breathing, private journal, and 5 live AI chats every day are free forever, with zero ads.",
-          fq2: "How do the 7-day free trial and cancellation work?", fa2: "Monthly and Annual plans include a 7-day free trial. Cancel anytime in 1 click with zero hidden contracts — and free scholarship codes are always available if money is tight.",
+          fq1: "Can I use the app for free?", fa1: "Yes! Daily reflections, mood verses, core library, Bible quiz, 60-second breathing, private journal, and local chat are free forever, with zero ads.",
+          fq2: "How do the 7-day free trial and cancellation work?", fa2: "The single Annual plan ($50/year) includes a 7-day free trial. Cancel anytime in 1 click with zero hidden contracts — and free scholarship codes are always available if money is tight.",
           fq3: "Does it work on iPhone, Android, and desktop?", fa3: "Yes — works instantly in any browser and installs right onto your Home Screen (PWA) like a native app, in English.",
           fq4: "Is this a substitute for therapy or medical care?", fa4: "No. \"Not your bible chat\" offers spiritual reflection and biblical context — never medical or psychiatric diagnosis. In crisis, call 988 (US/CA), 112 (EU), or visit findahelpline.com.",
           fHome: "Home", fApp: "Open App", fPrivacy: "Privacy", fTerms: "Terms",
@@ -769,18 +731,14 @@
           var k = el.getAttribute("data-i");
           if (d[k]) el.textContent = d[k];
         });
-        applyCurr(curr || "USD");
+        applyCurr("USD");
       }
 
-      function applyCurr(next) {
-        curr = PRICES[next] ? next : "USD";
-        var p = PRICES[curr];
-        document.getElementById("pWeekly").innerHTML = p.w[0] + " <span>" + p.w[1] + "</span>";
-        document.getElementById("pMonthly").innerHTML = p.m[0] + " <span>" + p.m[1] + "</span>";
-        document.getElementById("pAnnual").innerHTML = p.a[0] + " <span>" + p.a[1] + "</span>";
-        document.querySelectorAll("[data-curr]").forEach(function (b) {
-          b.classList.toggle("active", b.getAttribute("data-curr") === curr);
-        });
+      function applyCurr() {
+        curr = "USD";
+        var p = PRICES.USD;
+        var ann = document.getElementById("pAnnual");
+        if (ann) ann.innerHTML = p.a[0] + " <span>" + p.a[1] + "</span>";
       }
 
       if (STORE_URLS.ios) {

@@ -5,20 +5,8 @@
   const escHtml = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const TIERS = {
-    RON: {
-      weekly: { price: "5 lei", period: "/ săpt.", note: "Până la 100 mesaje/zi · Anulezi oricând" },
-      monthly: { price: "20 lei", period: "/ lună", note: "Până la 100 mesaje/zi · Cel mai flexibil" },
-      annual: { price: "200 lei", period: "/ an", note: "2 luni gratuit · Până la 100 mesaje/zi · Anulezi oricând" }
-    },
-    EUR: {
-      weekly: { price: "5 €", period: "/ wk", note: "Up to 100 AI messages/day · Cancel anytime" },
-      monthly: { price: "20 €", period: "/ mo", note: "Up to 100 AI messages/day · Most flexible" },
-      annual: { price: "200 €", period: "/ yr", note: "2 months free · Up to 100 AI messages/day · Cancel anytime" }
-    },
     USD: {
-      weekly: { price: "$5", period: "/ wk", note: "Up to 100 AI messages/day · Cancel anytime" },
-      monthly: { price: "$20", period: "/ mo", note: "Up to 100 AI messages/day · Most flexible" },
-      annual: { price: "$200", period: "/ yr", note: "2 months free · Up to 100 AI messages/day · Cancel anytime" }
+      annual: { price: "$50", period: "/ yr", note: "7-day free trial · Up to 100 AI messages/day · Cancel anytime" }
     }
   };
 
@@ -1204,15 +1192,12 @@
     });
   }
 
-  function getLocalizedTier(cycle) {
-    const spec = TIERS[ldCurr] || TIERS.RON;
-    const base = spec[cycle] || spec.annual;
+  function getLocalizedTier() {
+    const base = TIERS.USD.annual;
     const full = getFullDict();
     const pr = full && full.pricing;
     if (!pr) return base;
-    if (cycle === "weekly") return { price: base.price, period: pr.periodWeek, note: pr.noteWeek };
-    if (cycle === "monthly") return { price: base.price, period: pr.periodMonth, note: pr.noteMonth };
-    return { price: base.price, period: pr.periodYear, note: pr.noteYear };
+    return { price: base.price, period: pr.periodYear || base.period, note: pr.noteYear || base.note };
   }
 
   function renderPricing() {

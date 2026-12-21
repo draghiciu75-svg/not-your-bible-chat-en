@@ -113,11 +113,11 @@ window.T = {
   },
 };
 
-// Stripe prices (match api/subscribe.js): 5 / 20 / 200 per week / month / year
+// Stripe price: single annual plan ($50 / year with 7-day free trial)
 window.PRICES = {
-  ro: { cur: "RON", weekly: "5 lei", monthly: "20 lei", annual: "200 lei" },
-  en: { cur: "USD", weekly: "$5", monthly: "$20", annual: "$200" },
-  de: { cur: "EUR", weekly: "5 €", monthly: "20 €", annual: "200 €" },
+  ro: { cur: "USD", annual: "$50" },
+  en: { cur: "USD", annual: "$50" },
+  de: { cur: "USD", annual: "$50" },
 };
 
 // Placeholder gradients for topic cards

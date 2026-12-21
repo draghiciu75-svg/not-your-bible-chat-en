@@ -44,18 +44,19 @@ for (const rel of legalFiles) {
   }
 }
 
-// 2. Price alignment & single Netlify backend across web & mobile (5 / 20 / 200)
-console.log("\n2. Aliniere prețuri (5 / 20 / 200) & backend unic Netlify:");
+// 2. Price alignment (7-day trial · $50/year only) & backend configuration
+console.log("\n2. Aliniere preț (7 zile gratuit · $50/an) & configurație:");
 const publicApp = read("public/app.js");
 const wwwApp = read("www/app.js");
 const wwwOffers = read("www/offers.html");
 const mobApp = read("mobile/js/app.js");
 const mobI18n = read("mobile/js/i18n.js");
+const pubPricesBlock = (publicApp.match(/const PRICES = \{[\s\S]*?\n\};/) || [""])[0];
+const mobPricesBlock = (mobI18n.match(/window\.PRICES = \{[\s\S]*?\n\};/) || [""])[0];
 const priceChecks = [
-  ["public/app.js (RO 5/20/200)", /ro:\s*"5 lei"/.test(publicApp) && /ro:\s*"20 lei"/.test(publicApp) && /ro:\s*"200 lei"/.test(publicApp)],
-  ["public/app.js (EN $5/$20/$200)", /en:\s*"\$5"/.test(publicApp) && /en:\s*"\$20"/.test(publicApp) && /en:\s*"\$200"/.test(publicApp)],
-  ["public/app.js (DE 5€/20€/200€)", /de:\s*"5 €"/.test(publicApp) && /de:\s*"20 €"/.test(publicApp) && /de:\s*"200 €"/.test(publicApp)],
-  ["mobile/js/i18n.js (5/20/200)", /5 lei/.test(mobI18n) && /20 lei/.test(mobI18n) && /200 lei/.test(mobI18n)],
+  ["public/app.js ($50/year annual only)", /en:\s*"\$50"/.test(pubPricesBlock) && !/weekly:/.test(pubPricesBlock) && !/monthly:/.test(pubPricesBlock)],
+  ["mobile/js/i18n.js ($50/year annual only)", /annual:\s*"\$50"/.test(mobPricesBlock) && !/weekly:/.test(mobPricesBlock) && !/monthly:/.test(mobPricesBlock)],
+  ["www/offers.html (7-day trial · $50/yr, no weekly/monthly)", /\$50/.test(wwwOffers) && /7-day free trial/i.test(wwwOffers) && !/id="pWeekly"/.test(wwwOffers) && !/id="pMonthly"/.test(wwwOffers)],
   ["www/app.js -> Netlify signed-token API", /not-your-bible-chat\.netlify\.app/.test(wwwApp) && /x-nybc-token/.test(wwwApp) && !/not-your-bible-chat\.vercel\.app/.test(wwwApp)],
   ["www/offers.html -> Netlify signed-token API", /not-your-bible-chat\.netlify\.app/.test(wwwOffers) && /x-nybc-token/.test(wwwOffers) && !/not-your-bible-chat\.vercel\.app/.test(wwwOffers)],
   ["mobile/js/app.js -> Netlify signed-token API", /not-your-bible-chat\.netlify\.app/.test(mobApp) && /x-nybc-token/.test(mobApp) && !/not-your-bible-chat\.vercel\.app/.test(mobApp)],
@@ -137,8 +138,6 @@ const requiredEnv = [
   "SITE_URL",
   "STRIPE_SECRET_KEY",
   "STRIPE_WEBHOOK_SECRET",
-  "PRICE_WEEKLY",
-  "PRICE_MONTHLY",
   "PRICE_YEARLY",
   "RESEND_API_KEY",
   "EMAIL_FROM",
