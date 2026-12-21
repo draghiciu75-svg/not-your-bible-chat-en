@@ -49,19 +49,74 @@
   if (!entry) return;
 
   const SLUG_META = {
-    "church-hurt": { topic: "community", label: "Community", image: "../img/editorial/healing.webp", date: "December 14, 2026" },
-    "anxiety-and-peace": { topic: "practice", label: "Practice", image: "../img/editorial/ocean.webp", date: "December 14, 2026" },
-    "when-god-seems-silent": { topic: "doubt", label: "Doubt", image: "../img/editorial/stars.webp", date: "December 14, 2026" },
-    "doubt-and-faith": { topic: "doubt", label: "Doubt", image: "../img/editorial/mountain.webp", date: "December 14, 2026" },
-    "grief-and-loss": { topic: "reading", label: "Reading", image: "../img/editorial/rain.webp", date: "December 14, 2026" },
-    "forgiveness-and-boundaries": { topic: "practice", label: "Practice", image: "../img/editorial/sunrise.webp", date: "December 14, 2026" }
+    "church-hurt": { topic: "community", label: "Community", image: "../img/editorial/healing.webp", date: "December 14, 2026", isoDate: "2026-12-14", guide: "../guides/church-hurt.html" },
+    "anxiety-and-peace": { topic: "practice", label: "Practice", image: "../img/editorial/ocean.webp", date: "December 14, 2026", isoDate: "2026-12-14", guide: "../guides/anxiety-and-peace.html" },
+    "when-god-seems-silent": { topic: "doubt", label: "Doubt", image: "../img/editorial/stars.webp", date: "December 14, 2026", isoDate: "2026-12-14", guide: "../guides/when-god-is-silent.html" },
+    "doubt-and-faith": { topic: "doubt", label: "Doubt", image: "../img/editorial/mountain.webp", date: "December 14, 2026", isoDate: "2026-12-14", guide: "../guides/doubt-and-faith.html" },
+    "grief-and-loss": { topic: "reading", label: "Reading", image: "../img/editorial/rain.webp", date: "December 14, 2026", isoDate: "2026-12-14", guide: "../guides/grief-and-loss.html" },
+    "forgiveness-and-boundaries": { topic: "practice", label: "Practice", image: "../img/editorial/sunrise.webp", date: "December 14, 2026", isoDate: "2026-12-14", guide: "../guides/forgiveness-without-guilt.html" }
   };
 
   const v = entry[type].en;
-  const meta = SLUG_META[entry.slug] || { topic: "reading", label: "Reading", image: "../img/editorial/bible.webp", date: "December 14, 2026" };
+  const meta = SLUG_META[entry.slug] || { topic: "reading", label: "Reading", image: "../img/editorial/bible.webp", date: "December 14, 2026", isoDate: "2026-12-14", guide: "" };
   const $ = (id) => document.getElementById(id);
   document.documentElement.lang = "en";
   document.title = v.title + " | Not Your Bible Chat";
+
+  // Dynamic SEO metadata: canonical, description, Open Graph & BlogPosting JSON-LD
+  const SITE_BASE = "https://draghiciu75-svg.github.io/not-your-bible-chat-en";
+  const canonicalUrl = type === "article"
+    ? `${SITE_BASE}/blog/article.html?slug=${encodeURIComponent(entry.slug)}`
+    : `${SITE_BASE}/podcast/episode.html?slug=${encodeURIComponent(entry.slug)}`;
+  const rawImg = entry.image || meta.image;
+  const absImg = /^https?:\/\//i.test(rawImg)
+    ? rawImg
+    : `${SITE_BASE}/${rawImg.replace(/^\.\.\//, "")}`;
+  const setMeta = (selector, attr, val) => {
+    const el = document.querySelector(selector);
+    if (el && val) el.setAttribute(attr, val);
+  };
+  setMeta("#canonicalLink", "href", canonicalUrl);
+  setMeta('meta[name="description"]', "content", v.dek || v.title);
+  setMeta('meta[property="og:title"]', "content", v.title);
+  setMeta('meta[property="og:description"]', "content", v.dek || v.title);
+  setMeta('meta[property="og:url"]', "content", canonicalUrl);
+  setMeta('meta[property="og:image"]', "content", absImg);
+
+  const isoDate = entry.isoDate || meta.isoDate || "2026-12-14";
+  if (type === "article") {
+    const prevLd = document.getElementById("nybcBlogPostingLd");
+    if (prevLd) prevLd.remove();
+    const ld = document.createElement("script");
+    ld.id = "nybcBlogPostingLd";
+    ld.type = "application/ld+json";
+    ld.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          headline: v.title,
+          description: v.dek || v.title,
+          image: absImg,
+          author: { "@type": "Person", name: entry.author || "Constantin Daniel Ziegler" },
+          publisher: { "@type": "Organization", name: "Not Your Bible Chat" },
+          datePublished: isoDate,
+          dateModified: isoDate,
+          mainEntityOfPage: canonicalUrl
+        },
+        {
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Not Your Bible Chat", item: `${SITE_BASE}/` },
+            { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_BASE}/blog/` },
+            { "@type": "ListItem", position: 3, name: v.title, item: canonicalUrl }
+          ]
+        }
+      ]
+    });
+    document.head.appendChild(ld);
+  }
+
   if ($("title")) $("title").textContent = v.title;
   if ($("dek")) $("dek").textContent = v.dek;
   if ($("crumbTitle")) $("crumbTitle").textContent = v.title;
@@ -71,7 +126,10 @@
   const estMins = Math.max(2, Math.ceil(wordCount / 200));
   if ($("readtime")) $("readtime").textContent = type === "article" ? `${estMins} min read` : "Editorial script";
   const dateEl = $("pubdate");
-  if (dateEl) dateEl.textContent = entry.date || meta.date;
+  if (dateEl) {
+    dateEl.textContent = entry.date || meta.date;
+    if (dateEl.tagName === "TIME") dateEl.setAttribute("datetime", isoDate);
+  }
   const catEl = $("articleCat");
   if (catEl) {
     const tKey = String(entry.category || entry.topic || meta.topic).toLowerCase().replace(/[\s_]+/g, "-");
@@ -99,10 +157,35 @@
 
   const body = $("bodycopy");
   body.innerHTML = "";
-  items.forEach((t) => {
+  const topicParam = entry.slug.replace(/-/g, "_");
+  const chatHref = "../index.html?app=1&topic=" + encodeURIComponent(topicParam) + "&lang=en";
+  items.forEach((t, idx) => {
     const p = document.createElement("p");
     p.textContent = t;
     body.appendChild(p);
+    // Mid-article subtle inline CTA after first paragraph on blog articles
+    if (type === "article" && items.length >= 2 && idx === 0 && $("articleOfferBox")) {
+      const aside = document.createElement("aside");
+      aside.className = "b-inline-cta";
+      const cp = document.createElement("p");
+      const strong = document.createElement("strong");
+      strong.textContent = "Want to talk this through? ";
+      cp.append(strong, document.createTextNode("Ask a follow-up question in Bible Chat or read the matching full guide."));
+      const links = document.createElement("div");
+      links.className = "b-inline-cta-links";
+      const aChat = document.createElement("a");
+      aChat.href = chatHref;
+      aChat.textContent = "Ask a question →";
+      links.appendChild(aChat);
+      if (meta.guide) {
+        const aGuide = document.createElement("a");
+        aGuide.href = meta.guide;
+        aGuide.textContent = "Read full guide →";
+        links.appendChild(aGuide);
+      }
+      aside.append(cp, links);
+      body.appendChild(aside);
+    }
   });
 
   if (type === "article") {

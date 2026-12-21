@@ -616,6 +616,7 @@ img { display: block; max-width: 100%; }
   background: var(--surface-light);
 }
 .b-quote {
+  max-width: 740px;
   margin: 28px 0;
   padding: 20px 24px;
   border-left: 4px solid var(--amber);
@@ -664,9 +665,10 @@ img { display: block; max-width: 100%; }
 .b-toc a:hover { color: #b45309; }
 
 .b-prose {
+  max-width: 740px;
   margin-top: 28px;
   color: #1f2937;
-  font-size: 1.06rem;
+  font-size: 1.08rem;
   line-height: 1.82;
 }
 .b-prose p { margin: 0 0 22px; }
@@ -681,12 +683,85 @@ img { display: block; max-width: 100%; }
 .b-prose ul { padding-left: 22px; margin: 0 0 24px; }
 .b-prose li { margin: 8px 0; }
 .b-prose a { color: #92400e; text-decoration: underline; text-underline-offset: 3px; }
-.b-article-ctas {
-  margin-top: 28px;
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
+
+/* Mid-article inline CTA callout */
+.b-inline-cta {
+  background: var(--surface-light);
+  border-left: 4px solid var(--amber);
+  padding: 18px 22px;
+  margin: 28px 0;
+  border-radius: 0 10px 10px 0;
+  font-family: var(--font-sans);
 }
+.b-inline-cta p {
+  margin: 0 0 10px;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--fg);
+}
+.b-inline-cta strong { color: var(--ink); }
+.b-inline-cta-links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+/* Bottom Companion Offer Box */
+.b-offer-box {
+  max-width: 740px;
+  background: var(--surface-light);
+  border: 1px solid var(--surface);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin: 40px 0 0;
+}
+.b-offer-badge {
+  display: inline-block;
+  background: var(--ink);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 11px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.b-offer-box h3 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.3rem, 2.4vw, 1.55rem);
+  color: var(--ink);
+  line-height: 1.25;
+}
+.b-offer-box p {
+  margin: 0 0 14px;
+  color: var(--fg);
+  font-size: 0.96rem;
+}
+.b-offer-box ul {
+  margin: 0 0 20px 20px;
+  padding: 0;
+  color: var(--fg);
+  font-size: 0.94rem;
+}
+.b-offer-box li { margin: 6px 0; }
+.b-offer-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.b-offer-plan-link {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.b-offer-plan-link:hover { color: var(--ink); }
 
 /* ==================== SEARCH MODAL ==================== */
 .b-modal-backdrop {
