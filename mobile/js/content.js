@@ -5,7 +5,7 @@ window.NYBC_UI = {
   ro: {
     brandSub: "Constantin Ziegler · 20+ ani Counseling",
     navToday: "Astăzi",
-    navChat: "Write to Constantin",
+    navChat: "Scrie-i lui Constantin",
     navExplore: "Explorează",
     navSupporter: "Susținător",
     navAdmin: "Admin Studio",
@@ -178,7 +178,7 @@ window.NYBC_UI = {
   en: {
     brandSub: "Constantin Ziegler · 20+ Yrs Counseling",
     navToday: "Today",
-    navChat: "Write to Constantin",
+    navChat: "Schreib Constantin",
     navExplore: "Explore",
     navSupporter: "Supporter",
     navAdmin: "Admin Studio",
