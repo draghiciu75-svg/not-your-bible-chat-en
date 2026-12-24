@@ -186,7 +186,7 @@
   let selectedCurrency = store.get("nybc_curr", "USD");
   if (!CURRENCIES[selectedCurrency]) selectedCurrency = "USD";
 
-  let settings = store.get("nybc_settings", { aiMode: "offline", humor: "classic", geminiKey: "" });
+  let settings = store.get("nybc_settings", { aiMode: "offline", humor: "classic" });
   if (!["counseling", "classic", "standup"].includes(settings.humor)) settings.humor = "classic";
 
   let supporter = store.get("nybc_supporter", { active: false, plan: "", currency: "" });
@@ -2620,7 +2620,6 @@
       ["aiOptHybrid", t.aiOptHybrid],
       ["aiOptAi", t.aiOptAi],
       ["aiOptOffline", t.aiOptOffline],
-      ["lblGeminiKey", t.lblGeminiKey],
       ["btnSaveSettings", t.btnSaveSettings],
       ["btnClearChat", t.btnClearChat],
       ["asubLesson", t.asubLesson],
