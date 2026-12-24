@@ -82,7 +82,7 @@
       "name": "Can I use the app for free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. You can start conversations, explore daily prompts, use the private journal, and send 5 live AI messages every day, with zero ads."
+        "text": "Yes. You can start conversations, explore daily prompts, use the private journal, and send private messages to Constantin, with personal replies and zero ads."
       }
     },
     {
@@ -150,7 +150,7 @@
   <link rel="stylesheet" href="./bible.css?v=20261221-tbc1" />
   <link rel="stylesheet" href="./visuals.css?v=20261221-tbc1" />
 <style>
-#tbcVerses,#tbcHub,.nybc-store,#view-bible,#view-explore,#dailyVerseCard,#plansTitle,#plansSub,#studyPlansGrid,#moodResult,[data-tab="bible"],[data-tab="explore"],.tbc-nav a[href="./verses/"],.tbc-nav a[href="./guides/"]{display:none!important}
+#tbcVerses,#tbcHub,.nybc-store,#view-bible,#view-explore,#dailyVerseCard,#plansTitle,#plansSub,#studyPlansGrid,#moodResult,[data-tab="bible"],[data-tab="explore"],.tbc-nav a[href="./verses/"],.tbc-nav a[href="./guides/"],#legacyAiChat{display:none!important}
 </style>
 </head>
 <body class="mode-landing">
@@ -170,9 +170,9 @@
         </div>
 
         <nav class="tbc-nav-links tbc-nav-center" aria-label="Primary sections">
-          <a href="#view-chat"><span>Conversation</span></a>
+          <a href="#view-chat"><span>Write to Constantin</span></a>
           <a href="./features/"><span data-t="nav.features">Features</span></a>
-          <a href="#view-chat"><span>Topics</span></a>
+          <a href="#view-chat"><span>Send a message</span></a>
           <details class="tbc-nav-drop" id="tbcResourcesDrop">
             <summary><span id="tbcResourcesLbl">Resources</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
             <div class="tbc-nav-drop-menu" role="menu">
@@ -256,7 +256,7 @@
 
             <ul class="tbc-hero-trust" id="tbcHeroTrust">
               <li>3 tones: Warm Irony · Gentle · Counseling</li>
-              <li>5 free AI chats daily · 0 ads</li>
+              <li>Private messages to Constantin · personal replies</li>
               <li>Web app — add to iPhone &amp; Android home screen</li>
             </ul>
             <p class="tbc-hero-micro" id="tbc_heroMicro">No ads. No pressure. No guilt — just honest conversations, available 24/7.</p>
@@ -337,7 +337,7 @@
       <div class="tbc-wrap">
         <p class="nybc-mission-kicker">No ads. No pressure. No guilt.</p>
         <h2 class="tbc-h2">A place for honest conversations about what matters</h2>
-        <p>LET'S TALK ABOUT THE SOUL is for people who still have questions, including those who left church with them unanswered. It is built by Constantin Daniel Ziegler (M.A. Theology). The AI helps you explore. It can be wrong, and it does not replace a pastor or a therapist.</p>
+        <p>LET'S TALK ABOUT THE SOUL is for people who still have questions, including those who left church with them unanswered. It is built by Constantin Daniel Ziegler (M.A. Theology). The You can explore. It can be wrong, and it does not replace a pastor or a therapist.</p>
       </div>
       <div class="nybc-proof-strip" aria-label="Why people trust this space">
         <div class="nybc-proof-card">
@@ -620,7 +620,7 @@
               <img src="constantin-ziegler.jpg" alt="LET'S TALK ABOUT THE SOUL" class="tbc-brand-icon" / loading="lazy" decoding="async">
               <span class="tbc-brand-name">LET'S TALK ABOUT THE SOUL</span>
             </a>
-            <p style="font-size:0.84rem;max-width:420px;margin-top:6px;" data-t="footer.tagline">3-minute daily reflections, emotion-based verses, and 24/7 Bible chat without sermons — created by Constantin Ziegler (M.A. Theology · 20+ years experience).</p>
+            <p style="font-size:0.84rem;max-width:420px;margin-top:6px;" data-t="footer.tagline">A private space to write directly to Constantin and receive a personal reply — created by Constantin Ziegler.</p>
           </div>
 
           <div class="tbc-footer-socials">
@@ -724,7 +724,7 @@
 
       <div class="ob-step" id="obStep3">
         <h3 id="obStep3Title">Your personalized space is ready!</h3>
-        <p id="obStep3Sub">Leave your email for a free 2-minute reflection + instant access to the app:</p>
+        <p id="obStep3Sub">Leave your email to receive a personal reply from Constantin:</p>
         <form id="obEmailForm" novalidate>
           <input type="email" class="ob-email-input" id="obEmailInput" required placeholder="you@example.com" />
           <button type="submit" class="ld-btn ld-btn-primary" style="width:100%;" id="obEmailBtn">Enter my personalized app →</button>
@@ -754,7 +754,7 @@
 
         <button type="button" class="side-nav-btn" data-tab="chat">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
-          <span id="sideNavChat">Chat 24/7</span>
+          <span id="sideNavChat">Write to Constantin</span>
         </button>
 
         <button type="button" class="side-nav-btn" data-tab="bible">
@@ -934,12 +934,23 @@
               <p id="humanBannerDesc">Join a small judgment-free Zoom circle or book a 1-on-1 talk with Constantin Ziegler (20+ yrs counseling).</p>
             </div>
             <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-              <a href="#directContactCard" class="btn btn-gold btn-sm" id="humanWriteBtn">Message Constantin directly ↓</a>
+              <a href="#view-chat" class="btn btn-gold btn-sm" id="humanWriteBtn">Write to Constantin ↓</a>
               <a href="https://draghiciu75-svg.github.io/not-your-church/#contact" target="_blank" rel="noopener noreferrer" class="btn btn-on-dark btn-sm" id="humanBannerBtn">What Remains Sacred ↗</a>
             </div>
           </div>
 
-          <!-- Direct Contact Form (Web3Forms / Formspree — works on GitHub Pages without backend) -->
+
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: PERSONAL CONVERSATION ==================== -->
+      <section class="view view-chat" id="view-chat">
+        <div class="container" style="max-width:820px;margin:0 auto;padding:24px 16px;">
+          <div style="margin-bottom:20px;">
+            <span class="eyebrow">A PERSONAL MESSAGE · A HUMAN REPLY</span>
+            <h1 style="font-size:clamp(1.8rem,5vw,2.7rem);margin:8px 0;">Let's talk. You and me.</h1>
+            <p style="color:var(--muted);max-width:650px;line-height:1.7;">This is a direct line to Constantin. Send your message privately and he will reply personally by email. There is no AI conversation and no public posting.</p>
+          </div>
           <div class="card card-cream" id="directContactCard">
             <span class="eyebrow" id="contactCardEyebrow">DIRECT CONTACT · PERSONAL REPLY</span>
             <h2 id="contactCardTitle" style="font-size:1.35rem;margin:6px 0 4px;">Send a message directly to Constantin</h2>
@@ -979,40 +990,38 @@
             </form>
           </div>
         </div>
-      </section>
-
-      <!-- ==================== VIEW 2: CHAT 24/7 ==================== -->
-      <section class="view view-chat" id="view-chat">
-        <div class="chat-shell">
-          <div class="chat-topbar">
-            <div class="tone-pills" id="tonePills">
-              <button type="button" class="tone-pill" data-tone="counseling" id="btnToneCounseling">Counseling (20+ yrs)</button>
-              <button type="button" class="tone-pill active" data-tone="classic" id="btnToneClassic">Classic Self-Irony</button>
-              <button type="button" class="tone-pill" data-tone="standup" id="btnToneStandup">Theological Wit</button>
+        <div id="legacyAiChat" hidden aria-hidden="true">
+          <div class="chat-shell">
+            <div class="chat-topbar">
+              <div class="tone-pills" id="tonePills">
+                <button type="button" class="tone-pill" data-tone="counseling" id="btnToneCounseling">Counseling (20+ yrs)</button>
+                <button type="button" class="tone-pill active" data-tone="classic" id="btnToneClassic">Classic Self-Irony</button>
+                <button type="button" class="tone-pill" data-tone="standup" id="btnToneStandup">Theological Wit</button>
+              </div>
+              <button type="button" class="quota-pill" id="chatQuotaPill" data-jump="supporter"></button>
             </div>
-            <button type="button" class="quota-pill" id="chatQuotaPill" data-jump="supporter"></button>
-          </div>
-
-          <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
-
-          <div class="chips-bar" id="starterChips"></div>
-
-          <div id="chatConsentGate" style="background:var(--surface-2, #f5efe6);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:0.78rem;line-height:1.45;color:var(--muted);">
-            <label for="chatArt9Consent" style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;margin:0;">
-              <input type="checkbox" id="chatArt9Consent" style="width:16px;height:16px;min-width:16px;margin-top:2px;" />
-              <span><strong>Before chatting (GDPR Art. 9 &amp; 16+):</strong> I confirm I am at least 16 years old and explicitly consent under Art. 6(1)(a) &amp; Art. 9(2)(a) GDPR to using Soul Conversation for personal faith/spiritual questions. This edition runs <strong>locally in your browser</strong> (sent to Google Gemini only if you paste your own optional API key in Settings). <a href="./privacy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;font-weight:600;">Privacy Policy</a></span>
-            </label>
-            <div id="chatConsentWarn" style="color:#b42318;font-weight:600;margin-top:4px;display:none;">Please confirm you are 16+ and tick the Art. 9 GDPR consent box before sending your first message.</div>
-          </div>
-
-          <form class="chat-composer" id="chatForm">
-            <input type="text" class="chat-input" id="chatInput" autocomplete="off" placeholder="Ask anything..." />
-            <button type="submit" class="send-btn" id="sendBtn" aria-label="Send">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-            </button>
-          </form>
-          <div id="chatSafetyNotice" style="font-size:0.75rem;color:var(--muted);text-align:center;padding:6px 10px 2px;line-height:1.45;">
-            AI can make mistakes · Not psychotherapy or medical care · Crisis help: <a href="tel:988" style="color:inherit;text-decoration:underline;font-weight:700;">988 (US/CA)</a> · <a href="tel:112" style="color:inherit;text-decoration:underline;font-weight:700;">112 (EU/RO)</a> · <a href="tel:08001110111" style="color:inherit;text-decoration:underline;font-weight:700;">0800 111 0 111 (DE)</a>
+  
+            <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+  
+            <div class="chips-bar" id="starterChips"></div>
+  
+            <div id="chatConsentGate" style="background:var(--surface-2, #f5efe6);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin:0 0 8px;font-size:0.78rem;line-height:1.45;color:var(--muted);">
+              <label for="chatArt9Consent" style="display:flex;align-items:flex-start;gap:8px;cursor:pointer;margin:0;">
+                <input type="checkbox" id="chatArt9Consent" style="width:16px;height:16px;min-width:16px;margin-top:2px;" />
+                <span><strong>Before chatting (GDPR Art. 9 &amp; 16+):</strong> I confirm I am at least 16 years old and explicitly consent under Art. 6(1)(a) &amp; Art. 9(2)(a) GDPR to using Soul Conversation for personal faith/spiritual questions. This edition runs <strong>locally in your browser</strong> (sent to Google Gemini only if you paste your own optional API key in Settings). <a href="./privacy.html" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;font-weight:600;">Privacy Policy</a></span>
+              </label>
+              <div id="chatConsentWarn" style="color:#b42318;font-weight:600;margin-top:4px;display:none;">Please confirm you are 16+ and tick the Art. 9 GDPR consent box before sending your first message.</div>
+            </div>
+  
+            <form class="chat-composer" id="chatForm">
+              <input type="text" class="chat-input" id="chatInput" autocomplete="off" placeholder="Ask anything..." />
+              <button type="submit" class="send-btn" id="sendBtn" aria-label="Send">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+              </button>
+            </form>
+            <div id="chatSafetyNotice" style="font-size:0.75rem;color:var(--muted);text-align:center;padding:6px 10px 2px;line-height:1.45;">
+              This is a personal message form, not an emergency service. For urgent help: <a href="tel:988" style="color:inherit;text-decoration:underline;font-weight:700;">988 (US/CA)</a> · <a href="tel:112" style="color:inherit;text-decoration:underline;font-weight:700;">112 (EU/RO)</a> · <a href="tel:08001110111" style="color:inherit;text-decoration:underline;font-weight:700;">0800 111 0 111 (DE)</a>
+            </div>
           </div>
         </div>
       </section>
