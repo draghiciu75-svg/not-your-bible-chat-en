@@ -11,18 +11,18 @@ const PRICES = {
 
 const T = {
   en: {
-    nav: { home: "Home", chat: "Chat", bible: "Bible", explore: "Explore", plans: "Plans", journal: "Journal", profile: "Profile" },
-    navFull: { home: "Home", chat: "Chat", bible: "Bible", explore: "Explore", plans: "Spiritual Plans", journal: "Journal", profile: "Profile" },
+    nav: { home: "Home", chat: "Chat", bible: "Archive", explore: "Explore", plans: "Plans", journal: "Journal", profile: "Profile" },
+    navFull: { home: "Home", chat: "Chat", bible: "Archive", explore: "Explore", plans: "Plans", journal: "Journal", profile: "Profile" },
     morning: "Good morning", afternoon: "Good afternoon", evening: "Good evening",
-    homeSub: "A Bible companion that laughs with you, never at you. Doubters, seekers and the church-hurt welcome — halo optional.",
+    homeSub: "A welcoming place for honest conversations about life, meaning, relationships, creativity and what makes us human.",
     streak: "Daily streak", streakDays: (n) => n === 1 ? "1 day" : `${n} days`,
     votd: "Verse of the day", listen: "Listen", nextVerse: "Next", explain: "Discuss in Chat →",
     howFeel: "How are you feeling today?", quick: "Quick actions", reflection: "Today's reflection",
-    qAsk: "Ask anything", qAskS: "24/7 AI Chat", qPray: "Honest prayer", qPrayS: "Personalized", qVerse: "Find a verse", qVerseS: "By life topic", qQuiz: "Bible quiz", qQuizS: "5 quick questions",
-    prayPrompt: "Write me a short, honest, grounded prayer for today — zero clichés.",
+    qAsk: "Start a conversation", qAskS: "Talk about anything", qPray: "Explore an idea", qPrayS: "Curiosity welcome", qVerse: "Share a thought", qVerseS: "Your perspective", qQuiz: "Ask a question", qQuizS: "No question too big",
+    prayPrompt: "Help me think through something that has been on my mind lately. Ask thoughtful questions and offer a fresh perspective.",
     markRead: "Mark as read", readDone: "Read today ✓",
-    title: "Ask the questions church never answered.",
-    sub: "Doubters, seekers and the church-hurt welcome — zero sermons, zero guilt.",
+    title: "Let’s talk about what matters.",
+    sub: "Good questions. Honest conversations. Open minds. No preaching, no judgment.",
     chatSub: "AI Companion · 24/7",
     placeholder: "Ask anything. Heaven has seen weirder…",
     left: (n) => `${n} free ${n === 1 ? "question" : "questions"} left today`,
@@ -102,14 +102,14 @@ const T = {
     toneLabel: "Chat tone", toneOpts: ["Playful & witty", "Gentle & serious"],
     errGeneric: "Even angels have bad WiFi days. Try again?", errOffline: "You seem offline. Even prayers need signal.",
     denoms: ["", "Catholic", "Orthodox", "Protestant", "Baptist", "Pentecostal", "Evangelical", "Not sure / none"],
-    starters: ["Is it okay to doubt God?", "I was hurt by church. Where do I start?", "What does the Bible really say about hell?", "Help me understand Psalm 23", "How do I pray when I feel nothing?", "Why do the four Gospels differ on some details?"],
+    starters: ["What makes a life meaningful?", "How do we stay curious as we get older?", "Can we disagree and still understand each other?", "What has art taught you about being human?", "How do you find beauty in ordinary days?", "What question has been on your mind lately?"],
     wd: "MTWTFSS",
   },
   ro: {
-    nav: { home: "Acasă", chat: "Chat", bible: "Biblia", explore: "Explorează", plans: "Planuri", journal: "Jurnal", profile: "Profil" },
-    navFull: { home: "Acasă", chat: "Chat", bible: "Biblia", explore: "Explorează", plans: "Planuri spirituale", journal: "Jurnal", profile: "Profil" },
+    nav: { home: "Acasă", chat: "Chat", bible: "Arhivă", explore: "Explorează", plans: "Planuri", journal: "Jurnal", profile: "Profil" },
+    navFull: { home: "Acasă", chat: "Chat", bible: "Arhivă", explore: "Explorează", plans: "Planuri", journal: "Jurnal", profile: "Profil" },
     morning: "Bună dimineața", afternoon: "Bună ziua", evening: "Bună seara",
-    homeSub: "Un însoțitor biblic care râde cu tine, nu de tine. Cei care se îndoiesc, caută sau au fost răniți de biserică sunt bineveniți — aureola e opțională.",
+    homeSub: "Un spațiu primitor pentru conversații sincere despre viață, sens, relații, creativitate și experiența umană.",
     streak: "Serie zilnică", streakDays: (n) => n === 1 ? "1 zi" : `${n} zile`,
     votd: "Versetul zilei", listen: "Ascultă", nextVerse: "Alt verset", explain: "Discută în Chat →",
     howFeel: "Cum te simți azi?", quick: "Acțiuni rapide", reflection: "Reflecția zilei",
@@ -201,10 +201,10 @@ const T = {
     wd: "LMMJVSD",
   },
   de: {
-    nav: { home: "Start", chat: "Chat", bible: "Bibel", explore: "Entdecken", plans: "Pläne", journal: "Tagebuch", profile: "Profil" },
-    navFull: { home: "Start", chat: "Chat", bible: "Bibel", explore: "Entdecken", plans: "Spirituelle Pläne", journal: "Tagebuch", profile: "Profil" },
+    nav: { home: "Start", chat: "Chat", bible: "Archiv", explore: "Entdecken", plans: "Pläne", journal: "Tagebuch", profile: "Profil" },
+    navFull: { home: "Start", chat: "Chat", bible: "Archiv", explore: "Entdecken", plans: "Pläne", journal: "Tagebuch", profile: "Profil" },
     morning: "Guten Morgen", afternoon: "Guten Tag", evening: "Guten Abend",
-    homeSub: "Ein Bibel-Begleiter, der mit dir lacht, nie über dich. Zweifler, Suchende und Kirchen-Verletzte willkommen — Heiligenschein optional.",
+    homeSub: "Ein offener Ort für ehrliche Gespräche über das Leben, Sinn, Beziehungen, Kreativität und das Menschsein.",
     streak: "Tagesserie", streakDays: (n) => n === 1 ? "1 Tag" : `${n} Tage`,
     votd: "Vers des Tages", listen: "Anhören", nextVerse: "Nächster", explain: "Im Chat vertiefen →",
     howFeel: "Wie fühlst du dich heute?", quick: "Schnellzugriff", reflection: "Impuls des Tages",
@@ -306,7 +306,7 @@ const NAV_ICONS = {
   journal: "M4 5a2 2 0 0 1 2-2h13v17H6a2 2 0 0 0-2 2V5zm4 2h7m-7 4h5",
   profile: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 9a8 8 0 0 1 16 0",
 };
-const NAV_ORDER = ["home", "chat", "bible", "explore", "plans", "journal", "profile"];
+const NAV_ORDER = ["home", "chat", "journal", "profile"];
 
 const $ = (id) => document.getElementById(id);
 const store = {
@@ -1011,6 +1011,7 @@ function renderHome() {
   $("hDate").textContent = new Date().toLocaleDateString(locale, { weekday: "long", day: "numeric", month: "long" });
   $("hGreet").textContent = greet;
   $("hSub").textContent = x.homeSub;
+  if ($("votd")) $("votd").hidden = true;
   $("hMoodLabel").textContent = x.howFeel;
   $("hQuickLabel").textContent = x.quick;
   $("hReflLabel").textContent = x.reflection;
@@ -1140,12 +1141,10 @@ function renderHome() {
   }));
   renderMoodDetail();
 
-  // Quick actions 2x2
+  // Quick actions — general conversation only
   const quickItems = [
     { ico: "💬", t: x.qAsk, s: x.qAskS, fn: () => switchView("chat") },
     { ico: "✨", t: x.qPray, s: x.qPrayS, fn: () => askInChat(x.prayPrompt) },
-    { ico: "🔎", t: x.qVerse, s: x.qVerseS, fn: () => { exploreTab = "verses"; switchView("explore"); } },
-    { ico: "🧠", t: x.qQuiz, s: x.qQuizS, fn: () => { exploreTab = "quiz"; switchView("explore"); } },
   ];
   $("quickGrid").replaceChildren(...quickItems.map((it) => {
     const b = document.createElement("button");
@@ -1246,7 +1245,7 @@ function renderStarterButtons(container) {
 function renderChatBar() {
   const x = t();
   const curTone = store.get("tone", "playful");
-  $("cBarTitle").textContent = "Not Your Bible Chat";
+  $("cBarTitle").textContent = "Let’s Talk About the Soul";
   $("cBarSub").textContent = x.chatSub;
   $("cToneChip").textContent = curTone === "gentle" ? `🤍 ${x.toneOpts[1]}` : `☕ ${x.toneOpts[0]}`;
   $("cExport").textContent = x.exportChat;
