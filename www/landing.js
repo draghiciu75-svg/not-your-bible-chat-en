@@ -265,7 +265,7 @@
   }
   const BLOG_HUB = {
     ro: {
-      nav:"Blog", eyebrow:"Blogul „Not your bible chat”",
+      nav:"Blog", eyebrow:"Blogul „Let’s Talk About the Soul”",
       title:"Noutăți, ghiduri și idei pentru o credință trăită cu onestitate",
       sub:"Din culisele proiectului, explicații despre aplicație și reflecții despre întrebările care ne însoțesc în viața de zi cu zi. Fără predici prefabricate. Cu loc pentru curiozitate.",
       all:"Toate", categories:[{id:"updates",label:"Noutăți"},{id:"guides",label:"Ghiduri de utilizare"},{id:"ideas",label:"Idei & reflecții"},{id:"community",label:"Comunitate"}],
@@ -281,7 +281,7 @@
       ]
     },
     en: {
-      nav:"Blog", eyebrow:"The “Not your bible chat” Blog",
+      nav:"Blog", eyebrow:"The “Let’s Talk About the Soul” Blog",
       title:"Updates, practical guides, and ideas for an honest spiritual life",
       sub:"Notes from behind the project, app walkthroughs, and reflections on the questions that follow us through everyday life. No ready-made sermons. Room for curiosity.",
       all:"All posts", categories:[{id:"updates",label:"Updates"},{id:"guides",label:"App guides"},{id:"ideas",label:"Ideas & reflections"},{id:"community",label:"Community"}],
@@ -297,7 +297,7 @@
       ]
     },
     de: {
-      nav:"Blog", eyebrow:"Der Blog von „Not your bible chat”",
+      nav:"Blog", eyebrow:"Der Blog von „Let’s Talk About the Soul”",
       title:"Neuigkeiten, praktische Leitfäden und Gedanken für einen ehrlichen Glauben",
       sub:"Einblicke in das Projekt, Erklärungen zur App und Gedanken zu Fragen, die uns im Alltag begleiten. Keine fertigen Predigten. Raum für Neugier.",
       all:"Alle Beiträge", categories:[{id:"updates",label:"Neuigkeiten"},{id:"guides",label:"App-Leitfäden"},{id:"ideas",label:"Gedanken & Reflexionen"},{id:"community",label:"Community"}],
@@ -393,11 +393,11 @@
       heroCta: "Începe gratuit →",
       heroMicro: "Fără reclame. Fără presiune. Fără vinovăție — doar conversații oneste, accesibile 24/7.",
       missionTitle: "Misiunea noastră — fără spectacol",
-      missionSub: "Am creat \"Not your bible chat\" pentru oamenii care încă mai caută sens, pace și adevăr, dar s-au săturat de predici rigide și răspunsuri prefabricate.",
-      missionBridge: "Vezi \"Not your bible chat\" în acțiune — începe gratuit →",
+      missionSub: "Am creat \"Let’s Talk About the Soul\" pentru oamenii care încă mai caută sens, pace și adevăr, dar s-au săturat de predici rigide și răspunsuri prefabricate.",
+      missionBridge: "Vezi \"Let’s Talk About the Soul\" în acțiune — începe gratuit →",
       hubTitle: "Crești în liniște și onestitate cu fiecare atingere",
       hubSub: "Tot ce ai nevoie pentru un ritm zilnic de 3 minute — într-o singură aplicație curată, fără zgomot.",
-      featTitle: "Descoperă funcțiile \"Not your bible chat\"",
+      featTitle: "Descoperă funcțiile \"Let’s Talk About the Soul\"",
       featSub: "Combinăm simplitatea aplicațiilor moderne de Bible Chat cu vocea onestă și căldura unui teolog real.",
       featBridge: "Primește răspunsuri la cele mai grele întrebări →",
       lessonsTitle: "Explorează lecțiile & ghidurile lui Constantin",
@@ -419,7 +419,7 @@
       finalTitle: "Gata să ai un spațiu sincer de liniște în buzunar?",
       finalSub: "Răspunde la 2 întrebări scurte și primești pe loc planul tău personalizat.",
       finalCta: "Începe gratuit →",
-      faqTitle: "Întrebări frecvente — \"Not your bible chat\"",
+      faqTitle: "Întrebări frecvente — \"Let’s Talk About the Soul\"",
       newsTitle: "Primește zilnic 1 gând sincer de 2 minute pe email",
       newsSub: "Gratuit, fără spam. Include ghidul nostru de 7 zile pentru liniște fără vinovăție.",
       newsBtn: "Abonează-te",
@@ -501,11 +501,11 @@
       heroCta: "Kostenlos starten →",
       heroMicro: "Keine Werbung. Kein Druck. Keine Schuld — nur ehrliche Gespräche rund um die Uhr.",
       missionTitle: "Unsere Mission — ohne Inszenierung",
-      missionSub: "\"Not your bible chat\" entstand für nachdenkliche Menschen, die Sinn und Frieden suchen, aber genug von starren Predigten haben.",
-      missionBridge: "\"Not your bible chat\" in Aktion sehen — kostenlos starten →",
+      missionSub: "\"Let’s Talk About the Soul\" entstand für nachdenkliche Menschen, die Sinn und Frieden suchen, aber genug von starren Predigten haben.",
+      missionBridge: "\"Let’s Talk About the Soul\" in Aktion sehen — kostenlos starten →",
       hubTitle: "Wachse in Ruhe und Ehrlichkeit mit jedem Klick",
       hubSub: "Alles für deinen ruhigen 3-Minuten-Tagesrhythmus in einer klaren, werbefreien App.",
-      featTitle: "Entdecke die Top-Funktionen von \"Not your bible chat\"",
+      featTitle: "Entdecke die Top-Funktionen von \"Let’s Talk About the Soul\"",
       featSub: "Moderne Bible-Chat-Einfachheit verbunden mit der Wärme eines echten Theologen.",
       featBridge: "Erhalte Antworten auf deine tiefsten Fragen →",
       lessonsTitle: "Entdecke Constantins Ratgeber & Impulse",
@@ -720,7 +720,7 @@
       f4Bullets: [
         "Jurnal privat salvat local pe telefon — nimeni altcineva nu îl citește",
         "Întrebări blânde de reflecție zilnică pentru claritate emoțională",
-        "Opțiune reală de conversație umană 1-la-1 prin \"Not your church\""
+        "Opțiune reală de conversație umană 1-la-1 prin \"What Remains Sacred\""
       ],
       breathLabel: "🌬️ Exercițiu calm 60s inclus · + Audio",
       breathBtn: "Deschide →",
@@ -734,7 +734,7 @@
       ],
       lensEyebrow: "Experiențe pe teme reale",
       lensSub: "Alege o lentilă tematică, descoperă versetul ancoră și intră cu 1 clic în conversație direct pe întrebarea ta.",
-      lensBadge: "\"Not your bible chat\" · Lentilă activă",
+      lensBadge: "\"Let’s Talk About the Soul\" · Lentilă activă",
       libEyebrow: "Biblioteca editorială",
       libReadTime: "4 min citire",
       libReadLink: "Citește →",
@@ -813,7 +813,7 @@
       f4Bullets: [
         "100% private offline journal stored locally on your device",
         "Gentle reflection prompts for emotional clarity",
-        "Optional real human 1-on-1 talks via \"Not your church\""
+        "Optional real human 1-on-1 talks via \"What Remains Sacred\""
       ],
       breathLabel: "🌬️ 60s calming breath included · + Audio",
       breathBtn: "Open →",
@@ -827,7 +827,7 @@
       ],
       lensEyebrow: "Interactive topic lenses",
       lensSub: "Choose a lens, read the anchor verse, and jump straight into an honest chat on your exact question.",
-      lensBadge: "\"Not your bible chat\" · Active Lens",
+      lensBadge: "\"Let’s Talk About the Soul\" · Active Lens",
       libEyebrow: "Editorial Library",
       libReadTime: "4 min read",
       libReadLink: "Read →",
@@ -906,7 +906,7 @@
       f4Bullets: [
         "100 % privates Offline-Journal — bleibt nur auf deinem Gerät",
         "Sanfte Reflexionsfragen für innere Klarheit",
-        "Optional echte 1:1-Gespräche über \"Not your church\""
+        "Optional echte 1:1-Gespräche über \"What Remains Sacred\""
       ],
       breathLabel: "🌬️ 60s Atemübung inklusive · + Audio",
       breathBtn: "Öffnen →",
@@ -920,7 +920,7 @@
       ],
       lensEyebrow: "Interaktive Themen-Linsen",
       lensSub: "Wähle eine Linse, lies den Ankervers und starte mit 1 Klick direkt in den ehrlichen Chat.",
-      lensBadge: "\"Not your bible chat\" · Aktive Linse",
+      lensBadge: "\"Let’s Talk About the Soul\" · Aktive Linse",
       libEyebrow: "Redaktionelle Bibliothek",
       libReadTime: "4 Min. Lesezeit",
       libReadLink: "Lesen →",
@@ -1357,7 +1357,7 @@
     if (!track) return;
     const full = getFullDict();
     const items = (full && full.dynamic && full.dynamic.marqueeItems) || [
-      "✦ 24/7 fără predici", "✦ Zero vinovăție", "✦ \"Not your bible chat\"", "✦ \"Not your church\""
+      "✦ 24/7 fără predici", "✦ Zero vinovăție", "✦ \"Let’s Talk About the Soul\"", "✦ \"What Remains Sacred\""
     ];
     const doubled = items.concat(items, items, items);
     track.innerHTML = doubled.map((txt) => `<span class="tbc-marquee-item">${escHtml(txt)}</span>`).join("");
