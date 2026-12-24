@@ -1,9 +1,9 @@
 {
-  "name": "not-your-bible-chat",
+  "name": "lets-talk-about-the-soul",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Chat AI biblic cu abonament Premium + aplicație mobilă (Capacitor)",
+  "description": "Open AI conversation space with web, PWA and Capacitor mobile apps",
   "scripts": {
     "test": "NYBC_MEMORY=1 TOKEN_SECRET=test-secret-test-secret node --test tests/backend.test.mjs",
     "test:e2e": "node tests/e2e-browser.mjs",
