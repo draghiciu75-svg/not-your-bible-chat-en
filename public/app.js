@@ -11,7 +11,7 @@ const PRICES = {
 
 const T = {
   en: {
-    nav: { home: "Home", chat: "Chat", bible: "Archive", explore: "Explore", plans: "Plans", journal: "Journal", profile: "Profile" },
+    nav: { home: "Home", chat: "Write to Constantin", bible: "Archive", explore: "Explore", plans: "Plans", journal: "Journal", profile: "Profile" },
     navFull: { home: "Home", chat: "Chat", bible: "Archive", explore: "Explore", plans: "Plans", journal: "Journal", profile: "Profile" },
     morning: "Good morning", afternoon: "Good afternoon", evening: "Good evening",
     homeSub: "A welcoming place for honest conversations about life, meaning, relationships, creativity and what makes us human.",
@@ -1447,105 +1447,11 @@ function findOfflineAnswer(query) {
   return best ? `${best.text}\n\n_${t().offlineNote}_` : null;
 }
 
-async function send(text) {
-  text = (text || "").trim();
-  if (!text || busy) return;
-  if (navigator.onLine && st.plan !== "premium" && (st.remaining ?? 1) <= 0) return openPaywall();
-  setBusy(true);
-  $("input").value = ""; autoGrow(); updateCharCount(); syncSendReady();
-  history.push({ id: makeMsgId(), role: "user", content: text, ts: Date.now() });
-  addMsg("user", text);
-  const bubble = addMsg("bot", "", "typing");
-  const wrap = bubble.parentElement;
-  let acc = "";
-  let isCrisisResp = false;
-  const ac = new AbortController();
-  activeAbort = ac;
-  const quips = t().thinking;
-  let qi = Math.floor(Math.random() * quips.length);
-  renderTypingBubble(bubble, quips[qi]);
-  const qTimer = setInterval(() => { if (!acc) { qi = (qi + 1) % quips.length; renderTypingBubble(bubble, quips[qi]); } }, 1700);
-
-  const deliverOffline = () => {
-    const localReply = findOfflineAnswer(text);
-    if (!localReply) return false;
-    wrap.classList.add("offline");
-    renderRichText(bubble, localReply, false);
-    wrap.append(createMsgActions(() => localReply));
-    history.push({ id: makeMsgId(), role: "assistant", content: localReply, ts: Date.now(), offline: true });
-    store.set("history", history.slice(-40));
-    return true;
-  };
-
-  try {
-    if (!navigator.onLine) {
-      if (deliverOffline()) return;
-      throw new Error("offline");
-    }
-    const res = await api("/api/chat", {
-      messages: history.slice(-14).map(({ role, content }) => ({ role, content })),
-      lang,
-      denomination: store.get("denom", ""),
-      translation: store.get("trans", ""),
-      tone: store.get("tone", "playful"),
-    }, ac.signal);
-
-    if (res.status === 429) { wrap.remove(); history.pop(); await refreshStatus(); openPaywall(); return; }
-    if (res.status === 401) { token = null; store.set("token", null); await refreshStatus(); throw new Error("auth"); }
-    if (!res.ok || !res.body) throw new Error("http " + res.status);
-
-    isCrisisResp = res.headers.get("x-nybc-crisis") === "1";
-    if (isCrisisResp) wrap.classList.add("crisis");
-    wrap.classList.add("streaming");
-    const reader = res.body.getReader();
-    const dec = new TextDecoder();
-    for (;;) {
-      const { value, done } = await reader.read();
-      if (done) break;
-      acc += dec.decode(value, { stream: true });
-      const near = $("chat").scrollHeight - $("chat").scrollTop - $("chat").clientHeight < 90;
-      renderRichText(bubble, acc, isCrisisResp);
-      if (near) $("chat").scrollTop = $("chat").scrollHeight;
-      else $("jumpBtn").classList.add("pulse");
-    }
-    if (!acc.trim()) throw new Error("empty");
-    wrap.append(createMsgActions(() => acc));
-    history.push({ id: makeMsgId(), role: "assistant", content: acc, ts: Date.now(), crisis: isCrisisResp });
-    store.set("history", history.slice(-40));
-    scheduleCloudSync();
-    const remHdr = res.headers.get("x-nybc-remaining");
-    if (!isCrisisResp) {
-      if (remHdr !== null && !Number.isNaN(Number(remHdr))) { st.remaining = Number(remHdr); renderQuota(); }
-      else await refreshStatus();
-    }
-  } catch (e) {
-    if (e?.name === "AbortError") {
-      if (acc.trim()) {
-        wrap.append(createMsgActions(() => acc));
-        history.push({ id: makeMsgId(), role: "assistant", content: acc, ts: Date.now(), crisis: isCrisisResp });
-        store.set("history", history.slice(-40));
-      } else { wrap.remove(); history.pop(); }
-    } else if (!acc.trim() && (!navigator.onLine || e?.name === "TypeError")) {
-      if (!deliverOffline()) {
-        history.pop();
-        bubble.textContent = t().errOffline;
-        wrap.classList.add("err");
-      }
-    } else {
-      history.pop();
-      bubble.textContent = navigator.onLine ? t().errGeneric : t().errOffline;
-      wrap.classList.add("err");
-    }
-  } finally {
-    clearInterval(qTimer);
-    activeAbort = null;
-    wrap?.classList.remove("typing", "streaming");
-    $("jumpBtn").classList.remove("pulse");
-    setBusy(false);
-    renderQuota();
-    renderChatBar();
-    updateScrollUI();
-  }
+function send(text) {
+  const message = String(text || "").trim().slice(0, 2000);
+  switchView("chat");
+  const field = $("personalMessage");
+  if (field && message) { field.value = message; field.focus(); }
 }
 
 function restoreHistory() {
@@ -2925,6 +2831,31 @@ $("form").addEventListener("submit", (e) => {
   if (busy) { activeAbort?.abort(); return; }
   send($("input").value);
 });
+
+$("personalContactForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const form = $("personalContactForm"), status = $("personalStatus"), button = $("personalSend");
+  const name = $("personalName").value.trim(), email = $("personalEmail").value.trim(), message = $("personalMessage").value.trim();
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) {
+    status.textContent = "Please enter your name, a valid email address, and a message."; return;
+  }
+  if (!$("personalConsent").checked) { status.textContent = "Please confirm your consent before sending."; return; }
+  button.disabled = true; button.textContent = "Sending…"; status.textContent = "";
+  try {
+    const data = new FormData(form);
+    data.set("_subject", "Let's Talk About the Soul — " + ($("personalTopic").value || "Personal message"));
+    data.set("_replyto", email);
+    const response = await fetch("https://formspree.io/f/mrpkerqd", { method: "POST", headers: { Accept: "application/json" }, body: data });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(result.error || "Form submission failed");
+    form.reset(); status.textContent = "Thank you — your message has been sent. Constantin will reply personally by email.";
+  } catch (error) {
+    status.textContent = "Could not send right now. Please check your connection and try again.";
+  } finally {
+    button.disabled = false; button.textContent = "Send message →";
+  }
+});
+
 $("input").addEventListener("input", () => { autoGrow(); updateCharCount(); syncSendReady(); });
 $("input").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (!busy) send($("input").value); } });
 $("chat").addEventListener("scroll", updateScrollUI, { passive: true });
