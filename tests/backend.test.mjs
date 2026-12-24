@@ -1233,7 +1233,7 @@ test("Cloud Sync edge cases: mesaje identice (<2s cu ID diferit), istoric legacy
 test("Confidențialitate unificată & securitate: zero Vercel/Gemini în privacy.html, distincție Free/Premium, DELETE cloud & zero logging conținut", async () => {
   const fs = await import("node:fs");
 
-  // 1. All 3 privacy policies match real architecture (no Vercel, no TODO_LAUNCH, Art. 9 + ANSPDCP + Formspree + optional Gemini BYOK + planned backend)
+  // 1. All 3 privacy policies match real architecture (no Vercel, no TODO_LAUNCH, Art. 9 + ANSPDPC + Formspree + planned backend)
   for (const rel of ["../public/privacy.html", "../www/privacy.html", "../mobile/privacy.html"]) {
     const html = fs.readFileSync(new URL(rel, import.meta.url), "utf8");
     assert.doesNotMatch(html, /vercel\.app/i, `${rel} nu mai trebuie să menționeze Vercel`);
@@ -1241,7 +1241,7 @@ test("Confidențialitate unificată & securitate: zero Vercel/Gemini în privacy
     assert.match(html, /Art\. 9/, `${rel} trebuie să includă baza Art. 9 GDPR`);
     assert.match(html, /ANSPDCP/, `${rel} trebuie să numească autoritatea ANSPDCP`);
     assert.match(html, /Formspree/, `${rel} trebuie să declare Formspree`);
-    assert.match(html, /not-your-church-en/, `${rel} trebuie să trimită spre ediția EN Not Your Church`);
+    assert.match(html, /not-your-church\//, `${rel} trebuie să trimită spre proiectul What Remains Sacred`);
     assert.match(html, /Anthropic/, `${rel} trebuie să declare Anthropic`);
     assert.match(html, /Netlify Blobs/, `${rel} trebuie să declare Netlify Blobs`);
     assert.match(html, /Stripe/, `${rel} trebuie să declare Stripe`);
