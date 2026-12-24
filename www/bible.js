@@ -1,4 +1,4 @@
-// Not Your Bible Chat — Bible section for the GitHub Pages site (www/).
+// Let’s Talk About the Soul — Bible section for the GitHub Pages site (www/).
 // Data files (bible-books.js, bible-data.js, bible/<lang>/<BOOK>.json, bible/img/) are copied here from
 // public/ by the Pages workflow, so there is one single source of truth.
 import { BIBLE_BOOKS } from "./bible-books.js";

@@ -48,7 +48,7 @@
       var url = location.origin + location.pathname + "#" + card.id;
       var text = card.querySelector("blockquote").textContent.trim() + " (" + ref + ")";
       if (navigator.share) {
-        navigator.share({ title: "Not your bible chat", text: text, url: url }).catch(function () {});
+        navigator.share({ title: "Let’s Talk About the Soul", text: text, url: url }).catch(function () {});
       } else if (navigator.clipboard) {
         navigator.clipboard.writeText(text + " " + url).then(
           function () { status.textContent = "Copied. Paste it anywhere."; },

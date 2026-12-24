@@ -1,4 +1,4 @@
-/* Not Your Bible Chat — Blog Index, Featured Hero, Topic Filters,
+/* Let’s Talk About the Soul — Blog Index, Featured Hero, Topic Filters,
    Related Notes, Search Modal & Live Substack Subscribe */
 (function () {
   "use strict";

@@ -1,4 +1,4 @@
-// Not Your Bible Chat — Dynamic Thematic Photography & Scroll-Motion Layer (www/)
+// Let’s Talk About the Soul — Dynamic Thematic Photography & Scroll-Motion Layer (www/)
 // Pure visual/UI layer: adds content-matched photography, hover motion, scroll reveals & lightbox.
 // Zero editorial text added or modified.
 (() => {
