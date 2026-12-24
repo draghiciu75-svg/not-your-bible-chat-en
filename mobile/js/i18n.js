@@ -1,7 +1,7 @@
 /* UI strings for the mobile app (RO / EN / DE). Scripture + lesson content lives in content.js */
 window.T = {
   ro: {
-    tabHome: "Acasă", tabChat: "Write to me", tabExplore: "Explorează", tabJournal: "Jurnal", tabMe: "Eu",
+    tabHome: "Acasă", tabChat: "Scrie-i lui Constantin", tabExplore: "Explorează", tabJournal: "Jurnal", tabMe: "Eu",
     morning: "Bună dimineața", afternoon: "Bună ziua", evening: "Bună seara", friend: "om bun",
     // onboarding
     onbTitle: "Credință onestă. Zero vinovăție.", onbLead: "Un companion AI blând pentru îndoieli, răni din biserică și întrebări pe care nimeni nu le-a răspuns clar. Fără predici. Fără presiune.",
@@ -42,7 +42,7 @@ window.T = {
     close: "Închide", cancel: "Anulează", ok: "Gata", back: "Înapoi",
   },
   en: {
-    tabHome: "Home", tabChat: "Write to me", tabExplore: "Explore", tabJournal: "Journal", tabMe: "Me",
+    tabHome: "Home", tabChat: "Write to Constantin", tabExplore: "Explore", tabJournal: "Journal", tabMe: "Me",
     morning: "Good morning", afternoon: "Good afternoon", evening: "Good evening", friend: "friend",
     onbTitle: "Honest faith. Zero guilt.", onbLead: "A gentle AI companion for doubt, church-hurt and the questions nobody answered clearly. No sermons. No pressure.",
     onbStart: "Start free", onbNext: "Continue", onbDone: "Enter the app", onbSkip: "Skip",
@@ -77,7 +77,7 @@ window.T = {
     close: "Close", cancel: "Cancel", ok: "Done", back: "Back",
   },
   de: {
-    tabHome: "Start", tabChat: "Write to me", tabExplore: "Entdecken", tabJournal: "Tagebuch", tabMe: "Ich",
+    tabHome: "Start", tabChat: "Schreib Constantin", tabExplore: "Entdecken", tabJournal: "Tagebuch", tabMe: "Ich",
     morning: "Guten Morgen", afternoon: "Guten Tag", evening: "Guten Abend", friend: "Freund",
     onbTitle: "Ehrlicher Glaube. Null Schuldgefühle.", onbLead: "Ein sanfter KI-Begleiter für Zweifel, Kirchenverletzungen und die Fragen, die niemand klar beantwortet hat. Keine Predigt. Kein Druck.",
     onbStart: "Kostenlos starten", onbNext: "Weiter", onbDone: "App öffnen", onbSkip: "Überspringen",
