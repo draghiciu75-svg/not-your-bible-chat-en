@@ -1872,56 +1872,12 @@
     syncChatConsentUI();
   }
 
-  async function sendQuestion(rawText) {
-    const text = String(rawText || "").trim();
-    if (!text) return;
-
-    // Instant client-side crisis safety guardrail (never blocked by consent gate, never sent to AI)
-    if (isClientCrisis(text)) {
-      byId("chatInput").value = "";
-      byId("sendBtn").classList.remove("is-ready");
-      chatHistory.push({ id: "u-" + Date.now(), role: "user", text });
-      const crisis = buildCrisisReply(lang);
-      chatHistory.push({ id: "b-" + Date.now(), role: "bot", ref: crisis.ref, text: crisis.text, moral: crisis.moral, reactions: {} });
-      store.set("nybc_chat", chatHistory);
-      renderChat();
-      return;
-    }
-
-    // Require explicit 16+ & GDPR Art. 9(2)(a) consent before first chat message
-    if (!hasChatArt9Consent()) {
-      const gate = byId("chatConsentGate");
-      const warn = byId("chatConsentWarn");
-      if (gate) gate.style.display = "block";
-      if (warn) warn.style.display = "block";
-      byId("chatArt9Consent")?.focus();
-      return;
-    }
-
-    byId("chatInput").value = "";
-    byId("sendBtn").classList.remove("is-ready");
-    byId("sendBtn").disabled = true;
-    markDailyStep("chat");
-
-    chatHistory.push({ id: "u-" + Date.now(), role: "user", text });
-
-    const WITTY_THINKING = {
-      en: ["Consulting the heavenly WiFi…", "Dusting off the concordance…", "Asking Moses to hold the tablets…", "Counting angels on the head of a pin…", "Reading the footnotes so you don’t have to…", "Praying the server doesn’t crash…"],
-      ro: ["Consult WiFi-ul ceresc…", "Șterg praful de pe concordanță…", "Îi cer lui Moise să țină tablele o clipă…", "Număr îngerii de pe vârful acului…", "Citesc notele de subsol în locul tău…", "Mă rog să nu pice serverul…"],
-      de: ["Befrage das himmlische WLAN…", "Staube die Konkordanz ab…", "Bitte Mose kurz die Tafeln zu halten…", "Zähle Engel auf einer Nadelspitze…", "Lese die Fußnoten, damit du es nicht musst…", "Bete, dass der Server hält…"]
-    };
-    const wList = WITTY_THINKING[lang] || WITTY_THINKING.en;
-    const wittyWait = wList[Math.floor(Math.random() * wList.length)];
-    chatHistory.push({ id: "typing", role: "bot", text: wittyWait });
-    renderChat();
-
-    const reply = await generateReply(text);
-    chatHistory = chatHistory.filter((m) => m.id !== "typing");
-    chatHistory.push({ id: "b-" + Date.now(), role: "bot", ref: reply.ref, text: reply.text, moral: reply.moral, offline: Boolean(reply.offline), reactions: {} });
-    if (chatHistory.length > 50) chatHistory = chatHistory.slice(-50);
-    store.set("nybc_chat", chatHistory);
-    renderChat();
-    byId("sendBtn").disabled = false;
+  function sendQuestion(rawText) {
+    const message = String(rawText || "").trim();
+    switchTab("chat");
+    const field = byId("directContactMessage");
+    if (field && message) field.value = message;
+    if (field) field.focus();
   }
 
   /* ==================== RENDERERS: EXPLORE ==================== */
@@ -3846,6 +3802,12 @@
   }
 
   // Direct Contact Form (Web3Forms / Formspree — works on GitHub Pages without backend)
+  byId("humanWriteBtn")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    switchTab("chat");
+    byId("directContactMessage")?.focus();
+  });
+
   const directContactForm = byId("directContactForm");
   if (directContactForm) {
     directContactForm.addEventListener("submit", async (e) => {
