@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://draghiciu75-svg.github.io https://formspree.io https://generativelanguage.googleapis.com https://api.github.com; base-uri 'self'; form-action 'self' https://formspree.io; object-src 'none'" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://draghiciu75-svg.github.io https://formspree.io https://api.github.com; base-uri 'self'; form-action 'self' https://formspree.io; object-src 'none'" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>LET'S TALK ABOUT THE SOUL — Good Questions. Honest Conversations.</title>
   <meta name="description" content="A welcoming space for open conversations about life, meaning, relationships, creativity, spirituality and everything that makes us human." />
@@ -139,10 +139,12 @@
   <link rel="stylesheet" href="./brand-tokens.css?v=20261225-g1" />
   <link rel="stylesheet" href="./styles.css?v=20261225-f1" />
   <link rel="stylesheet" href="./landing.css?v=20261225-g1" />
-  <link rel="stylesheet" href="./bible.css?v=20261221-tbc1" />
+  
   <link rel="stylesheet" href="./visuals.css?v=20261221-tbc1" />
 <style>
-#tbcVerses,#tbcHub,.nybc-store,#view-bible,#view-explore,#dailyVerseCard,#plansTitle,#plansSub,#studyPlansGrid,#moodResult,[data-tab="bible"],[data-tab="explore"],.tbc-nav a[href="./verses/"],.tbc-nav a[href="./guides/"],#legacyAiChat{display:none!important}
+#tbcVerses,#tbcHub,.nybc-store,#view-bible,#view-explore,#dailyVerseCard,#plansTitle,#plansSub,#studyPlansGrid,#moodResult,[data-tab="bible"],[data-tab="explore"],.tbc-nav a[href="./verses/"],.tbc-nav a[href="./guides/"],#legacyAiChat,.tbc-hero-stage{display:none!important}
+/* This edition is a human-to-human conversation space, not a Bible or AI chat app. */
+.side-nav-btn[data-tab="bible"],.side-nav-btn[data-tab="explore"],.m-tab-btn[data-tab="bible"],.m-tab-btn[data-tab="explore"],#legacyAiModeField,#legacyGeminiField{display:none!important}
 </style>
 </head>
 <body class="mode-landing">
@@ -163,7 +165,7 @@
 
         <nav class="tbc-nav-links tbc-nav-center" aria-label="Primary sections">
           <a href="#view-chat"><span>Write to Constantin</span></a>
-          <a href="./features/"><span data-t="nav.features">Features</span></a>
+          <a href="#view-chat"><span>Start a conversation</span></a>
           <a href="#view-chat"><span>Send a message</span></a>
           <details class="tbc-nav-drop" id="tbcResourcesDrop">
             <summary><span id="tbcResourcesLbl">Resources</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
@@ -199,7 +201,7 @@
 
       <div class="tbc-mob-drawer" id="tbcMobDrawer">
         <a href="#view-chat">Conversation</a>
-        <a href="./features/" data-t="nav.features">Features</a>
+        <a href="#view-chat">Start a conversation</a>
         <a href="#view-chat">Topics</a>
         <a href="./offers.html">iPhone &amp; Android</a>
         <a href="./blog/">Blog</a>
@@ -231,7 +233,7 @@
 
             <h1 id="tbc_heroH1">Let’s talk about the things that make us human.</h1><p class="guiding-thought"><span data-gl="en">Religion has existed as long as there have been people. Spirituality has existed as long as the universe.</span></p>
             <p class="tbc-hero-sub" id="tbc_heroSub">
-              3-minute daily reflections, emotion-based Scripture guides, and 24/7 Soul Conversation with zero guilt and zero sermons — shaped by 20+ years of real counseling.
+              A welcoming place for honest conversations about life, relationships, meaning, creativity, spirituality, and the everyday things that make us human. Write directly to Constantin and receive a personal reply.
             </p>
 
             <div class="tbc-hero-cta-row">
@@ -247,11 +249,11 @@
             </div>
 
             <ul class="tbc-hero-trust" id="tbcHeroTrust">
-              <li>3 tones: Warm Irony · Gentle · Counseling</li>
+              <li>Open questions · thoughtful perspectives · warm humor</li>
               <li>Private messages to Constantin · personal replies</li>
               <li>Web app — add to iPhone &amp; Android home screen</li>
             </ul>
-            <p class="tbc-hero-micro" id="tbc_heroMicro">No ads. No pressure. No guilt — just honest conversations, available 24/7.</p>
+            <p class="tbc-hero-micro" id="tbc_heroMicro">No AI replies. No automated conversation. Just a real conversation with Constantin.</p>
           </div>
 
           <!-- Realistic Interactive iPhone App Preview -->
@@ -1701,7 +1703,7 @@
   <script src="./content.js?v=20261225-n1"></script>
   <script src="./editorial-data.js?v=20261225-n1"></script>
   <script src="./app.js?v=20261225-n1"></script>
-  <script type="module" src="./bible.js?v=20261225-n1"></script>
+  
   <script src="./landing-i18n.js?v=20261225-n1"></script>
   <script src="./landing.js?v=20261225-n1"></script>
   <script src="./visuals.js?v=20261225-n1" defer></script>
