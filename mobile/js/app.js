@@ -419,7 +419,7 @@ function mount() {
           <textarea class="field" id="personalMessage" name="message" rows="6" maxlength="5000" required placeholder="${esc(t().contactPhMsg)}"></textarea>
           <label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.5;color:var(--muted);margin:14px 0;">
             <input id="personalConsent" name="gdpr_consent" type="checkbox" required style="width:18px;height:18px;flex:0 0 18px;margin-top:1px;">
-            <span>I am at least 16 years old and explicitly consent to Constantin receiving and processing this message, including any religious or spiritual information I choose to share, so he can reply. <a href="privacy.html">Privacy policy</a>.</span>
+            <span>${S.lang === "ro" ? "Confirm că am cel puțin 16 ani și îmi dau acordul explicit ca Constantin să primească și să prelucreze acest mesaj, inclusiv eventuale informații religioase sau spirituale, pentru a-mi răspunde." : S.lang === "de" ? "Ich bestätige, dass ich mindestens 16 Jahre alt bin und ausdrücklich einwillige, dass Constantin diese Nachricht einschließlich freiwillig mitgeteilter religiöser oder spiritueller Angaben erhält und verarbeitet, um mir zu antworten." : "I am at least 16 years old and explicitly consent to Constantin receiving and processing this message, including any religious or spiritual information I choose to share, so he can reply."} <a href="privacy.html">${esc(t().privacy)}</a>.</span>
           </label>
           <button class="btn primary block" id="personalSend" type="submit">${esc(t().contactBtnSend)}</button>
           <p id="personalStatus" class="muted" role="status" aria-live="polite" style="min-height:22px;margin-top:10px;"></p>
