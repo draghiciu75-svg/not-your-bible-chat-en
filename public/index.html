@@ -106,10 +106,10 @@
           </div>
         </section>
 
-        <!-- 2. CHAT -->
-        <section id="view-chat" class="view view-chat" data-view="chat" aria-label="Chat">
-          <div class="nybc-progress" aria-hidden="true"><span id="chatProgress"></span></div>
-          <div class="chat-bar">
+        <!-- 2. PERSONAL MESSAGES -->
+        <section id="view-chat" class="view view-chat" data-view="chat" aria-label="Personal message">
+
+          <div class="chat-bar" hidden>
             <div class="chat-bar-left">
               <strong id="cBarTitle"></strong>
               <span id="cBarSub" class="chat-bar-sub"></span>
@@ -121,6 +121,22 @@
             </div>
           </div>
 
+          <div class="contact-panel view-inner" style="max-width:760px;margin:0 auto;padding-top:24px;">
+            <p class="eyebrow">A PERSONAL MESSAGE · A HUMAN REPLY</p>
+            <h1 class="page-title">Let’s talk. You and me.</h1>
+            <p class="sub" style="max-width:650px;">Send a private message directly to Constantin. He will read it and reply personally by email. No AI replies and no public posting.</p>
+            <form id="personalContactForm" class="card" novalidate>
+              <input type="checkbox" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;">
+              <label for="personalName">Your name</label><input id="personalName" name="name" autocomplete="name" required>
+              <label for="personalEmail">Email</label><input id="personalEmail" name="email" type="email" autocomplete="email" required>
+              <label for="personalTopic">What would you like to talk about?</label>
+              <select id="personalTopic" name="topic"><option>Personal message</option><option>Question</option><option>Request for a conversation</option><option>Feedback or idea</option></select>
+              <label for="personalMessage">Your message</label><textarea id="personalMessage" name="message" rows="6" maxlength="5000" required placeholder="Write a few lines about what is on your mind..."></textarea>
+              <label style="display:flex;align-items:flex-start;gap:8px;margin:14px 0;font-size:12px;line-height:1.5;"><input id="personalConsent" name="gdpr_consent" type="checkbox" required style="width:18px;height:18px;flex:0 0 18px;"><span>I am at least 16 years old and explicitly consent to Constantin receiving and processing this message, including any religious or spiritual information I choose to share, so he can reply. <a href="/privacy.html">Privacy policy</a>.</span></label>
+              <button id="personalSend" class="btn primary block" type="submit">Send message →</button><p id="personalStatus" class="fine" role="status" aria-live="polite"></p>
+            </form>
+          </div>
+          <div id="legacyAiChat" hidden style="display:none!important" aria-hidden="true">
           <main id="chat" class="chat" aria-live="polite">
             <section id="welcome" class="welcome">
               <h2 id="tTitle" class="chat-welcome-h"></h2>
@@ -142,7 +158,9 @@
             </form>
             <p id="disc" class="disc"></p>
           </footer>
+          </div>
         </section>
+
 
         <!-- 3. EXPLORE -->
         <section id="view-explore" class="view" data-view="explore" aria-label="Explore">
