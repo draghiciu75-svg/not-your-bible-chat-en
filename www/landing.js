@@ -6,7 +6,7 @@
 
   const TIERS = {
     USD: {
-      annual: { price: "$50", period: "/ yr", note: "7-day free trial · Up to 100 AI messages/day · Cancel anytime" }
+      annual: { price: "$50", period: "/ yr", note: "Private messages · personal email replies" }
     }
   };
 
@@ -271,7 +271,7 @@
       dirSub: "Găsește rapid cuvântul potrivit pentru exact ce trăiești în clipa asta.",
       dirBridge: "Găsește versetul potrivit pentru clipa asta →",
       pricingTitle: "Planuri transparente, fără vinovăție sau contracte ascunse",
-      pricingSub: "Începi gratuit zilnic, fără cont. Planul Premium oferă până la 100 de mesaje AI pe zi, toate vocile și planurile ghidate — cu bursă gratuită pentru cine nu-și permite.",
+      pricingSub: "Trimite un mesaj privat direct lui Constantin și primește un răspuns personal prin e-mail. Fără chat AI și fără comentarii publice.",
       finalTitle: "Gata să ai un spațiu sincer de liniște în buzunar?",
       finalSub: "Răspunde la 2 întrebări scurte și primești pe loc planul tău personalizat.",
       finalCta: "Începe gratuit →",
@@ -308,7 +308,7 @@
       hubTitle: "A little more room for meaningful conversation",
       hubSub: "A simple, welcoming space to explore ideas, exchange perspectives, and talk about what matters.",
       featTitle: "Discover Let's Talk About the Soul",
-      featSub: "Thoughtful AI conversations, personal notes, and a human voice behind the project.",
+      featSub: "Private messages to Constantin, personal email replies, and thoughtful reflections.",
       featBridge: "Bring your questions to the conversation →",
       lessonsTitle: "Explore ideas and perspectives",
       lessonsSub: "Short reflections on everyday life, relationships, creativity, meaning, and the things that connect us.",
@@ -325,7 +325,7 @@
       dirSub: "Find a starting point for the question or idea on your mind today.",
       dirBridge: "Start a conversation →",
       pricingTitle: "Simple, transparent plans — start free, upgrade anytime",
-      pricingSub: "Start free daily with no sign-up. Premium unlocks up to 100 AI messages/day, all 3 voices, and every guided plan — plus free scholarships if needed.",
+      pricingSub: "Send a private message directly to Constantin and receive a personal reply by email. No AI chat and no public comments.",
       finalTitle: "Ready for a more meaningful conversation?",
       finalSub: "Bring your questions, curiosity, and perspective. There is room for all three.",
       finalCta: "Get started →",
@@ -537,7 +537,7 @@
       heroSecondary: "Deschide direct Chat-ul ↗",
       heroTrust: [
         "3 tonuri: Autoironie · Blând · Consiliere",
-        "5 conversații AI gratuite zilnic · 0 reclame",
+        "Mesaje private către Constantin · răspunsuri personale",
         "Privat, fără vinovăție · Web, iOS & Android"
       ],
       deviceStatus: "Online 24/7 · Live Demo",
@@ -602,9 +602,9 @@
       ],
       videoTag: "De ce există această aplicație",
       freeStripTitle: "🎁 Planul Gratuit — 0 lei mereu",
-      freeStripDesc: "Include 5 conversații AI zilnic, Reflecția Zilei, Versete pe stări, Quiz Biblic și Jurnalul privat offline. Fără reclame.",
+      freeStripDesc: "Include mesaje private către Constantin, reflecții editoriale și jurnalul privat offline. Fără reclame.",
       freeStripBtn: "Începe gratuit →",
-      pricingSafety: "🛡️ AI-ul poate greși și nu înlocuiește psihoterapia. În crize acute apelează 112 (RO/UE), 988 (SUA/CA) sau 0800 111 0 111 (DE).",
+      pricingSafety: "Mesajele nu sunt un serviciu de urgență și nu înlocuiesc ajutorul profesional. Într-o urgență, apelează 112.",
       demos: [
         {
           chip: "Când Dumnezeu tace",
@@ -630,7 +630,7 @@
       heroSecondary: "Open Chat Directly ↗",
       heroTrust: [
         "3 tones: Self-Irony · Gentle · Counseling",
-        "5 free AI chats daily · 0 ads",
+        "Private messages to Constantin · personal replies",
         "Web app — add to iPhone & Android home screen"
       ],
       deviceStatus: "Online 24/7 · Live Demo",
@@ -695,9 +695,9 @@
       ],
       videoTag: "Why this app exists",
       freeStripTitle: "🎁 Free Plan — $0 Forever",
-      freeStripDesc: "Includes 5 AI chats every day, Daily Reflection, Mood Verses, Bible Quiz, and Private Offline Journal. Zero ads.",
+      freeStripDesc: "Includes private messages to Constantin, editorial reflections, and a private offline journal. Zero ads.",
       freeStripBtn: "Start Free →",
-      pricingSafety: "🛡️ AI can make mistakes and is not psychotherapy. In acute crisis call 988 (US/CA), 112 (EU/RO), or 0800 111 0 111 (DE).",
+      pricingSafety: "Personal messages are not an emergency service or a substitute for professional care. In an emergency, call 112.",
       demos: [
         {
           chip: "When God feels silent",
