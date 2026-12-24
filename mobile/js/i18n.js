@@ -1,7 +1,7 @@
 /* UI strings for the mobile app (RO / EN / DE). Scripture + lesson content lives in content.js */
 window.T = {
   ro: {
-    tabHome: "Acasă", tabChat: "Chat", tabExplore: "Explorează", tabJournal: "Jurnal", tabMe: "Eu",
+    tabHome: "Acasă", tabChat: "Write to me", tabExplore: "Explorează", tabJournal: "Jurnal", tabMe: "Eu",
     morning: "Bună dimineața", afternoon: "Bună ziua", evening: "Bună seara", friend: "om bun",
     // onboarding
     onbTitle: "Credință onestă. Zero vinovăție.", onbLead: "Un companion AI blând pentru îndoieli, răni din biserică și întrebări pe care nimeni nu le-a răspuns clar. Fără predici. Fără presiune.",
@@ -15,7 +15,7 @@ window.T = {
     // home
     verseOfDay: "Versetul zilei", listen: "Ascultă", stop: "Oprește", share: "Distribuie", copy: "Copiază", copied: "Copiat",
     discuss: "Discută în Chat", howFeel: "Cum te simți azi?", quick: "Ce vrei să faci?",
-    qAsk: "Întreabă orice", qAskS: "Chat 24/7", qPray: "Scrie o rugăciune", qPrayS: "Personalizată", qVerse: "Caută un verset", qVerseS: "După stare", qQuiz: "Quiz biblic", qQuizS: "Testează-te",
+    qAsk: "Scrie-i lui Constantin", qAskS: "Mesaj privat", qPray: "Scrie o rugăciune", qPrayS: "Personalizată", qVerse: "Caută un verset", qVerseS: "După stare", qQuiz: "Quiz biblic", qQuizS: "Testează-te",
     streak: "Serie zilnică", streakDays: (n) => n === 1 ? "1 zi" : n + " zile", streakHint: "Deschide aplicația în fiecare zi ca să-ți păstrezi seria.",
     reflection: "Reflecția zilei", readMore: "Citește", plans: "Planuri scurte", topics: "Teme", seeAll: "Vezi tot", days: (n) => n + " zile",
     todayDone: "Citit azi", markRead: "Marchează citit",
@@ -42,7 +42,7 @@ window.T = {
     close: "Închide", cancel: "Anulează", ok: "Gata", back: "Înapoi",
   },
   en: {
-    tabHome: "Home", tabChat: "Chat", tabExplore: "Explore", tabJournal: "Journal", tabMe: "Me",
+    tabHome: "Home", tabChat: "Write to me", tabExplore: "Explore", tabJournal: "Journal", tabMe: "Me",
     morning: "Good morning", afternoon: "Good afternoon", evening: "Good evening", friend: "friend",
     onbTitle: "Honest faith. Zero guilt.", onbLead: "A gentle AI companion for doubt, church-hurt and the questions nobody answered clearly. No sermons. No pressure.",
     onbStart: "Start free", onbNext: "Continue", onbDone: "Enter the app", onbSkip: "Skip",
@@ -54,7 +54,7 @@ window.T = {
     toneStandup: "Theology stand-up", toneStandupD: "More playful, for good days",
     verseOfDay: "Verse of the day", listen: "Listen", stop: "Stop", share: "Share", copy: "Copy", copied: "Copied",
     discuss: "Discuss in Chat", howFeel: "How are you feeling today?", quick: "What would you like to do?",
-    qAsk: "Ask anything", qAskS: "Chat 24/7", qPray: "Write a prayer", qPrayS: "Personalized", qVerse: "Find a verse", qVerseS: "By mood", qQuiz: "Bible quiz", qQuizS: "Test yourself",
+    qAsk: "Write to Constantin", qAskS: "Private message", qPray: "Write a prayer", qPrayS: "Personalized", qVerse: "Find a verse", qVerseS: "By mood", qQuiz: "Bible quiz", qQuizS: "Test yourself",
     streak: "Daily streak", streakDays: (n) => n === 1 ? "1 day" : n + " days", streakHint: "Open the app every day to keep your streak.",
     reflection: "Today's reflection", readMore: "Read", plans: "Short plans", topics: "Topics", seeAll: "See all", days: (n) => n + " days",
     todayDone: "Read today", markRead: "Mark as read",
@@ -77,7 +77,7 @@ window.T = {
     close: "Close", cancel: "Cancel", ok: "Done", back: "Back",
   },
   de: {
-    tabHome: "Start", tabChat: "Chat", tabExplore: "Entdecken", tabJournal: "Tagebuch", tabMe: "Ich",
+    tabHome: "Start", tabChat: "Write to me", tabExplore: "Entdecken", tabJournal: "Tagebuch", tabMe: "Ich",
     morning: "Guten Morgen", afternoon: "Guten Tag", evening: "Guten Abend", friend: "Freund",
     onbTitle: "Ehrlicher Glaube. Null Schuldgefühle.", onbLead: "Ein sanfter KI-Begleiter für Zweifel, Kirchenverletzungen und die Fragen, die niemand klar beantwortet hat. Keine Predigt. Kein Druck.",
     onbStart: "Kostenlos starten", onbNext: "Weiter", onbDone: "App öffnen", onbSkip: "Überspringen",
@@ -89,7 +89,7 @@ window.T = {
     toneStandup: "Theologie-Stand-up", toneStandupD: "Verspielter, für gute Tage",
     verseOfDay: "Vers des Tages", listen: "Anhören", stop: "Stopp", share: "Teilen", copy: "Kopieren", copied: "Kopiert",
     discuss: "Im Chat besprechen", howFeel: "Wie fühlst du dich heute?", quick: "Was möchtest du tun?",
-    qAsk: "Alles fragen", qAskS: "Chat 24/7", qPray: "Gebet schreiben", qPrayS: "Persönlich", qVerse: "Vers finden", qVerseS: "Nach Stimmung", qQuiz: "Bibel-Quiz", qQuizS: "Teste dich",
+    qAsk: "Schreib Constantin", qAskS: "Private Nachricht", qPray: "Gebet schreiben", qPrayS: "Persönlich", qVerse: "Vers finden", qVerseS: "Nach Stimmung", qQuiz: "Bibel-Quiz", qQuizS: "Teste dich",
     streak: "Tagesserie", streakDays: (n) => n === 1 ? "1 Tag" : n + " Tage", streakHint: "Öffne die App täglich, um deine Serie zu halten.",
     reflection: "Impuls des Tages", readMore: "Lesen", plans: "Kurze Pläne", topics: "Themen", seeAll: "Alle", days: (n) => n + " Tage",
     todayDone: "Heute gelesen", markRead: "Als gelesen markieren",
