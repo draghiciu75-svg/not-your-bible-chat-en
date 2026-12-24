@@ -394,18 +394,51 @@ function mount() {
   $("#app").innerHTML = `
     <section class="screen on" data-s="home" id="s-home"></section>
     <section class="screen chat" data-s="chat" id="s-chat">
-      <header class="chat-head">
-        <img class="avatar" src="img/ziegler.jpg" alt="" width="44" height="44">
-        <div class="who"><b id="chName"></b><span id="chStatus"></span></div>
-        <button class="icon-btn" data-act="toneSheet" aria-label="Tone">${ic("sliders")}</button>
-        <button class="icon-btn" data-act="newChat" aria-label="New chat">${ic("plus")}</button>
-      </header>
-      <div class="msgs" id="msgs"></div>
-      <div class="composer">
-        <div class="quota" id="quota"></div>
-        <div class="cwrap"><textarea id="cin" rows="1" maxlength="2000" enterkeyhint="send" autocomplete="off"></textarea>
-          <button class="send" id="send" data-act="send" aria-label="Send" disabled>${ic("send")}</button></div>
-        <div class="disc" id="disc"></div>
+      <div class="contact-panel" style="padding:18px 16px 36px;max-width:760px;margin:0 auto;">
+        <div class="top" style="padding:8px 0 18px;">
+          <div class="hello">
+            <small>${esc(t().contactCardEyebrow)}</small>
+            <h1 style="font-size:clamp(28px,7vw,38px);line-height:1.08;margin:8px 0;">Let's talk. You and me.</h1>
+            <p class="muted" style="line-height:1.6;">This is a private message directly to Constantin. He will read it and reply personally by email. No AI replies and no public posting.</p>
+          </div>
+        </div>
+        <form id="personalContactForm" class="card" novalidate>
+          <input type="checkbox" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;">
+          <label class="field-label" for="personalName">${esc(t().contactLblName)}</label>
+          <input class="field" id="personalName" name="name" autocomplete="name" required placeholder="${esc(t().contactPhName)}">
+          <label class="field-label" for="personalEmail">${esc(t().contactLblEmail)}</label>
+          <input class="field" id="personalEmail" name="email" type="email" autocomplete="email" required placeholder="${esc(t().contactPhEmail)}">
+          <label class="field-label" for="personalTopic">${esc(t().contactLblTopic)}</label>
+          <select class="field" id="personalTopic" name="topic">
+            <option value="Personal message">Personal message</option>
+            <option value="Question">Question</option>
+            <option value="Request for a conversation">Request for a conversation</option>
+            <option value="Feedback or idea">Feedback or idea</option>
+          </select>
+          <label class="field-label" for="personalMessage">${esc(t().contactLblMsg)}</label>
+          <textarea class="field" id="personalMessage" name="message" rows="6" maxlength="5000" required placeholder="${esc(t().contactPhMsg)}"></textarea>
+          <label style="display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.5;color:var(--muted);margin:14px 0;">
+            <input id="personalConsent" name="gdpr_consent" type="checkbox" required style="width:18px;height:18px;flex:0 0 18px;margin-top:1px;">
+            <span>I am at least 16 years old and explicitly consent to Constantin receiving and processing this message, including any religious or spiritual information I choose to share, so he can reply. <a href="privacy.html">Privacy policy</a>.</span>
+          </label>
+          <button class="btn primary block" id="personalSend" type="submit">${esc(t().contactBtnSend)}</button>
+          <p id="personalStatus" class="muted" role="status" aria-live="polite" style="min-height:22px;margin-top:10px;"></p>
+        </form>
+      </div>
+      <div id="legacyAiChat" hidden aria-hidden="true">
+        <header class="chat-head">
+          <img class="avatar" src="img/ziegler.jpg" alt="" width="44" height="44">
+          <div class="who"><b id="chName"></b><span id="chStatus"></span></div>
+          <button class="icon-btn" data-act="toneSheet" aria-label="Tone">${ic("sliders")}</button>
+          <button class="icon-btn" data-act="newChat" aria-label="New chat">${ic("plus")}</button>
+        </header>
+        <div class="msgs" id="msgs"></div>
+        <div class="composer">
+          <div class="quota" id="quota"></div>
+          <div class="cwrap"><textarea id="cin" rows="1" maxlength="2000" enterkeyhint="send" autocomplete="off"></textarea>
+            <button class="send" id="send" data-act="send" aria-label="Send" disabled>${ic("send")}</button></div>
+          <div class="disc" id="disc"></div>
+        </div>
       </div>
     </section>
     <section class="screen" data-s="explore" id="s-explore"></section>
@@ -415,6 +448,35 @@ function mount() {
   const cin = $("#cin"), send = $("#send");
   cin.addEventListener("input", () => { cin.style.height = "auto"; cin.style.height = Math.min(cin.scrollHeight, 120) + "px"; send.disabled = !cin.value.trim(); });
   cin.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey && !/Android|iPhone|iPad/i.test(navigator.userAgent)) { e.preventDefault(); sendMsg(); } });
+  const personalForm = $("#personalContactForm");
+  if (personalForm) personalForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const status = $("#personalStatus"), button = $("#personalSend");
+    const name = $("#personalName").value.trim();
+    const email = $("#personalEmail").value.trim();
+    const message = $("#personalMessage").value.trim();
+    if (!name || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !message) {
+      status.textContent = t().contactInvalid; return;
+    }
+    if (!$("#personalConsent").checked) {
+      status.textContent = S.lang === "ro" ? "Te rog să confirmi acordul înainte de trimitere." : S.lang === "de" ? "Bitte bestätige vor dem Senden deine Einwilligung." : "Please confirm your consent before sending.";
+      return;
+    }
+    button.disabled = true; button.textContent = t().contactBtnSending; status.textContent = "";
+    try {
+      const data = new FormData(personalForm);
+      data.set("_subject", "Let's Talk About the Soul — " + ($("#personalTopic").value || "Personal message"));
+      data.set("_replyto", email);
+      const response = await fetch("https://formspree.io/f/mrpkerqd", { method: "POST", headers: { Accept: "application/json" }, body: data });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Form submission failed");
+      personalForm.reset(); status.textContent = t().contactSuccess;
+    } catch (error) {
+      status.textContent = t().contactError;
+    } finally {
+      button.disabled = false; button.textContent = t().contactBtnSend;
+    }
+  });
 }
 function paintTabs() {
   $("#tabbar").innerHTML = TABS.map(([k, i, l]) => `<button class="tab ${cur === k ? "on" : ""}" data-act="tab" data-t="${k}" role="tab" aria-label="${esc(t()[l])}">${ic(i)}<span>${esc(t()[l])}</span></button>`).join("");
@@ -647,92 +709,12 @@ function sendMsg() {
   if (busy) { activeCtl?.abort(); return; }
   const el = $("#cin"); const v = el.value; if (!v.trim()) return; el.value = ""; el.style.height = "auto"; $("#send").disabled = true; ask(v);
 }
-async function ask(text) {
-  text = String(text || "").trim().slice(0, 2000);
-  if (!text || busy) return;
+function ask(text) {
+  const message = String(text || "").trim().slice(0, 2000);
+  if (!message) return;
   if (cur !== "chat") go("chat");
-  if (!canAsk()) { openSupport(true); return; }
-  S.chat.push({ id: makeMsgId(), ts: Date.now(), role: "user", text });
-  if (isCrisisLocal(text)) { S.chat.push({ id: makeMsgId(), ts: Date.now(), role: "assistant", text: crisisText(), crisis: true }); trackMetric("crisis_shown"); save(); paintChat(); scrollChat(); return; }
-  trackMetric("chat_sent");
-  busy = true; save(); paintChat(); scrollChat();
-  const ctl = new AbortController();
-  activeCtl = ctl;
-  const to = setTimeout(() => ctl.abort(), 45000);
-  try {
-    const messages = S.chat.slice(-12).filter((m) => !m.crisis && !m.err).map((m) => ({ role: m.role, content: m.text }));
-    const payload = JSON.stringify({ messages, lang: S.lang, tone: S.tone === "counseling" ? "gentle" : "playful" });
-    let r = await fetch(`${API}/api/chat`, { method: "POST", headers: await apiHeaders(), body: payload, signal: ctl.signal });
-    if (r.status === 401) {
-      S.token = null;
-      await syncStatus(true);
-      r = await fetch(`${API}/api/chat`, { method: "POST", headers: await apiHeaders(), body: payload, signal: ctl.signal });
-    }
-    if (r.status === 429) {
-      if (S.chat[S.chat.length - 1]?.role === "user") S.chat.pop();
-      serverSt.loaded = true; serverSt.remaining = 0;
-      openSupport(true);
-      syncStatus();
-      return;
-    }
-    if (!r.ok) {
-      const errData = await r.json().catch(() => ({}));
-      throw new Error(errData.error || "http " + r.status);
-    }
-    const remHdr = r.headers.get("x-nybc-remaining");
-    if (remHdr != null && remHdr !== "" && Number.isFinite(Number(remHdr))) {
-      serverSt.loaded = true;
-      serverSt.remaining = Number(remHdr);
-    }
-    const isCrisisResp = r.headers.get("x-nybc-crisis") === "1";
-    const botMsg = { id: makeMsgId(), ts: Date.now(), role: "assistant", text: "", ...(isCrisisResp ? { crisis: true } : {}) };
-    if (r.body && typeof r.body.getReader === "function") {
-      const reader = r.body.getReader();
-      const dec = new TextDecoder();
-      let inserted = false;
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        const chunk = dec.decode(value, { stream: true });
-        if (!chunk) continue;
-        botMsg.text += chunk;
-        if (!inserted) {
-          inserted = true;
-          S.chat.push(botMsg);
-          const box = $("#msgs");
-          if (box) {
-            box.querySelector(".typing")?.remove();
-            box.insertAdjacentHTML("beforeend", msgHTML(botMsg, S.chat.length - 1));
-          }
-        } else {
-          const lastBub = $("#msgs .m.bot:last-child .bub");
-          if (lastBub) lastBub.innerHTML = fmt(botMsg.text);
-        }
-        scrollChat();
-      }
-      const tail = dec.decode();
-      if (tail) botMsg.text += tail;
-      if (!inserted && botMsg.text.trim()) S.chat.push(botMsg);
-    } else {
-      botMsg.text = await r.text();
-      if (botMsg.text.trim()) S.chat.push(botMsg);
-    }
-    if (!botMsg.text.trim()) {
-      if (S.chat[S.chat.length - 1] === botMsg) S.chat.pop();
-      throw new Error("empty_reply");
-    }
-    if (!isCrisisResp && !serverSt.loaded) bump();
-  } catch (e) {
-    if (e && e.name === "AbortError") {
-      if (S.chat[S.chat.length - 1]?.role === "user") S.chat.pop();
-    } else {
-      S.chat.push({ role: "assistant", err: true, text: t().err, retry: text });
-    }
-  } finally {
-    clearTimeout(to);
-    activeCtl = null;
-    busy = false; save(); paintChat(); scrollChat();
-  }
+  const field = $("#personalMessage");
+  if (field) { field.value = message; field.focus(); }
 }
 
 /* ---------------- EXPLORE ---------------- */
