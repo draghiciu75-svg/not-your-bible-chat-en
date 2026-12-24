@@ -207,9 +207,9 @@ window.NYBC_UI = {
     openPlanBtn: "Open plan →",
     toneCounseling: "Counseling (20+ yrs)",
     toneClassic: "Classic Self-Irony",
-    toneStandup: "Theological Wit",
-    chatPlaceholder: "Ask anything. Heaven has seen weirder…",
-    welcomeMsg: "Hey! I'm Constantin Ziegler. Religion is usually way too stiff and opaque — so I built this space with warm humor, healthy sarcasm at religious pomp, radical tolerance, and real love.\n\nAsk anything about the Bible, doubt, or life: zero guilt trips, zero lightning bolts, and at least one smile guaranteed. What's on your mind today?",
+    toneStandup: "Thoughtful Wit",
+    chatPlaceholder: "Ask anything. Curiosity is welcome…",
+    welcomeMsg: "Hey! I'm Constantin Ziegler. Religion is usually way too stiff and opaque — so I built this space with warm humor, healthy sarcasm at religious pomp, radical tolerance, and real love.\n\nBring questions about life, meaning, relationships, art, culture, spirituality, or the everyday absurdities of being human. No preaching, no judgment, and room for a smile. What's on your mind today?",
     welcomeMoral: "We laugh at stiff institutions, love real people, and keep faith light and joyful.",
     typingText: "Constantin Ziegler is writing an honest reply...",
     moralPrefix: "Warm takeaway: ",
@@ -271,7 +271,7 @@ window.NYBC_UI = {
     ],
     proTierList: [
       "Unlimited 24/7 AI conversations shaped by Constantin's content & voice",
-      "All modes: Counseling (20+ yrs), Classic Self-Irony & Theological Wit",
+      "All modes: Counseling (20+ yrs), Classic Self-Irony & Thoughtful Wit",
       "Full access to all guided plans and daily reflections",
       "Covers AI server costs and keeps human care free for everyone"
     ],
@@ -380,9 +380,9 @@ window.NYBC_UI = {
     openPlanBtn: "Plan öffnen →",
     toneCounseling: "Beratung (20+ Jahre)",
     toneClassic: "Klassische Selbstironie",
-    toneStandup: "Theologischer Witz",
+    toneStandup: "Kluger Humor",
     chatPlaceholder: "Frag alles. Der Himmel hat Schlimmeres gehört…",
-    welcomeMsg: "Hallo! Ich bin Constantin Ziegler. Religion ist meistens viel zu steif und verkrampft — deshalb habe ich diesen Raum mit feinem Humor, liebevoller Ironie, Toleranz und echtem Optimismus gebaut.\n\nFrag mich alles über die Bibel, Zweifel oder das Leben: null Schuldgefühle, garantiert blitzfrei und mindestens ein Lächeln inklusive. Womit starten wir heute?",
+    welcomeMsg: "Hallo! Ich bin Constantin Ziegler. Religion ist meistens viel zu steif und verkrampft — deshalb habe ich diesen Raum mit feinem Humor, liebevoller Ironie, Toleranz und echtem Optimismus gebaut.\n\nBring Fragen über das Leben, Sinn, Beziehungen, Kunst, Kultur, Spiritualität und die kleinen Absurditäten des Menschseins mit. Ohne Predigt und ohne Urteil. Womit starten wir heute?",
     welcomeMoral: "Wir lachen über Starrheit, lieben echte Menschen und lassen frische Luft in den Glauben.",
     typingText: "Constantin Ziegler formuliert eine ehrliche Antwort...",
     moralPrefix: "Gedanke zum Mitnehmen: ",
@@ -444,7 +444,7 @@ window.NYBC_UI = {
     ],
     proTierList: [
       "Unbegrenzte 24/7 KI-Gespräche mit Constantins Stimme & Inhalten",
-      "Alle Modi: Beratung (20+ Jahre), Selbstironie & Theologischer Witz",
+      "Alle Modi: Beratung (20+ Jahre), Selbstironie & Kluger Humor",
       "Voller Zugang zu allen geführten Plänen und Tagesimpulsen",
       "Deckt KI-Serverkosten und hält echte Hilfe für alle offen"
     ],
