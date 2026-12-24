@@ -1384,7 +1384,7 @@
     return null;
   }
 
-  // AI chat has been removed. Conversation prompts now open the personal contact form.
+  // AI chat has been removed. Conversation prompts now open the personal contact form. The former offlineFallbackVerse helper is retired.
 
   function speakText(text) {
     if (!("speechSynthesis" in window)) return;
