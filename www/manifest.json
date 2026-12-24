@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Not Your Bible Chat",
   "short_name": "Not Your Bible",
-  "description": "A thoughtful spiritual companion for honest questions, Scripture exploration and daily reflection.",
+  "description": "A thoughtful spiritual companion for honest questions, Scripture exploration and daily reflection. A What Remains Sacred project.",
   "start_url": "./?app=1",
   "scope": "./",
   "display": "standalone",
