@@ -5,7 +5,7 @@ window.NYBC_UI = {
   ro: {
     brandSub: "Constantin Ziegler · 20+ ani Counseling",
     navToday: "Astăzi",
-    navChat: "Chat 24/7",
+    navChat: "Write to Constantin",
     navExplore: "Explorează",
     navSupporter: "Susținător",
     navAdmin: "Admin Studio",
@@ -156,7 +156,7 @@ window.NYBC_UI = {
     humanWriteBtn: "Scrie-i direct lui Constantin ↓",
     contactCardEyebrow: "CONTACT DIRECT · RĂSPUNS PERSONAL",
     contactCardTitle: "Trimite un mesaj direct lui Constantin",
-    contactCardSub: "Pentru o discuție gratuită de 15 min, un cerc pe Zoom, o sesiune 1-la-1 sau un cod gratuit de bursă.",
+    contactCardSub: "Trimite-mi un mesaj privat, o întrebare, o idee sau o solicitare pentru o conversație personală. Citesc și răspund eu însumi.",
     contactLblName: "Numele tău",
     contactLblEmail: "Email",
     contactLblTopic: "Despre ce vrei să vorbim?",
@@ -172,13 +172,13 @@ window.NYBC_UI = {
     contactBtnSend: "Trimite mesajul →",
     contactBtnSending: "Se trimite...",
     contactInvalid: "Te rog să completezi numele, o adresă de email validă și un scurt mesaj.",
-    contactSuccess: "Mulțumesc — mesajul tău a fost trimis! Îți voi răspunde personal în cel mult 2 zile lucrătoare.",
+    contactSuccess: "Mulțumesc — mesajul tău a fost trimis. Îți voi răspunde personal prin e-mail.",
     contactError: "Nu s-a putut trimite acum. Verifică conexiunea și încearcă din nou."
   },
   en: {
     brandSub: "Constantin Ziegler · 20+ Yrs Counseling",
     navToday: "Today",
-    navChat: "Chat 24/7",
+    navChat: "Write to Constantin",
     navExplore: "Explore",
     navSupporter: "Supporter",
     navAdmin: "Admin Studio",
@@ -329,7 +329,7 @@ window.NYBC_UI = {
     humanWriteBtn: "Message Constantin directly ↓",
     contactCardEyebrow: "DIRECT CONTACT · PERSONAL REPLY",
     contactCardTitle: "Send a message directly to Constantin",
-    contactCardSub: "For a free 15-min intro call, a small Zoom circle, a 1-on-1 conversation, or a free scholarship code.",
+    contactCardSub: "Send me a private message, a question, an idea, or a request for a personal conversation. I read and answer these messages myself.",
     contactLblName: "Your name",
     contactLblEmail: "Email",
     contactLblTopic: "What would you like to talk about?",
@@ -345,13 +345,13 @@ window.NYBC_UI = {
     contactBtnSend: "Send message →",
     contactBtnSending: "Sending...",
     contactInvalid: "Please enter your name, a valid email address, and a short message.",
-    contactSuccess: "Thank you — your message is on its way! I'll reply personally within two working days.",
+    contactSuccess: "Thank you — your message has been sent. I will reply personally by email.",
     contactError: "Could not send right now. Please check your connection and try again."
   },
   de: {
     brandSub: "Constantin Ziegler · 20+ Jahre Beratung",
     navToday: "Heute",
-    navChat: "Chat 24/7",
+    navChat: "Write to Constantin",
     navExplore: "Entdecken",
     navSupporter: "Unterstützer",
     navAdmin: "Admin Studio",
@@ -502,7 +502,7 @@ window.NYBC_UI = {
     humanWriteBtn: "Direkt an Constantin schreiben ↓",
     contactCardEyebrow: "DIREKTKONTAKT · PERSÖNLICHE ANTWORT",
     contactCardTitle: "Schreib Constantin direkt eine Nachricht",
-    contactCardSub: "Für ein kostenloses 15-Min-Kennenlerngespräch, eine kleine Zoom-Runde, ein 1-zu-1 oder einen kostenlosen Stipendium-Code.",
+    contactCardSub: "Schick mir eine private Nachricht, eine Frage, eine Idee oder eine Anfrage für ein persönliches Gespräch. Ich lese und beantworte diese Nachrichten selbst.",
     contactLblName: "Dein Name",
     contactLblEmail: "E-Mail",
     contactLblTopic: "Worüber möchtest du sprechen?",
@@ -518,7 +518,7 @@ window.NYBC_UI = {
     contactBtnSend: "Nachricht senden →",
     contactBtnSending: "Wird gesendet...",
     contactInvalid: "Bitte gib deinen Namen, eine gültige E-Mail-Adresse und eine kurze Nachricht ein.",
-    contactSuccess: "Vielen Dank — deine Nachricht ist unterwegs! Ich antworte persönlich innerhalb von zwei Werktagen.",
+    contactSuccess: "Vielen Dank — deine Nachricht wurde gesendet. Ich antworte dir persönlich per E-Mail.",
     contactError: "Senden gerade nicht möglich. Bitte prüfe deine Verbindung und versuche es erneut."
   }
 };
