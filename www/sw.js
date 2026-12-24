@@ -1,6 +1,6 @@
 // Service worker: caches static site shell & versioned (?v=...) assets only;
 // never caches /api, cloud-content.json, or URLs with sensitive/auth query strings.
-const CACHE_NAME = "lts-en-v17-20261224";
+const CACHE_NAME = "lts-en-v18-20261224";
 const ASSETS = [
   "./",
   "./index.html",
