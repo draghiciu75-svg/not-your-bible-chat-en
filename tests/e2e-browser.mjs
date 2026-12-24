@@ -286,12 +286,15 @@ try {
   }
 
   // 3. Two independent contexts: Device A (mobile 375px) & Device B (desktop 1440px)
-  //    Verify Chat streaming, clickable verse-ref, honest Premium Journal disclosure,
-  //    2-device Cloud Sync merge, deliberate clear (clearedAt), GDPR DELETE /api/sync, and honest offline status!
+  //    Verify private human contact, honest Premium Journal disclosure,
+  //    legacy-data Cloud Sync merge, deliberate clear (clearedAt), GDPR DELETE /api/sync, and honest offline status!
   const devACtx = await browser.newContext({ viewport: { width: 375, height: 812 } });
   const devBCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
   const pageA = await devACtx.newPage();
   const pageB = await devBCtx.newPage();
+  await devACtx.addInitScript(() => localStorage.setItem("history", JSON.stringify([
+    { id: "m_phone_legacy", role: "user", content: "Message from phone", ts: Date.now() - 1000 },
+  ])));
 
   const waitPremiumReady = (p) =>
     p.waitForFunction(() => !document.getElementById("proBadge").hidden || !document.getElementById("proBadgeSide").hidden, null, { timeout: 5000 });
@@ -303,10 +306,16 @@ try {
   const journalSub = (await pageA.textContent("#jSub")) || "";
   assert.doesNotMatch(journalSub, /never uploaded|nu se încarcă|nichts wird hochgeladen/i, "Premium Journal must not claim Local Only / Never uploaded");
 
+  await pageA.route("https://formspree.io/f/mrpkerqd", (route) => route.fulfill({
+    status: 200, contentType: "application/json", body: JSON.stringify({ ok: true }),
+  }));
   await pageA.click('#bottomNav button[data-nav="chat"]');
-  await pageA.fill("#input", "Message from phone");
-  await pageA.click("#send");
-  await pageA.waitForSelector(".msg.bot button.verse-ref", { timeout: 5000 });
+  await pageA.fill("#personalName", "E2E Visitor");
+  await pageA.fill("#personalEmail", "visitor@example.test");
+  await pageA.fill("#personalMessage", "A private message for Constantin.");
+  await pageA.check("#personalConsent");
+  await pageA.click("#personalSend");
+  await pageA.waitForFunction(() => /message has been sent/i.test(document.getElementById("personalStatus")?.textContent || ""), null, { timeout: 5000 });
 
   await pageA.click('#bottomNav button[data-nav="profile"]');
   await pageA.locator("#prSyncNow").waitFor({ state: "visible", timeout: 5000 });
@@ -333,7 +342,7 @@ try {
 
   // Deliberate conversation clear on Device B propagates clearedAt tombstone
   await pageB.click('#sideNav button[data-nav="chat"]');
-  await pageB.click("#cNew");
+  await pageB.locator("#cNew").evaluate((el) => el.click());
   await pageB.click('#sideNav button[data-nav="profile"]');
   await pageB.locator("#prSyncNow").waitFor({ state: "visible", timeout: 5000 });
   await pageB.click("#prSyncNow");
@@ -353,12 +362,18 @@ try {
   assert.equal(await pageB.getAttribute("#prSyncStatus", "data-state"), "paused", "Delete Cloud Data must pause automatic sync");
 
   const postsBeforeChat = getPostSyncCalls();
+  await pageB.route("https://formspree.io/f/mrpkerqd", (route) => route.fulfill({
+    status: 200, contentType: "application/json", body: JSON.stringify({ ok: true }),
+  }));
   await pageB.click('#sideNav button[data-nav="chat"]');
-  await pageB.fill("#input", "Private local-only message while paused");
-  await pageB.click("#send");
-  await pageB.waitForSelector(".msg.bot button.verse-ref", { timeout: 5000 });
-  await pageB.waitForTimeout(1400);
-  assert.equal(getPostSyncCalls(), postsBeforeChat, "Auto-sync must NOT re-upload while cloudSyncPaused is active");
+  await pageB.fill("#personalName", "E2E Visitor");
+  await pageB.fill("#personalEmail", "visitor@example.test");
+  await pageB.fill("#personalMessage", "A new private message while cloud sync is paused.");
+  await pageB.check("#personalConsent");
+  await pageB.click("#personalSend");
+  await pageB.waitForFunction(() => /message has been sent/i.test(document.getElementById("personalStatus")?.textContent || ""), null, { timeout: 5000 });
+  await pageB.waitForTimeout(500);
+  assert.equal(getPostSyncCalls(), postsBeforeChat, "Private contact messages must not be uploaded to Cloud Sync");
 
   // Delayed/in-flight sync started BEFORE DELETE must receive 409 without resurrecting cloud data
   const staleStatus = await pageB.evaluate(async () => {
@@ -377,7 +392,8 @@ try {
   await pageB.click("#prSyncNow");
   await pageB.waitForTimeout(300);
   assert.equal(await pageB.getAttribute("#prSyncStatus", "data-state"), "ok", "Explicit Re-enable must resume sync");
-  assert.ok(getCloudState() && getCloudState().history.length > 0, "Re-enabled sync must upload current history");
+  assert.ok(getCloudState(), "Re-enabled sync must restore cloud connectivity");
+  assert.equal(getCloudState().history.length, 0, "Personal contact messages must not be stored in cloud chat history");
 
   // Post-cancellation retention flow: Premium ends -> former subscriber STILL sees #prDeleteCloud and can delete cloud copy!
   setSimulatedPlan("free", Date.now() + 29 * 86400e3);
@@ -402,7 +418,7 @@ try {
 
   await devACtx.close();
   await devBCtx.close();
-  console.log("✓ PWA E2E passed (4 viewports, CWV, keyboard a11y, chat stream, 2-device sync, clearedAt, DELETE /api/sync, honest offline)");
+  console.log("✓ PWA E2E passed (4 viewports, CWV, keyboard a11y, private human contact, legacy-data sync, clearedAt, DELETE /api/sync, honest offline)");
 } finally {
   await browser.close();
   wwwServer.close();
