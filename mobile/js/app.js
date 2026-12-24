@@ -1,4 +1,4 @@
-/* "Not your bible chat" — mobile app (Capacitor / PWA). Vanilla JS, no build step. */
+/* "Let’s Talk About the Soul" — mobile app (Capacitor / PWA). Vanilla JS, no build step. */
 (() => {
 "use strict";
 
@@ -347,7 +347,7 @@ async function copyText(txt) {
   toast(t().copied);
 }
 async function shareText(txt) {
-  const full = `${txt}\n\n— Not your bible chat`;
+  const full = `${txt}\n\n— Let’s Talk About the Soul`;
   try { if (navigator.share) { await navigator.share({ text: full }); return; } } catch (e) { if (e && e.name === "AbortError") return; }
   copyText(full);
 }
@@ -843,7 +843,7 @@ function renderMe() {
       <button class="btn ghost sm" style="background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#fff" data-act="syncNow" ${syncState.status === "syncing" ? "disabled" : ""}>${ic("refresh", "xs")} ${esc(syncBtnLbl)}</button>
     </div></div>`;
   $("#s-me").innerHTML = `<div class="top"><div class="hello"><h1>${esc(X.meTitle)}</h1></div></div>
-    <div class="prof"><img class="avatar" src="img/ziegler.jpg" alt="" width="68" height="68"><div><h3 style="font-size:20px">Not your bible chat</h3><div class="muted" style="font-size:13px;margin-bottom:6px">Constantin Ziegler · M.A. Theology</div><span class="pill ${prem ? "gold" : ""}">${ic(prem ? "star" : "heart", "xs")} ${esc(prem ? X.active : X.free)}</span></div></div>
+    <div class="prof"><img class="avatar" src="img/ziegler.jpg" alt="" width="68" height="68"><div><h3 style="font-size:20px">Let’s Talk About the Soul</h3><div class="muted" style="font-size:13px;margin-bottom:6px">Constantin Ziegler · M.A. Theology</div><span class="pill ${prem ? "gold" : ""}">${ic(prem ? "star" : "heart", "xs")} ${esc(prem ? X.active : X.free)}</span></div></div>
     ${prem ? premCard : `<button class="paywall" style="width:100%;text-align:left;margin-bottom:20px" data-act="support"><div class="eyebrow" style="color:var(--gold2)">${esc(isNative() ? X.support : X.premium)}</div><h3>${esc(isNative() ? X.supportP : X.premT)}</h3><span class="btn gold sm" style="margin-top:10px">${esc(isNative() ? X.redeem : X.subscribe)} ${ic("right", "xs")}</span></button>`}
     <div class="group"><h4>${esc(X.tone)} · ${esc(X.theme)}</h4><div class="list">
       <button class="setrow" data-act="toneSheet">${ic("sliders")}<span>${esc(X.tone)}</span><span class="v">${esc(toneName(S.tone))}</span></button>
@@ -1051,7 +1051,7 @@ const acts = {
   exportJournal: () => {
     const notes = [...S.notes].sort((a, b) => b.ts - a.ts);
     if (!notes.length) return;
-    const md = ["# Not Your Bible Chat — Journal", "", ...notes.map((n) => `## ${new Date(n.ts).toISOString().slice(0, 10)}\n\n${n.text}\n`)].join("\n");
+    const md = ["# Let’s Talk About the Soul — Journal", "", ...notes.map((n) => `## ${new Date(n.ts).toISOString().slice(0, 10)}\n\n${n.text}\n`)].join("\n");
     const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a"); a.href = url; a.download = `nybc-journal-${ymd()}.md`;
