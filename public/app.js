@@ -12,7 +12,7 @@ const PRICES = {
 const T = {
   en: {
     nav: { home: "Home", chat: "Write to Constantin", bible: "Archive", explore: "Explore", plans: "Plans", journal: "Journal", profile: "Profile" },
-    navFull: { home: "Home", chat: "Chat", bible: "Archive", explore: "Explore", plans: "Plans", journal: "Journal", profile: "Profile" },
+    navFull: { home: "Home", chat: "Write to Constantin", bible: "Archive", explore: "Explore", plans: "Plans", journal: "Journal", profile: "Profile" },
     morning: "Good morning", afternoon: "Good afternoon", evening: "Good evening",
     homeSub: "A welcoming place for honest conversations about life, meaning, relationships, creativity and what makes us human.",
     streak: "Daily streak", streakDays: (n) => n === 1 ? "1 day" : `${n} days`,
@@ -106,8 +106,8 @@ const T = {
     wd: "MTWTFSS",
   },
   ro: {
-    nav: { home: "Acasă", chat: "Chat", bible: "Arhivă", explore: "Explorează", plans: "Planuri", journal: "Jurnal", profile: "Profil" },
-    navFull: { home: "Acasă", chat: "Chat", bible: "Arhivă", explore: "Explorează", plans: "Planuri", journal: "Jurnal", profile: "Profil" },
+    nav: { home: "Acasă", chat: "Scrie-i lui Constantin", bible: "Arhivă", explore: "Explorează", plans: "Planuri", journal: "Jurnal", profile: "Profil" },
+    navFull: { home: "Acasă", chat: "Scrie-i lui Constantin", bible: "Arhivă", explore: "Explorează", plans: "Planuri", journal: "Jurnal", profile: "Profil" },
     morning: "Bună dimineața", afternoon: "Bună ziua", evening: "Bună seara",
     homeSub: "Un spațiu primitor pentru conversații sincere despre viață, sens, relații, creativitate și experiența umană.",
     streak: "Serie zilnică", streakDays: (n) => n === 1 ? "1 zi" : `${n} zile`,
@@ -201,8 +201,8 @@ const T = {
     wd: "LMMJVSD",
   },
   de: {
-    nav: { home: "Start", chat: "Chat", bible: "Archiv", explore: "Entdecken", plans: "Pläne", journal: "Tagebuch", profile: "Profil" },
-    navFull: { home: "Start", chat: "Chat", bible: "Archiv", explore: "Entdecken", plans: "Pläne", journal: "Tagebuch", profile: "Profil" },
+    nav: { home: "Start", chat: "Schreib Constantin", bible: "Archiv", explore: "Entdecken", plans: "Pläne", journal: "Tagebuch", profile: "Profil" },
+    navFull: { home: "Start", chat: "Schreib Constantin", bible: "Archiv", explore: "Entdecken", plans: "Pläne", journal: "Tagebuch", profile: "Profil" },
     morning: "Guten Morgen", afternoon: "Guten Tag", evening: "Guten Abend",
     homeSub: "Ein offener Ort für ehrliche Gespräche über das Leben, Sinn, Beziehungen, Kreativität und das Menschsein.",
     streak: "Tagesserie", streakDays: (n) => n === 1 ? "1 Tag" : `${n} Tage`,
