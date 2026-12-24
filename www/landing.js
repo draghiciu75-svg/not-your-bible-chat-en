@@ -873,66 +873,23 @@
   }
 
   function renderHeroDeviceDemo() {
-    const fc = FLAGSHIP_COPY[ldLang] || FLAGSHIP_COPY.ro;
-    const demo = fc.demos[activeDemoIdx] || fc.demos[0];
     const chatBox = $("tbcDeviceChat");
-    const chipsBox = $("tbcDeviceChips");
     const openBtn = $("tbcDeviceOpenBtn");
-
-    if ($("tbcDeviceStatus")) $("tbcDeviceStatus").textContent = fc.deviceStatus;
-    if ($("tbcTonePlayful")) $("tbcTonePlayful").textContent = fc.tonePlayful;
-    if ($("tbcToneGentle")) $("tbcToneGentle").textContent = fc.toneGentle;
-    if ($("tbcDevicePromptsLbl")) $("tbcDevicePromptsLbl").textContent = fc.devicePromptsLbl;
-    if ($("tbcStagePill1")) $("tbcStagePill1").textContent = fc.stagePill1;
-    if ($("tbcStagePill2")) $("tbcStagePill2").textContent = fc.stagePill2;
+    if ($("tbcDeviceStatus")) $("tbcDeviceStatus").textContent = "PRIVATE MESSAGE · PERSONAL EMAIL REPLY";
+    if ($("tbcDevicePromptsLbl")) $("tbcDevicePromptsLbl").textContent = "A direct line to Constantin";
     if (openBtn) {
-      openBtn.textContent = fc.deviceOpenBtn;
-      openBtn.onclick = () => enterAppWithPrompt(demo.prompt, "");
+      openBtn.textContent = "Write to Constantin";
+      openBtn.onclick = () => { location.href = "./?app=1#chat"; };
     }
-
-    document.querySelectorAll("[data-demo-tone]").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.demoTone === activeDemoTone);
-    });
-
-    if (chipsBox) {
-      chipsBox.innerHTML = "";
-      fc.demos.forEach((d, idx) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = `tbc-device-chip${idx === activeDemoIdx ? " active" : ""}`;
-        b.textContent = d.chip;
-        b.addEventListener("click", () => {
-          activeDemoIdx = idx;
-          renderHeroDeviceDemo();
-        });
-        chipsBox.appendChild(b);
-      });
-    }
-
+    document.querySelectorAll("[data-demo-tone]").forEach((btn) => { btn.hidden = true; });
+    const chipsBox = $("tbcDeviceChips");
+    if (chipsBox) chipsBox.hidden = true;
     if (chatBox) {
-      const tag = activeDemoTone === "playful" ? fc.aiTagPlayful : fc.aiTagGentle;
-      const reply = activeDemoTone === "playful" ? demo.playful : demo.gentle;
-      const renderKey = `${ldLang}|${activeDemoIdx}|${activeDemoTone}`;
-      const isSwitch = chatBox.dataset.renderKey && chatBox.dataset.renderKey !== renderKey;
-      chatBox.dataset.renderKey = renderKey;
-      clearTimeout(chatBox._demoTimer);
-      if (isSwitch) {
-        chatBox.innerHTML = `
-          <div class="tbc-bubble tbc-bubble-user tbc-bubble-enter">${escHtml(demo.prompt)}</div>
-          <div class="tbc-bubble tbc-bubble-ai tbc-demo-typing" aria-label="Typing"><i></i><i></i><i></i></div>
-        `;
-        chatBox._demoTimer = setTimeout(() => {
-          chatBox.innerHTML = `
-            <div class="tbc-bubble tbc-bubble-user">${escHtml(demo.prompt)}</div>
-            <div class="tbc-bubble tbc-bubble-ai tbc-bubble-enter"><span class="tbc-bubble-tag">${escHtml(tag)}</span>${escHtml(reply)}</div>
-          `;
-        }, 210);
-      } else {
-        chatBox.innerHTML = `
-          <div class="tbc-bubble tbc-bubble-user">${escHtml(demo.prompt)}</div>
-          <div class="tbc-bubble tbc-bubble-ai"><span class="tbc-bubble-tag">${escHtml(tag)}</span>${escHtml(reply)}</div>
-        `;
-      }
+      chatBox.dataset.renderKey = "personal-message-only";
+      chatBox.innerHTML = `
+        <div class="tbc-bubble tbc-bubble-user">I'd like to share a thought and ask you a question.</div>
+        <div class="tbc-bubble" style="border-left:3px solid var(--gold);">Thank you for writing. I’ll read your message and reply personally by email.</div>
+      `;
     }
   }
 
