@@ -839,7 +839,7 @@
     ctx.fillStyle = "#fbbf24";
     ctx.font = "700 26px monospace";
     ctx.textAlign = "left";
-    ctx.fillText("\"Not your bible chat\" · " + String(refText || "").toUpperCase().slice(0, 38), 100, 145);
+    ctx.fillText("\"Let’s Talk About the Soul\" · " + String(refText || "").toUpperCase().slice(0, 38), 100, 145);
 
     // Headline
     ctx.fillStyle = "#ffffff";
@@ -1235,16 +1235,16 @@
           nav: "Comunitate",
           mobNav: "Info",
           brandSub: "20+ ani Counseling · RO · EN · DE",
-          title: "\"Not your bible chat\" — Despre & Setări",
+          title: "\"Let’s Talk About the Soul\" — Despre & Setări",
           sub: "Construit din pasiune, nu pentru bani — 20+ ani de consiliere umană & teologie fără dogmatism.",
           mTitle: "Construit din pasiune & 20+ ani de consiliere umană",
-          mDesc: "\"Not your bible chat\" a fost creat de Constantin Daniel Ziegler (M.A. Teologie, Friedensau · 20+ ani de consiliere) ca o alternativă onestă și caldă la instituțiile religioase rigide. În această ediție mobilă ai acces liber la chat-ul AI 24/7, reflecțiile zilnice, planurile ghidate și jurnalul privat — fără reclame."
+          mDesc: "\"Let’s Talk About the Soul\" a fost creat de Constantin Daniel Ziegler (M.A. Teologie, Friedensau · 20+ ani de consiliere) ca o alternativă onestă și caldă la instituțiile religioase rigide. În această ediție mobilă ai acces liber la chat-ul AI 24/7, reflecțiile zilnice, planurile ghidate și jurnalul privat — fără reclame."
         },
         en: {
           nav: "Community",
           mobNav: "About",
           brandSub: "20+ yrs Counseling · RO · EN · DE",
-          title: "\"Not your bible chat\" — About & Settings",
+          title: "\"Let’s Talk About the Soul\" — About & Settings",
           sub: "Built out of passion, not for profit — 20+ years of hands-on counseling & honest theology.",
           mTitle: "Built out of passion & 20+ years of human counseling",
           mDesc: "Created by Constantin Daniel Ziegler (M.A. Theology, Friedensau · 20+ years counseling) as an honest, compassionate alternative to rigid religious institutions. This mobile edition gives you open access to 24/7 AI chat, daily reflections, guided plans, and your private journal — completely ad-free."
@@ -1253,7 +1253,7 @@
           nav: "Community",
           mobNav: "Info",
           brandSub: "20+ J. Beratung · RO · EN · DE",
-          title: "\"Not your bible chat\" — Über & Einstellungen",
+          title: "\"Let’s Talk About the Soul\" — Über & Einstellungen",
           sub: "Aus Leidenschaft gebaut, nicht für Geld — 20+ Jahre Beratung & ehrliche Theologie.",
           mTitle: "Aus Leidenschaft & 20+ Jahren Beratung gebaut",
           mDesc: "Erstellt von Constantin Daniel Ziegler (M.A. Theologie, Friedensau · 20+ Jahre Beratung) als ehrliche, warme Alternative zu starren kirchlichen Strukturen. Diese mobile Edition bietet offenen Zugang zu 24/7 AI-Chat, täglichen Impulsen, Plänen und deinem privaten Tagebuch — ganz ohne Werbung."
@@ -1441,7 +1441,7 @@
           updateSupporterUI();
           schedulePremiumSync();
           return {
-            ref: res.headers.get("x-nybc-crisis") === "1" ? "Crisis Help" : "Not Your Bible Chat · AI",
+            ref: res.headers.get("x-nybc-crisis") === "1" ? "Crisis Help" : "Let’s Talk About the Soul · AI",
             text: replyText,
             moral: ""
           };
@@ -1451,7 +1451,7 @@
 
     if (settings.geminiKey) {
       const langName = lang === "ro" ? "Romanian" : lang === "de" ? "German" : "English";
-      const sys = `You are Constantin Daniel Ziegler (20+ years counseling, M.A. Theology, Founder of "Not your church"). Reply in ${langName} with sparkling humor, warm self-irony, playful sarcasm at rigid religious pomp (never cruel to people), radical tolerance, optimism, and honest historical Bible context.`;
+      const sys = `You are Constantin Daniel Ziegler (20+ years counseling, M.A. Theology, Founder of "What Remains Sacred"). Reply in ${langName} with sparkling humor, warm self-irony, playful sarcasm at rigid religious pomp (never cruel to people), radical tolerance, optimism, and honest historical Bible context.`;
       const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(settings.geminiKey)}`;
       const res = await fetch(endpoint, {
         method: "POST",
@@ -1510,7 +1510,7 @@
     }
 
     return {
-      ref: "\"Not your bible chat\" · Humor & Grace",
+      ref: "\"Let’s Talk About the Soul\" · Humor & Grace",
       text:
         lang === "ro"
           ? `Excelentă întrebare despre „${question}”! Teologii se ceartă de vreo 2.000 de ani pe detalii, uneori cu fețe mult prea încruntate, dar regula noastră de aur e simplă și optimistă: dacă un răspuns te face mai liber, mai tolerant, mai plin de dragoste și îți aduce un zâmbet — ești pe drumul bun (fără aprobare de la niciun comitet).`
@@ -1674,7 +1674,7 @@
         share.className = "react-chip";
         share.textContent = t.shareBtn;
         share.addEventListener("click", async () => {
-          const txt = `${m.ref ? m.ref + "\n" : ""}${m.text}${m.moral ? "\n— " + m.moral : ""}\n("Not your bible chat" · Constantin Ziegler)`;
+          const txt = `${m.ref ? m.ref + "\n" : ""}${m.text}${m.moral ? "\n— " + m.moral : ""}\n("Let’s Talk About the Soul" · Constantin Ziegler)`;
           try {
             await navigator.clipboard.writeText(txt);
             share.textContent = t.copiedBtn;
@@ -2962,7 +2962,7 @@
     sendQuestion(p);
   });
   byId("btnShareDaily").addEventListener("click", async () => {
-    const txt = `${byId("dailyVerseTitle").textContent}\n${byId("dailyVerseQuote").textContent}\n${byId("dailyVerseBody").textContent}\n("Not your bible chat" · Constantin Ziegler)`;
+    const txt = `${byId("dailyVerseTitle").textContent}\n${byId("dailyVerseQuote").textContent}\n${byId("dailyVerseBody").textContent}\n("Let’s Talk About the Soul" · Constantin Ziegler)`;
     try {
       await navigator.clipboard.writeText(txt);
       byId("btnShareDaily").textContent = UI[lang].copiedBtn;
@@ -3884,7 +3884,7 @@
       statusEl.textContent = "";
 
       try {
-        const subject = `"Not your bible chat" — ${topic} (${lang.toUpperCase()})`;
+        const subject = `"Let’s Talk About the Soul" — ${topic} (${lang.toUpperCase()})`;
         if (!FORMSPREE_ENDPOINT) throw new Error("Formspree endpoint not configured");
         const res = await fetch(FORMSPREE_ENDPOINT, {
           method: "POST",
@@ -3898,7 +3898,7 @@
             language: lang.toUpperCase(),
             message,
             gdpr_art9_consent: "explicit_16plus_yes",
-            source: "\"Not your bible chat\"",
+            source: "\"Let’s Talk About the Soul\"",
             page_url: location.href
           })
         });
@@ -3909,7 +3909,7 @@
         statusEl.className = "status-note";
         statusEl.textContent = t.contactSuccess;
       } catch (err) {
-        console.error("[\"Not your bible chat\" contact form]", err);
+        console.error("[\"Let’s Talk About the Soul\" contact form]", err);
         statusEl.className = "status-note error";
         statusEl.textContent = t.contactError;
       } finally {
