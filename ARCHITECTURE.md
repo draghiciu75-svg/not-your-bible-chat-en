@@ -1,4 +1,4 @@
-# Architecture & Single Source of Truth — Not Your Bible Chat
+# Architecture & Single Source of Truth — Let's Talk About the Soul
 
 To prevent drift across the three client surfaces (`public/`, `www/`, `mobile/`), every shared layer has **one canonical owner** enforced in CI by `npm run sync:surfaces:check`:
 
@@ -11,9 +11,9 @@ To prevent drift across the three client surfaces (`public/`, `www/`, `mobile/`)
 | **Backend API, Auth, Quotas & Crisis Safety** | `lib/common.mjs`, `lib/safety.mjs`, `netlify/functions/*.mjs` | Consumed over HTTPS (`x-nybc-token`) by `public/`, `www/`, and `mobile/` | Single Netlify signed-token backend (Anthropic streaming, Stripe, Resend, Blobs sync & metrics) |
 
 ## Role of Each Surface
-1. **`public/` (Netlify Flagship App — `https://not-your-bible-chat.netlify.app`)**
+1. **`public/` (Netlify Flagship App — `https://lets-talk-about-the-soul.netlify.app`)**
    - Primary authenticated PWA with 6-view dashboard (`Home`, `Chat`, `Explore`, `Plans`, `Journal`, `Profile`), Stripe Checkout/Portal, Magic-Link & Restore Code access, and Premium Cloud Sync (`/api/sync`).
-2. **`www/` (GitHub Pages Public Marketing & SEO Hub — `https://draghiciu75-svg.github.io/not-your-bible-chat/`)**
+2. **`www/` (GitHub Pages Public Marketing & SEO Hub — `https://draghiciu75-svg.github.io/lets-talk-about-the-soul/`)**
    - Public flagship landing page, interactive AI conversation preview, iOS/Android offers page (`offers.html`), 36 trilingual SEO question pages (`questions/{ro,en,de}/`), guides, blog & podcast, plus embedded web app connecting to the Netlify API.
 3. **`mobile/` (Capacitor Native iOS & Android App)**
    - Store-compliant native shell (`appId: app.notyourchurch.biblechat`) using the Netlify signed-token API for chat, server quotas, restore codes, and Premium Cloud Sync.
