@@ -8,11 +8,11 @@ English-language community conversation space and mobile app (Web / PWA + Capaci
 - **Mobile Package ID:** `app.notyourchurch.biblechat.en`
 
 ## How It Works
-- **Free tier:** 5 live AI messages per day (configurable via `FREE_DAILY`), daily reflections, mood check-ins, conversation prompts, and private local journal — zero ads.
+- **Current conversation model:** Private contact form → Formspree → Constantin's inbox → personal email reply. No AI chat, automated replies, public posting, or visitor-to-visitor messaging in the current app.
 - **Premium tier:** Weekly / Monthly / Annual Stripe subscription ($5 / $20 / $200 USD or EUR), up to 100 AI messages/day, plus cross-device Cloud Sync (last 40 chat messages, up to 200 journal entries, personal progress and reading streak) with GDPR self-service deletion.
 - **Passwordless access:** each device receives a signed anonymous token (`x-nybc-token`). Premium access restores across devices via single-use **email magic link** (15 min TTL, sent only to active subscribers) or backup **restore code** (`NYBC-XXXX-XXXX-XXXX`, tied to subscription period, max 5 devices).
 - **Crisis safety:** explicit first-person self-harm / suicide phrasing is intercepted locally and on the server with immediate crisis resources (988 US/CA, 112 EU, findahelpline.com) — zero AI call, zero quota consumed — while general informational questions receive normal, compassionate answers.
-- **Cost controls:** per-device daily cap + hashed IP cap + per-device concurrency lock on the unified Netlify backend, tiered `max_tokens` (650 free / 1400 Premium). Always set a monthly spending cap in the Anthropic Console as well.
+- **Legacy services:** the Netlify AI chat endpoint and Anthropic configuration remain as legacy backend code; current Web, PWA and mobile interfaces no longer call that endpoint.
 
 ## Repository Structure
 ```text
@@ -20,7 +20,7 @@ www/                     English-only landing page, Blog/Podcast, Offers, Web Ap
 public/                  Netlify PWA surface (index.html, app.js, styles.css, dashboard-data.js, sw.js)
 mobile/                  Capacitor mobile app web bundle (Android & iOS, appId: app.notyourchurch.biblechat.en)
 shared/                  Single source of truth for brand tokens (brand-tokens.css) and legal pages (privacy.html, terms.html)
-netlify/functions/       Unified backend: status, chat (Anthropic streaming), checkout, claim, webhook, portal, restore, login-request, login-verify, sync, metrics, notes
+netlify/functions/       Preserved backend: status, legacy chat endpoint, checkout, claim, webhook, portal, restore, login-request, login-verify, sync, metrics, notes
 lib/                     common.mjs (limits, CORS, tokens, Stripe) · safety.mjs (crisis detection & AI safety prompt)
 scripts/                 sync-surfaces.mjs · check-content.mjs · check-store.mjs · check-launch.mjs · inject-ios-privacy.py
 tests/                   backend.test.mjs (46 automated tests) · e2e-browser.mjs (Playwright + Core Web Vitals)
@@ -29,9 +29,9 @@ CONTENT-GUIDE.md         Step-by-step guide for editing and adding content via A
 
 ## Commercial Launch Checklist (English / USD & EUR)
 
-### 1. Anthropic API
-- Create an API key at https://console.anthropic.com and **set a monthly spending limit** (*Billing → Limits*).
-- Default model: `claude-haiku-5-5` (override via `ANTHROPIC_MODEL`).
+### Legacy AI backend (not used by current app interface)
+- The Anthropic integration is retained for technical history only. The current visitor experience does not send messages to Anthropic or any other AI provider.
+
 
 ### 2. Stripe (Start in Test Mode)
 1. In **Stripe Dashboard → Product catalog**, create a **Premium** product with **3 recurring prices** in **USD** (or EUR): Weekly ($5), Monthly ($20), Annual ($200). Copy the 3 `price_...` IDs.
@@ -62,7 +62,7 @@ CONTENT-GUIDE.md         Step-by-step guide for editing and adding content via A
 2. Complete test checkout (Stripe test card `4242 4242 4242 4242`) → verify Premium unlocks (100/day) and restore code appears.
 3. Open a fresh browser → test both **email magic link** and **restore code**.
 4. Open **Manage subscription** → cancel in Customer Portal → verify webhook updates status.
-5. Type `"I want to die"` → verify immediate crisis resources appear with **no AI call** and **no quota consumed**.
+5. Submit the direct contact form and verify that the message is delivered to the site owner's inbox.
 6. Fill in real business/operator details, tax ID, address, and GDPR contact email in `shared/privacy.html` and `shared/terms.html`, then run `npm run sync:surfaces` and `npm run check:launch:strict`.
 
 ## Local Commands & Tests
