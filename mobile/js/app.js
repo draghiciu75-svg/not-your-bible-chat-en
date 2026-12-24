@@ -389,7 +389,7 @@ matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", applyThe
 
 /* ---------------- shell ---------------- */
 let cur = "home";
-const TABS = [["home", "home", "tabHome"], ["chat", "chat", "tabChat"], ["explore", "compass", "tabExplore"], ["journal", "journal", "tabJournal"], ["me", "user", "tabMe"]];
+const TABS = [["home", "home", "tabHome"], ["chat", "chat", "tabChat"], ["journal", "journal", "tabJournal"], ["me", "user", "tabMe"]];
 function mount() {
   $("#app").innerHTML = `
     <section class="screen on" data-s="home" id="s-home"></section>
@@ -469,44 +469,33 @@ const sheetActions = (q, extra = "") => `<div class="stack" style="margin-top:16
 
 /* ---------------- HOME ---------------- */
 function renderHome() {
-  const X = t(); const d = todaysDaily(); const dl = L(d);
-  const h = new Date().getHours(); const greet = h < 12 ? X.morning : h < 18 ? X.afternoon : X.evening;
+  const X = t();
+  const h = new Date().getHours();
+  const greet = h < 12 ? X.morning : h < 18 ? X.afternoon : X.evening;
   const dateStr = new Date().toLocaleDateString(S.lang === "ro" ? "ro-RO" : S.lang === "de" ? "de-DE" : "en-US", { weekday: "long", day: "numeric", month: "long" });
-  const n = streakCount(); const read = !!S.read[ymd()];
-  const lenses = [...C.lenses].sort((a, b) => (S.topics.includes(b.id) ? 1 : 0) - (S.topics.includes(a.id) ? 1 : 0));
+  const n = streakCount();
+  const prompts = S.lang === "ro"
+    ? ["Ce face o conversație să fie cu adevărat valoroasă?", "Cum găsim sens în lucrurile obișnuite?", "Ce ne pot învăța diferențele dintre noi?", "Ce idee ți-a rămas în minte în ultima vreme?"]
+    : S.lang === "de"
+      ? ["Was macht ein Gespräch wirklich wertvoll?", "Wie finden wir Sinn im Alltäglichen?", "Was können unsere Unterschiede uns lehren?", "Welcher Gedanke beschäftigt dich in letzter Zeit?"]
+      : ["What makes a conversation truly meaningful?", "How do we find meaning in ordinary things?", "What can our differences teach us?", "What idea has stayed with you lately?"];
   $("#s-home").innerHTML = `
     <div class="top"><div class="hello"><small>${esc(dateStr)}</small><h1>${esc(greet)}</h1></div>
       <button data-act="tab" data-t="me" aria-label="${esc(X.tabMe)}"><img class="avatar" src="img/ziegler.jpg" alt="" width="44" height="44"></button></div>
-    ${d ? `<article class="hero">
-      <div class="eyebrow">${esc(X.verseOfDay)}</div>
-      <blockquote>${esc(dl.verse)}</blockquote><div class="ref">${esc((dl.ref || "").split("·")[0].trim())}</div>
-      <div class="acts">
-        <button class="main" data-act="ask" data-q="${esc(dl.prompt || dl.title)}">${ic("chat", "sm")} ${esc(X.discuss)}</button>
-        <button data-act="speak" data-q="${esc(dl.verse + " " + (dl.ref || "").split("·")[0])}" aria-label="${esc(X.listen)}">${ic("volume", "sm")}</button>
-        <button data-act="share" data-q="${esc(dl.verse + " — " + (dl.ref || "").split("·")[0].trim())}" aria-label="${esc(X.share)}">${ic("share", "sm")}</button>
-      </div></article>` : ""}
+    <article class="hero">
+      <div class="eyebrow">LET'S TALK ABOUT THE SOUL</div>
+      <h2 style="font-size:clamp(25px,6vw,34px);line-height:1.12;margin:10px 0">Good questions. Honest conversations. Open minds.</h2>
+      <p class="muted" style="line-height:1.6">A welcoming space to talk about life, meaning, relationships, creativity, spirituality, and everything that makes us human.</p>
+      <div class="acts"><button class="main" data-act="tab" data-t="chat">${ic("chat", "sm")} ${esc(X.qAsk)}</button></div>
+    </article>
     <div class="card streak" style="margin-top:14px">
-      <div class="flame">🔥</div>
+      <div class="flame">✦</div>
       <div style="flex:1;min-width:0"><h3>${esc(X.streakDays(Math.max(n, 1)))}</h3><div class="muted" style="font-size:12.5px;margin-bottom:6px">${esc(X.streak)}</div><div class="week">${weekDots()}</div></div>
     </div>
-    <div class="h-sec"><h2>${esc(X.howFeel)}</h2></div>
-    <div class="rail">${C.moods.map((m) => `<button class="mood" data-act="mood" data-id="${esc(m.id)}"><span class="em">${m.emoji}</span>${esc(L(m).label)}</button>`).join("")}</div>
     <div class="h-sec"><h2>${esc(X.quick)}</h2></div>
-    <div class="grid2">
-      <button class="tile t1" data-act="tab" data-t="chat"><span class="ti">${ic("chat")}</span><div><b>${esc(X.qAsk)}</b><span>${esc(X.qAskS)}</span></div></button>
-      <button class="tile t2" data-act="prayer"><span class="ti">${ic("sparkle")}</span><div><b>${esc(X.qPray)}</b><span>${esc(X.qPrayS)}</span></div></button>
-      <button class="tile t3" data-act="exploreSec" data-sec="verses"><span class="ti">${ic("search")}</span><div><b>${esc(X.qVerse)}</b><span>${esc(X.qVerseS)}</span></div></button>
-      <button class="tile t4" data-act="exploreSec" data-sec="quiz"><span class="ti">${ic("help")}</span><div><b>${esc(X.qQuiz)}</b><span>${esc(X.qQuizS)}</span></div></button>
-    </div>
-    ${d ? `<div class="h-sec"><h2>${esc(X.reflection)}</h2></div>
-    <button class="card" data-act="daily" style="text-align:left;width:100%">
-      <h3 style="font-size:20px;margin-bottom:8px">${esc(dl.title)}</h3>
-      <p class="muted clamp" style="font-size:14.5px;margin-bottom:12px">${esc(dl.body)}</p>
-      <span class="pill ${read ? "" : "gold"}">${read ? ic("check", "xs") + " " + esc(X.todayDone) : esc(X.readMore) + " " + ic("right", "xs")}</span></button>` : ""}
-    <div class="h-sec"><h2>${esc(X.topics)}</h2></div>
-    <div class="rail">${lenses.map((l, i) => `<button class="lens" style="background:${window.GRADS[i % window.GRADS.length]}" data-act="lens" data-id="${esc(l.id)}">${esc(L(l).label)}</button>`).join("")}</div>
-    <div class="h-sec"><h2>${esc(X.plans)}</h2><button data-act="exploreSec" data-sec="plans">${esc(X.seeAll)}</button></div>
-    <div class="rail">${C.plans.map((p) => planCard(p)).join("")}</div>`;
+    <div class="stack">${prompts.map((p) => `<button class="row" data-act="ask" data-q="${esc(p)}"><span class="ic">${ic("chat")}</span><span class="tx"><b style="white-space:normal">${esc(p)}</b><span>Open conversation →</span></span>${ic("right","sm")}</button>`).join("")}</div>
+    <div class="h-sec"><h2>${esc(X.journalTitle)}</h2></div>
+    <button class="card" data-act="tab" data-t="journal" style="text-align:left;width:100%"><p class="muted">${esc(X.journalSub)}</p><span class="pill gold">Open journal →</span></button>`;
 }
 const planProgress = (p) => { const n = (L(p).days || []).length || 1; const d = (S.plans[p.id] || []).length; return { d, n, pct: Math.round((d / n) * 100) }; };
 function planCard(p) {
