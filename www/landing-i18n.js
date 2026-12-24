@@ -3,7 +3,7 @@
 
   window.NYBC_FULL_I18N = {
     ro: {
-      docTitle: "\"Not your bible chat\" — Liniște zilnică & Chat Biblic 24/7 fără predici",
+      docTitle: "\"Let’s Talk About the Soul\" — Liniște zilnică & Chat Biblic 24/7 fără predici",
       nav: {
         mission: "Misiune",
         hub: "Ritm Zilnic",
@@ -82,7 +82,7 @@
         quizCorrect: "✓ Corect! Ioan 11:35 — «Isus plângea.» Cel mai uman verset din Biblie.",
         quizWrong: "Aproape! Indiciu: e din Evanghelia după Ioan, capitolul 11.",
         f3t: "Un om real în spate — nu doar un algoritm",
-        f3pHtml: "Fiecare reflecție și fiecare ton din aplicație poartă amprenta lui <strong>Constantin Ziegler</strong> (M.A. Teologie, Friedensau · 20+ ani de consiliere). Fără vinovăție, fără presiune și cu legătură directă la comunitatea \"Not your church\".",
+        f3pHtml: "Fiecare reflecție și fiecare ton din aplicație poartă amprenta lui <strong>Constantin Ziegler</strong> (M.A. Teologie, Friedensau · 20+ ani de consiliere). Fără vinovăție, fără presiune și cu legătură directă la comunitatea \"What Remains Sacred\".",
         f3quote: "„Aici râdem de rigiditate și luăm oamenii în serios.”"
       },
       carousel: [
@@ -146,8 +146,8 @@
         ctaTrial: "Începe 7 zile gratuit →"
       },
       faq: {
-        q1: "Cum diferă \"Not your bible chat\" de aplicațiile clasice de Bible Chat?",
-        a1Html: "\"Not your bible chat\" este creat direct de <strong>Constantin Ziegler</strong> (M.A. Teologie, Friedensau · 20+ ani de consiliere), cu loc real pentru îndoială, umor sănătos, zero vinovăție și legătură autentică cu comunitatea umană <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"Not your church\"</a>.",
+        q1: "Cum diferă \"Let’s Talk About the Soul\" de aplicațiile clasice de Bible Chat?",
+        a1Html: "\"Let’s Talk About the Soul\" este creat direct de <strong>Constantin Ziegler</strong> (M.A. Teologie, Friedensau · 20+ ani de consiliere), cu loc real pentru îndoială, umor sănătos, zero vinovăție și legătură autentică cu comunitatea umană <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"What Remains Sacred\"</a>.",
         q2: "Pot folosi aplicația gratuit?",
         a2: "Da! Reflecția zilei, versetele pe stări, biblioteca de bază, quiz-ul biblic, exercițiul de respirație 60s, jurnalul privat și 5 conversații AI live în fiecare zi sunt gratuite mereu, fără reclame.",
         q3: "Cum funcționează perioada de probă de 7 zile și anularea?",
@@ -155,7 +155,7 @@
         q4: "Funcționează pe iPhone, Android și calculator?",
         a4: "Da — funcționează instant în browser pe orice dispozitiv și poate fi instalată pe ecranul principal al telefonului (PWA) exact ca o aplicație nativă, în Română, Engleză și Germană.",
         q5: "Este aplicația un înlocuitor pentru psihoterapie sau ajutor medical?",
-        a5: "Nu. \"Not your bible chat\" oferă reflecție spirituală, context biblic și sprijin zilnic de orientare — nu diagnostic medical sau psihoterapie. Dacă treci printr-o criză acută, apelează imediat serviciile de urgență: 112 (RO/UE), 988 (SUA/Canada) sau 0800 111 0 111 (Germania)."
+        a5: "Nu. \"Let’s Talk About the Soul\" oferă reflecție spirituală, context biblic și sprijin zilnic de orientare — nu diagnostic medical sau psihoterapie. Dacă treci printr-o criză acută, apelează imediat serviciile de urgență: 112 (RO/UE), 988 (SUA/Canada) sau 0800 111 0 111 (Germania)."
       },
       newsPh: "adresa.ta@email.ro",
       newsBtnIcon: "✉ Abonează-te",
@@ -188,7 +188,7 @@
         swEyebrow: "CONSTRUIT PE ÎNCREDERE · FĂRĂ CONTRACT",
         thFeat: "Funcționalitate",
         thOther: "Bible Chat / Hallow (~12,99 $/lună)",
-        thUs: "\"Not your bible chat\"",
+        thUs: "\"Let’s Talk About the Soul\"",
         r1k: "Preț",
         r1o: "~12,99 $/lună (40–130 $/an)",
         r1u: "✓ Gratuit zilnic · Premium până la 100 mesaje/zi · Anulezi oricând",
@@ -216,10 +216,10 @@
           "✦ 24/7 fără predici",
           "✦ Zero vinovăție",
           "✦ 3 minute de liniște zilnic",
-          "✦ \"Not your bible chat\"",
+          "✦ \"Let’s Talk About the Soul\"",
           "✦ RO · EN · DE",
           "✦ Creat de Constantin Ziegler (20+ ani)",
-          "✦ \"Not your church\""
+          "✦ \"What Remains Sacred\""
         ],
         hubMoods: {
           anxious: "Respiră 4s inspir · 6s expir. „Nu vă îngrijorați de ziua de mâine.” (Matei 6:34) — azi ajunge doar pasul de azi.",
@@ -230,7 +230,7 @@
     },
 
     en: {
-      docTitle: "\"Not your bible chat\" — Daily Peace & 24/7 Honest Bible Chat Without Sermons",
+      docTitle: "\"Let’s Talk About the Soul\" — Daily Peace & 24/7 Honest Bible Chat Without Sermons",
       nav: {
         mission: "Mission",
         hub: "Daily Rhythm",
@@ -309,7 +309,7 @@
         quizCorrect: "✓ Correct! John 11:35 — “Jesus wept.” The most human verse in the Bible.",
         quizWrong: "Close! Hint: it’s from the Gospel of John, chapter 11.",
         f3t: "A real human behind it — not just an algorithm",
-        f3pHtml: "Every reflection and conversation voice carries the craft of <strong>Constantin Ziegler</strong> (M.A. Theology, Friedensau · 20+ years of counseling). Zero guilt, zero pressure, and directly connected to the \"Not your church\" community.",
+        f3pHtml: "Every reflection and conversation voice carries the craft of <strong>Constantin Ziegler</strong> (M.A. Theology, Friedensau · 20+ years of counseling). Zero guilt, zero pressure, and directly connected to the \"What Remains Sacred\" community.",
         f3quote: "“Here we laugh at rigidity and take people seriously.”"
       },
       carousel: [
@@ -373,8 +373,8 @@
         ctaTrial: "Start 7-day free trial →"
       },
       faq: {
-        q1: "How is \"Not your bible chat\" different from other Bible apps?",
-        a1Html: "\"Not your bible chat\" is crafted directly by <strong>Constantin Ziegler</strong> (M.A. Theology, Friedensau · 20+ years counseling), with real room for doubt, warm humor, zero guilt, and genuine connection to the human community <a href=\"https://draghiciu75-svg.github.io/not-your-church-en/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"Not your church\"</a>.",
+        q1: "How is \"Let’s Talk About the Soul\" different from other Bible apps?",
+        a1Html: "\"Let’s Talk About the Soul\" is crafted directly by <strong>Constantin Ziegler</strong> (M.A. Theology, Friedensau · 20+ years counseling), with real room for doubt, warm humor, zero guilt, and genuine connection to the human community <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"What Remains Sacred\"</a>.",
         q2: "Can I use the app for free?",
         a2: "Yes! Daily reflection, emotion-based verses, core library, Bible quiz, 60-second breath exercise, private journal, and 5 live AI chats every day are always free — with zero ads.",
         q3: "How do the 7-day free trial and cancellation work?",
@@ -382,7 +382,7 @@
         q4: "Does it work on iPhone, Android, and desktop?",
         a4: "Yes — it runs instantly in the browser on any device and installs cleanly to your home screen (PWA) like a native app.",
         q5: "Is this app a replacement for psychotherapy or medical care?",
-        a5: "No. \"Not your bible chat\" offers spiritual reflection, biblical context, and daily guidance — not medical diagnosis or psychotherapy. In an acute crisis, please call emergency services immediately: 988 (US/Canada), 112 (EU), or 0800 111 0 111 (Germany)."
+        a5: "No. \"Let’s Talk About the Soul\" offers spiritual reflection, biblical context, and daily guidance — not medical diagnosis or psychotherapy. In an acute crisis, please call emergency services immediately: 988 (US/Canada), 112 (EU), or 0800 111 0 111 (Germany)."
       },
       newsPh: "your.email@example.com",
       newsBtnIcon: "Subscribe on Substack ↗",
@@ -415,7 +415,7 @@
         swEyebrow: "BUILT ON TRUST · ZERO LOCK-IN",
         thFeat: "Feature",
         thOther: "Bible Chat / Hallow (~$12.99/mo)",
-        thUs: "\"Not your bible chat\"",
+        thUs: "\"Let’s Talk About the Soul\"",
         r1k: "Price",
         r1o: "~$12.99/mo ($40–$130/yr)",
         r1u: "✓ Free daily messages · Premium up to 100/day · Cancel anytime",
@@ -443,10 +443,10 @@
           "✦ 24/7 zero sermons",
           "✦ Zero guilt",
           "✦ 3-minute daily peace",
-          "✦ \"Not your bible chat\"",
+          "✦ \"Let’s Talk About the Soul\"",
           "✦ English Edition",
           "✦ Crafted by Constantin Ziegler (20+ yrs)",
-          "✦ \"Not your church\""
+          "✦ \"What Remains Sacred\""
         ],
         hubMoods: {
           anxious: "Breathe 4s in · 6s out. “Do not worry about tomorrow.” (Matthew 6:34) — today only asks for today’s step.",
@@ -457,7 +457,7 @@
     },
 
     de: {
-      docTitle: "\"Not your bible chat\" — Tägliche Ruhe & 24/7 ehrlicher Bibel-Chat ohne Predigt",
+      docTitle: "\"Let’s Talk About the Soul\" — Tägliche Ruhe & 24/7 ehrlicher Bibel-Chat ohne Predigt",
       nav: {
         mission: "Mission",
         hub: "Tagesrhythmus",
@@ -536,7 +536,7 @@
         quizCorrect: "✓ Richtig! Johannes 11,35 — „Jesus weinte.“ Der menschlichste Vers der Bibel.",
         quizWrong: "Fast! Hinweis: Er steht im Johannesevangelium, Kapitel 11.",
         f3t: "Ein echter Mensch dahinter — nicht nur ein Algorithmus",
-        f3pHtml: "Jeder Impuls und jeder Gesprächston trägt die Handschrift von <strong>Constantin Ziegler</strong> (M.A. Theologie, Friedensau · 20+ Jahre Beratung). Ohne Schuldgefühle, ohne Druck und direkt verbunden mit der Community \"Not your church\".",
+        f3pHtml: "Jeder Impuls und jeder Gesprächston trägt die Handschrift von <strong>Constantin Ziegler</strong> (M.A. Theologie, Friedensau · 20+ Jahre Beratung). Ohne Schuldgefühle, ohne Druck und direkt verbunden mit der Community \"What Remains Sacred\".",
         f3quote: "„Hier lachen wir über Starrheit und nehmen Menschen ernst.“"
       },
       carousel: [
@@ -600,8 +600,8 @@
         ctaTrial: "7 Tage kostenlos testen →"
       },
       faq: {
-        q1: "Wie unterscheidet sich \"Not your bible chat\" von klassischen Bible-Chat-Apps?",
-        a1Html: "\"Not your bible chat\" entsteht direkt durch <strong>Constantin Ziegler</strong> (M.A. Theologie, Friedensau · 20+ Jahre Beratung) — mit echtem Raum für Zweifel, warmem Humor, null Schuldgefühlen und direkter Verbindung zur Community <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"Not your church\"</a>.",
+        q1: "Wie unterscheidet sich \"Let’s Talk About the Soul\" von klassischen Bible-Chat-Apps?",
+        a1Html: "\"Let’s Talk About the Soul\" entsteht direkt durch <strong>Constantin Ziegler</strong> (M.A. Theologie, Friedensau · 20+ Jahre Beratung) — mit echtem Raum für Zweifel, warmem Humor, null Schuldgefühlen und direkter Verbindung zur Community <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"What Remains Sacred\"</a>.",
         q2: "Kann ich die App kostenlos nutzen?",
         a2: "Ja! Tagesimpuls, Verse nach Stimmung, Basis-Bibliothek, Bibel-Quiz, 60-Sekunden-Atemübung, privates Tagebuch und 5 Live-KI-Gespräche pro Tag sind dauerhaft kostenlos — ohne Werbung.",
         q3: "Wie funktionieren die 7 Tage gratis und die Kündigung?",
@@ -609,7 +609,7 @@
         q4: "Funktioniert die App auf iPhone, Android und Computer?",
         a4: "Ja — sie läuft sofort im Browser auf jedem Gerät und lässt sich als Web-App (PWA) direkt auf dem Startbildschirm installieren — auf Deutsch, Englisch und Rumänisch.",
         q5: "Ersetzt die App eine Psychotherapie oder ärztliche Hilfe?",
-        a5: "Nein. \"Not your bible chat\" bietet spirituelle Reflexion, biblischen Kontext und tägliche Orientierung — keine medizinische Diagnose oder Psychotherapie. In akuten Krisen wende dich bitte sofort an die TelefonSeelsorge (0800 111 0 111), 112 (EU) oder 988 (USA/Kanada)."
+        a5: "Nein. \"Let’s Talk About the Soul\" bietet spirituelle Reflexion, biblischen Kontext und tägliche Orientierung — keine medizinische Diagnose oder Psychotherapie. In akuten Krisen wende dich bitte sofort an die TelefonSeelsorge (0800 111 0 111), 112 (EU) oder 988 (USA/Kanada)."
       },
       newsPh: "deine.email@beispiel.de",
       newsBtnIcon: "✉ Abonnieren",
@@ -642,7 +642,7 @@
         swEyebrow: "AUF VERTRAUEN GEBAUT · KEINE BINDUNG",
         thFeat: "Funktion",
         thOther: "Bible Chat / Hallow (~12,99 €/Mo.)",
-        thUs: "\"Not your bible chat\"",
+        thUs: "\"Let’s Talk About the Soul\"",
         r1k: "Preis",
         r1o: "~12,99 €/Mo. (40–130 €/Jahr)",
         r1u: "✓ Täglich kostenlos · Premium bis 100/Tag · Jederzeit kündbar",
@@ -670,10 +670,10 @@
           "✦ 24/7 ohne Predigt",
           "✦ Null Schuldgefühle",
           "✦ 3 Minuten Ruhe täglich",
-          "✦ \"Not your bible chat\"",
+          "✦ \"Let’s Talk About the Soul\"",
           "✦ DE · EN · RO",
           "✦ Von Constantin Ziegler (20+ Jahre)",
-          "✦ \"Not your church\""
+          "✦ \"What Remains Sacred\""
         ],
         hubMoods: {
           anxious: "Atme 4s ein · 6s aus. „Sorgt nicht für morgen.“ (Matthäus 6,34) — heute zählt nur der eine Schritt heute.",
