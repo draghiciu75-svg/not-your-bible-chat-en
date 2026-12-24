@@ -425,7 +425,7 @@ function mount() {
           <p id="personalStatus" class="muted" role="status" aria-live="polite" style="min-height:22px;margin-top:10px;"></p>
         </form>
       </div>
-      <div id="legacyAiChat" hidden aria-hidden="true">
+      <div id="legacyAiChat" hidden aria-hidden="true" style="display:none!important">
         <header class="chat-head">
           <img class="avatar" src="img/ziegler.jpg" alt="" width="44" height="44">
           <div class="who"><b id="chName"></b><span id="chStatus"></span></div>
@@ -455,7 +455,7 @@ function mount() {
     const name = $("#personalName").value.trim();
     const email = $("#personalEmail").value.trim();
     const message = $("#personalMessage").value.trim();
-    if (!name || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !message) {
+    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message) {
       status.textContent = t().contactInvalid; return;
     }
     if (!$("#personalConsent").checked) {
