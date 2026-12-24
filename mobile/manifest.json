@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Not your bible chat",
-  "short_name": "Not Your Bible",
-  "description": "A warm, witty AI Bible companion for doubters, seekers and people hurt by church.",
+  "name": "Let's Talk About the Soul",
+  "short_name": "Let's Talk",
+  "description": "A welcoming AI conversation space for life, meaning and the human experience.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
