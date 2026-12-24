@@ -1,6 +1,6 @@
 # Not Your Bible Chat — English Edition
 
-English-only Bible AI companion, daily reflection studio, and mobile app (Web / PWA + Capacitor Android & iOS), built by Constantin Daniel Ziegler (M.A. Theology · 20+ years counseling) as the companion app to [What Remains Sacred](https://draghiciu75-svg.github.io/not-your-church/).
+English-only Bible AI companion, daily reflection studio, and mobile app (Web / PWA + Capacitor Android & iOS), built by Constantin Daniel Ziegler (M.A. Theology · 20+ years counseling) as the companion app to [Not Your Church (EN)](https://draghiciu75-svg.github.io/not-your-church-en/).
 
 - **Live Website (GitHub Pages):** https://draghiciu75-svg.github.io/not-your-bible-chat-en/
 - **Web App:** https://draghiciu75-svg.github.io/not-your-bible-chat-en/?app=1
@@ -77,7 +77,7 @@ npm run check:launch:strict   # Strict pre-launch gate (fails on any [TODO_LAUNC
 npm run dev:mock              # Local mock server (http://localhost:8899)
 ```
 
-## Deep-Links from What Remains Sacred
+## Deep-Links from Not Your Church (EN)
 Link directly into a topic conversation in English:
 `https://draghiciu75-svg.github.io/not-your-bible-chat-en/?topic=hurt&lang=en`
 - Supported topics: `doubt`, `hurt`, `hell`, `psalm`, `pray`
