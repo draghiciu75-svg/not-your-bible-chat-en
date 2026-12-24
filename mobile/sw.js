@@ -1,6 +1,6 @@
 // Offline shell for the web/PWA build (the store apps bundle these files already).
 // Caches static shell & versioned (?v=...) assets; never caches /api or sensitive query strings.
-const V = "lts-m-en-v1-20261224";
+const V = "lts-m-en-v2-20261224";
 const SHELL = [
   "./",
   "index.html",
