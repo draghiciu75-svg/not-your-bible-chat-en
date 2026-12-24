@@ -1,15 +1,15 @@
 # Let's Talk About the Soul — English Edition
 
-English-language community conversation space and mobile app (Web / PWA + Capacitor Android & iOS), built by Constantin Daniel Ziegler (M.A. Theology · 20+ years counseling) as the companion app to [What Remains Sacred (EN)](https://draghiciu75-svg.github.io/not-your-church-en/).
+English-language community conversation space and mobile app (Web / PWA + Capacitor Android & iOS), built by Constantin Daniel Ziegler (M.A. Theology · 20+ years counseling) as the companion app to [What Remains Sacred (EN)](https://draghiciu75-svg.github.io/not-your-church/).
 
-- **Live Website (GitHub Pages):** https://draghiciu75-svg.github.io/lets-talk-about-the-soul-en/
-- **Web App:** https://draghiciu75-svg.github.io/lets-talk-about-the-soul-en/?app=1
-- **Admin Studio (Live GitHub CMS):** https://draghiciu75-svg.github.io/lets-talk-about-the-soul-en/?app=1&tab=admin
-- **Mobile Package ID:** `app.notyourchurch.conversationchat.en`
+- **Live Website (GitHub Pages):** https://draghiciu75-svg.github.io/not-your-bible-chat-en/
+- **Web App:** https://draghiciu75-svg.github.io/not-your-bible-chat-en/?app=1
+- **Admin Studio (Live GitHub CMS):** https://draghiciu75-svg.github.io/not-your-bible-chat-en/?app=1&tab=admin
+- **Mobile Package ID:** `app.notyourchurch.biblechat.en`
 
 ## How It Works
-- **Free tier:** 5 live AI messages per day (configurable via `FREE_DAILY`), daily reflections, mood verses, conversation prompts and personal journal, and private local journal — zero ads.
-- **Premium tier:** Weekly / Monthly / Annual Stripe subscription ($5 / $20 / $200 USD or EUR), up to 100 AI messages/day, plus cross-device Cloud Sync (last 40 chat messages, up to 200 journal entries, study plans, and reading streak) with GDPR self-service deletion.
+- **Free tier:** 5 live AI messages per day (configurable via `FREE_DAILY`), daily reflections, mood check-ins, conversation prompts, and private local journal — zero ads.
+- **Premium tier:** Weekly / Monthly / Annual Stripe subscription ($5 / $20 / $200 USD or EUR), up to 100 AI messages/day, plus cross-device Cloud Sync (last 40 chat messages, up to 200 journal entries, personal progress and reading streak) with GDPR self-service deletion.
 - **Passwordless access:** each device receives a signed anonymous token (`x-nybc-token`). Premium access restores across devices via single-use **email magic link** (15 min TTL, sent only to active subscribers) or backup **restore code** (`NYBC-XXXX-XXXX-XXXX`, tied to subscription period, max 5 devices).
 - **Crisis safety:** explicit first-person self-harm / suicide phrasing is intercepted locally and on the server with immediate crisis resources (988 US/CA, 112 EU, findahelpline.com) — zero AI call, zero quota consumed — while general informational questions receive normal, compassionate answers.
 - **Cost controls:** per-device daily cap + hashed IP cap + per-device concurrency lock on the unified Netlify backend, tiered `max_tokens` (650 free / 1400 Premium). Always set a monthly spending cap in the Anthropic Console as well.
@@ -79,7 +79,7 @@ npm run dev:mock              # Local mock server (http://localhost:8899)
 
 ## Deep-Links from What Remains Sacred (EN)
 Link directly into a topic conversation in English:
-`https://draghiciu75-svg.github.io/lets-talk-about-the-soul-en/?topic=hurt&lang=en`
+`https://draghiciu75-svg.github.io/not-your-bible-chat-en/?topic=hurt&lang=en`
 - Supported topics: `doubt`, `hurt`, `hell`, `psalm`, `pray`
 
 ## License
