@@ -897,45 +897,33 @@
   function renderMoods() {
     const pillsEl = byId("moodPills");
     const resEl = byId("moodResult");
-    if (!pillsEl) return;
+    if (!pillsEl || !resEl) return;
     pillsEl.innerHTML = "";
-
     MOODS.forEach((m) => {
-      const loc = m[lang] || m.ro;
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "mood-pill" + (activeMoodId === m.id ? " active" : "");
-      b.textContent = `${m.emoji} ${loc.label}`;
-      b.addEventListener("click", () => {
-        activeMoodId = m.id;
-        renderMoods();
-      });
-      pillsEl.appendChild(b);
+      const loc = m[lang] || m.en || m.ro;
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mood-pill" + (activeMoodId === m.id ? " active" : "");
+      btn.textContent = `${m.emoji} ${loc.label}`;
+      btn.addEventListener("click", () => { activeMoodId = m.id; renderMoods(); });
+      pillsEl.appendChild(btn);
     });
-
     const chosen = MOODS.find((m) => m.id === activeMoodId);
-    if (!chosen) {
-      resEl.style.display = "none";
-      return;
-    }
-    const loc = chosen[lang] || chosen.ro;
+    if (!chosen) { resEl.style.display = "none"; return; }
+    const loc = chosen[lang] || chosen.en || chosen.ro;
     resEl.style.display = "block";
-    resEl.innerHTML = `
-      <span class="eyebrow">${chosen.emoji} ${esc(loc.ref)}</span>
-      <p style="font-family:var(--font-serif);font-style:italic;font-size:1.05rem;margin:10px 0 8px;">${esc(loc.verse)}</p>
-      <p style="font-size:0.9rem;color:var(--ink-soft);margin-bottom:12px;">${esc(loc.note)}</p>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-gold btn-sm" id="btnMoodChat">${esc(UI[lang].discussBtn)}</button>
-        <button type="button" class="btn btn-outline btn-sm" id="btnMoodPng">${esc(UI[lang].cardPngBtn)}</button>
-      </div>
-    `;
-    resEl.querySelector("#btnMoodChat").addEventListener("click", () => {
+    resEl.textContent = "";
+    const note = document.createElement("p");
+    note.textContent = `It’s okay to feel ${String(loc.label || "this way").toLowerCase()}. What would help you most right now?`;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "btn btn-gold btn-sm";
+    btn.textContent = "Talk about it →";
+    btn.addEventListener("click", () => {
       switchTab("chat");
-      sendQuestion(loc.prompt);
+      sendQuestion(`I’m feeling ${String(loc.label || "this way").toLowerCase()} today. Can we talk it through?`);
     });
-    resEl.querySelector("#btnMoodPng").addEventListener("click", () => {
-      downloadStoryCardPng(loc.ref, loc.label, loc.verse, loc.note);
-    });
+    resEl.append(note, btn);
   }
 
   function renderVerses() {
