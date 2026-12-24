@@ -1233,7 +1233,7 @@ test("Cloud Sync edge cases: mesaje identice (<2s cu ID diferit), istoric legacy
 test("Confidențialitate unificată & securitate: zero Vercel/Gemini în privacy.html, distincție Free/Premium, DELETE cloud & zero logging conținut", async () => {
   const fs = await import("node:fs");
 
-  // 1. All 3 privacy policies match real architecture (no Vercel, no TODO_LAUNCH, Art. 9 + ANSPDPC + Formspree + planned backend)
+  // 1. All 3 privacy policies match real architecture (no Vercel, no TODO_LAUNCH, Art. 9 + ANSPDCP + Formspree + planned backend)
   for (const rel of ["../public/privacy.html", "../www/privacy.html", "../mobile/privacy.html"]) {
     const html = fs.readFileSync(new URL(rel, import.meta.url), "utf8");
     assert.doesNotMatch(html, /vercel\.app/i, `${rel} nu mai trebuie să menționeze Vercel`);
