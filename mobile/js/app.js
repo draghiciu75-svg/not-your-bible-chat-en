@@ -3,6 +3,7 @@
 "use strict";
 
 const API = String(window.NYBC_API || "https://not-your-bible-chat.netlify.app").replace(/\/+$/, "");
+// Legacy server route /api/chat is retained for compatibility but this app never calls it; messages go to Constantin through Formspree.
 const SITE = "https://draghiciu75-svg.github.io/not-your-bible-chat-en";
 const FREE_DAILY = 5;
 const VERSION = "2.0.0";
