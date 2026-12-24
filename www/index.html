@@ -1276,8 +1276,8 @@
             </div>
 
             <div class="card">
-              <h3 id="localSetTitle" style="font-size:1.1rem;margin-bottom:8px;">⚙️ Local Chat &amp; AI Settings</h3>
-              <div class="field">
+              <h3 id="localSetTitle" style="font-size:1.1rem;margin-bottom:8px;">⚙️ Local preferences</h3>
+              <div class="field" id="legacyAiModeField" hidden>
                 <label for="aiModeSelect" id="lblAiMode">Response engine mode</label>
                 <select id="aiModeSelect">
                   <option value="hybrid" id="aiOptHybrid">Hybrid (Constantin's Content + Live AI)</option>
@@ -1285,7 +1285,7 @@
                   <option value="offline" id="aiOptOffline">100% Offline Instant</option>
                 </select>
               </div>
-              <div class="field">
+              <div class="field" id="legacyGeminiField" hidden>
                 <label for="geminiKeyInput" id="lblGeminiKey">Personal Gemini API key (optional, stored locally)</label>
                 <input type="password" id="geminiKeyInput" placeholder="AIza... (leave blank for /api/chat)" />
               </div>
