@@ -149,7 +149,7 @@
         q1: "Cum diferă \"Let’s Talk About the Soul\" de aplicațiile clasice de Bible Chat?",
         a1Html: "\"Let’s Talk About the Soul\" este creat direct de <strong>Constantin Ziegler</strong> (M.A. Teologie, Friedensau · 20+ ani de consiliere), cu loc real pentru îndoială, umor sănătos, zero vinovăție și legătură autentică cu comunitatea umană <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"What Remains Sacred\"</a>.",
         q2: "Pot folosi aplicația gratuit?",
-        a2: "Da! Reflecția zilei, versetele pe stări, biblioteca de bază, quiz-ul biblic, exercițiul de respirație 60s, jurnalul privat și 5 conversații AI live în fiecare zi sunt gratuite mereu, fără reclame.",
+        a2: "Da. Poți trimite un mesaj privat direct lui Constantin. El citește și răspunde personal prin e-mail.",
         q3: "Cum funcționează perioada de probă de 7 zile și anularea?",
         a3: "La planurile Lunar și Anual poți testa totul gratuit 7 zile. Poți anula oricând cu 1 singur clic, fără contracte ascunse. Iar dacă treci printr-o perioadă financiară grea, poți cere oricând un cod gratuit de bursă.",
         q4: "Funcționează pe iPhone, Android și calculator?",
@@ -260,9 +260,9 @@
         rightQuoteHtml: "“<strong>Doubt isn’t a defect.</strong> It’s proof that your mind is still awake. Ask any hard question here — zero sermons.”"
       },
       hub: {
-        l1t: "Daily Reflection & Verse",
+        l1t: "Personal Message to Constantin",
         l1s: "Text, Audio, and shareable Story PNG card",
-        l2t: "24/7 Taboo-Free Bible Chat",
+        l2t: "Private Conversation",
         l2s: "Honest answers to any real-life question",
         l3t: "60-Second Guided Breath",
         l3s: "Fast grounding calm in anxious moments",
@@ -349,7 +349,7 @@
         b5Tag: "Boundaries & Forgiveness", b5Title: "Mature forgiveness, zero guilt",
         b5l1: "Forgiveness vs. reconciliation", b5l2: "Letting go of bitterness", b5l3: "Life Lessons & Counseling",
         b6Tag: "Daily Rhythm", b6Title: "3 minutes of clarity a day",
-        b6l1: "Daily Reflection & Verse", b6l2: "3-day guided plans", b6l3: "Bible Quiz & Story PNG Card"
+        b6l1: "Personal Message to Constantin", b6l2: "3-day guided plans", b6l3: "Bible Quiz & Story PNG Card"
       },
       pricing: {
         laurel: "7-day free trial · Cancel in 1 click",
@@ -376,7 +376,7 @@
         q1: "How is \"Let’s Talk About the Soul\" different from other Bible apps?",
         a1Html: "\"Let’s Talk About the Soul\" is crafted directly by <strong>Constantin Ziegler</strong> (M.A. Theology, Friedensau · 20+ years counseling), with real room for doubt, warm humor, zero guilt, and genuine connection to the human community <a href=\"https://draghiciu75-svg.github.io/not-your-church/\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"text-decoration:underline;\">\"What Remains Sacred\"</a>.",
         q2: "Can I use the app for free?",
-        a2: "Yes! Daily reflection, emotion-based verses, core library, Bible quiz, 60-second breath exercise, private journal, and 5 live AI chats every day are always free — with zero ads.",
+        a2: "Yes. You can send a private message directly to Constantin. He reads and replies personally by email.",
         q3: "How do the 7-day free trial and cancellation work?",
         a3: "On the Annual plan ($50/year) you can try everything free for 7 days and cancel anytime with 1 click, with zero hidden contracts. If you’re going through a tough financial season, you can always request a free scholarship code.",
         q4: "Does it work on iPhone, Android, and desktop?",
