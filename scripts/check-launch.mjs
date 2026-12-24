@@ -56,7 +56,7 @@ const mobPricesBlock = (mobI18n.match(/window\.PRICES = \{[\s\S]*?\n\};/) || [""
 const priceChecks = [
   ["public/app.js ($50/year annual only)", /en:\s*"\$50"/.test(pubPricesBlock) && !/weekly:/.test(pubPricesBlock) && !/monthly:/.test(pubPricesBlock)],
   ["mobile/js/i18n.js ($50/year annual only)", /annual:\s*"\$50"/.test(mobPricesBlock) && !/weekly:/.test(mobPricesBlock) && !/monthly:/.test(mobPricesBlock)],
-  ["www/offers.html (7-day trial · $50/yr, no weekly/monthly)", /\$50/.test(wwwOffers) && /7-day free trial/i.test(wwwOffers) && !/id="pWeekly"/.test(wwwOffers) && !/id="pMonthly"/.test(wwwOffers)],
+  ["www/offers.html (free edition, no prices)", !/\$50|7-day free trial/i.test(wwwOffers)],
   ["www/app.js -> Netlify signed-token API", /not-your-bible-chat\.netlify\.app/.test(wwwApp) && /x-nybc-token/.test(wwwApp) && !/not-your-bible-chat\.vercel\.app/.test(wwwApp)],
   ["www/offers.html -> Netlify signed-token API", /not-your-bible-chat\.netlify\.app/.test(wwwOffers) && /x-nybc-token/.test(wwwOffers) && !/not-your-bible-chat\.vercel\.app/.test(wwwOffers)],
   ["mobile/js/app.js -> Netlify signed-token API", /not-your-bible-chat\.netlify\.app/.test(mobApp) && /x-nybc-token/.test(mobApp) && !/not-your-bible-chat\.vercel\.app/.test(mobApp)],

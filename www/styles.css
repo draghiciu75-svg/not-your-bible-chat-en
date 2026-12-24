@@ -2093,3 +2093,6 @@ html.dark .chat-composer:focus-within .chat-input { border-color: var(--gold); b
     min-height: 42px;
   }
 }
+
+/* Free edition: no plans, prices or access codes */
+#sideSupporterBox,#supporterCurrencyBar,#supporterPricingGrid,#supporterSwitchCard,#redeemCard{display:none!important}

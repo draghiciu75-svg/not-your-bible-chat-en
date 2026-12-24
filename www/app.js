@@ -139,7 +139,7 @@
   const FREE_DAILY_AI_LIMIT = 5;
 
   const CURRENCIES = {
-    USD: { label: "$50 / yr", short: "Pro", free: "$0" }
+    USD: { label: "Free", short: "Free", free: "Free" }
   };
 
   const store = {
@@ -1243,7 +1243,7 @@
         en: {
           nav: "Community",
           mobNav: "About",
-          brandSub: "20+ yrs Counseling · RO · EN · DE",
+          brandSub: "by What Remains Sacred",
           title: "\"Let’s Talk About the Soul\" — About & Settings",
           sub: "Built out of passion, not for profit — 20+ years of hands-on counseling & honest theology.",
           mTitle: "Built out of passion & 20+ years of human counseling",

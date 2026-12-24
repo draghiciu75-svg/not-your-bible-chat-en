@@ -6,7 +6,7 @@
 
   const TIERS = {
     USD: {
-      annual: { price: "$50", period: "/ yr", note: "Private messages · personal email replies" }
+      annual: { price: "", period: "", note: "Private messages · personal email replies" }
     }
   };
 
@@ -541,7 +541,7 @@
         "Privat, fără vinovăție · Web, iOS & Android"
       ],
       deviceStatus: "Online 24/7 · Live Demo",
-      tonePlayful: "😏 Ironie",
+      tonePlayful: "😏 Irony",
       toneGentle: "🤍 Blând",
       devicePromptsLbl: "Testează o întrebare reală chiar aici:",
       deviceOpenBtn: "Continuă această conversație în App →",
@@ -694,7 +694,7 @@
         { id: "peace", label: "Daily Peace" }
       ],
       videoTag: "Why this app exists",
-      freeStripTitle: "🎁 Free Plan — $0 Forever",
+      freeStripTitle: "🎁 Free",
       freeStripDesc: "Includes private messages to Constantin, editorial reflections, and a private offline journal. Zero ads.",
       freeStripBtn: "Start Free →",
       pricingSafety: "Personal messages are not an emergency service or a substitute for professional care. In an emergency, call 112.",
@@ -727,7 +727,7 @@
         "Privat & schuldfrei · Web, iOS & Android"
       ],
       deviceStatus: "Online 24/7 · Live-Demo",
-      tonePlayful: "😏 Ironie",
+      tonePlayful: "😏 Irony",
       toneGentle: "🤍 Sanft",
       devicePromptsLbl: "Tippe hier auf eine echte Frage:",
       deviceOpenBtn: "Dieses Gespräch in der App fortsetzen →",
@@ -1040,8 +1040,8 @@
       const pfx = ldLang === "ro" ? "Începe cu" : ldLang === "de" ? "Starten mit" : "Start with";
       $("btnSubscribeNow").textContent = `${pfx} ${plan.price} ${plan.period} →`;
     }
-    if ($("sidePriceBadge")) $("sidePriceBadge").textContent = ldLang === "ro" ? "7 zile gratuit" : ldLang === "de" ? "7 Tage gratis" : "7-day free trial";
-    if ($("mobNavSupporter")) $("mobNavSupporter").textContent = "Pro";
+    if ($("sidePriceBadge")) $("sidePriceBadge").textContent = ldLang === "ro" ? "Gratuit" : ldLang === "de" ? "Kostenlos" : "Free";
+    if ($("mobNavSupporter")) $("mobNavSupporter").textContent = "About";
     document.querySelectorAll(".cycle-btn").forEach((b) => b.classList.toggle("active", b.dataset.cycle === activeCycle));
   }
 

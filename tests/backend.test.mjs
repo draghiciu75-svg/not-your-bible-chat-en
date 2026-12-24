@@ -624,17 +624,16 @@ test("Not your church integration: deep-links (church_hurt/hell_fear/prayer_mute
   }
 });
 
-test("www/offers.html: pagină Android & iOS + plan unic anual ($50/an · 7 zile gratuit) linkuită din www/index.html", async () => {
+test("www/offers.html: pagină Android & iOS + ediție gratuită (fără prețuri), linkuită din www/index.html", async () => {
   const fs = await import("node:fs");
   const offers = fs.readFileSync(new URL("../www/offers.html", import.meta.url), "utf8");
   const idx = fs.readFileSync(new URL("../www/index.html", import.meta.url), "utf8");
   assert.match(idx, /offers\.html/);
   assert.doesNotMatch(idx, /1\/săpt · 5\/lună · 50\/an/);
-  for (const id of ["ios", "android", "plans", "compare", "faq"]) {
+  for (const id of ["ios", "android", "faq"]) {
     assert.match(offers, new RegExp(`id="${id}"`), `Lipsește #${id} în www/offers.html`);
   }
-  assert.match(offers, /\$50/);
-  assert.match(offers, /7-day free trial/i);
+  assert.doesNotMatch(offers, /\$50|7-day free trial/i);
   assert.doesNotMatch(offers, /id="pWeekly"/);
   assert.doesNotMatch(offers, /id="pMonthly"/);
   assert.doesNotMatch(offers, /\$200/);
