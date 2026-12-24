@@ -12,178 +12,34 @@
 
   const LENS_DATA = {
     anxious: {
-      ro: {
-        tab: "Anxietate",
-        verse: "„Veniți la Mine, toți cei trudiți și împovărați, și Eu vă voi da odihnă.” — Matei 11:28",
-        pills: [
-          "Ce spune Biblia despre anxietate la 2 noaptea?",
-          "Cum mă liniștesc fără clișeul «nu te îngrijora»?",
-          "Vreau un exercițiu scurt de 60 secunde și un verset."
-        ]
-      },
-      en: {
-        tab: "Anxiety",
-        verse: "“Come to me, all you who are weary and burdened, and I will give you rest.” — Matthew 11:28",
-        pills: [
-          "What does the Bible say about 2 a.m. anxiety?",
-          "How do I find peace without cheap religious clichés?",
-          "Give me a 60-second grounding breath and one verse."
-        ]
-      },
-      de: {
-        tab: "Angst & Ruhe",
-        verse: "„Kommt her zu mir, alle, die ihr mühselig und beladen seid.“ — Matthäus 11,28",
-        pills: [
-          "Was sagt die Bibel bei Unruhe um 2 Uhr nachts?",
-          "Wie finde ich Frieden ohne fromme Floskeln?",
-          "Gib mir eine 60-Sekunden-Atempause und einen Vers."
-        ]
-      }
+      ro: { tab: "Viața de zi cu zi", verse: "Ce lucru merită astăzi puțin mai multă atenție?", pills: ["Ce mă preocupă cu adevărat în ultima vreme?", "Cum fac loc pentru liniște într-o zi aglomerată?", "Ce perspectivă nouă m-ar putea ajuta?"] },
+      en: { tab: "Everyday life", verse: "What deserves a little more of your attention today?", pills: ["What has really been on my mind lately?", "How do I make room for calm on a busy day?", "What new perspective might help me?"] },
+      de: { tab: "Alltag", verse: "Was verdient heute etwas mehr Aufmerksamkeit?", pills: ["Was beschäftigt mich in letzter Zeit wirklich?", "Wie finde ich Ruhe an einem vollen Tag?", "Welche neue Perspektive könnte mir helfen?"] }
     },
     church_hurt: {
-      ro: {
-        tab: "Church-Hurt",
-        verse: "„Domnul este aproape de cei cu inima zdrobită.” — Psalmul 34:18",
-        pills: [
-          "M-a rănit biserica — e un păcat dacă iau o pauză?",
-          "Cum separ credința sinceră de abuzul de autoritate?",
-          "Pot să-L iubesc pe Isus fără să suport spectacolul?"
-        ]
-      },
-      en: {
-        tab: "Church-Hurt",
-        verse: "“The Lord is close to the brokenhearted.” — Psalm 34:18",
-        pills: [
-          "I was hurt by church — is it wrong to step away?",
-          "How do I separate real faith from religious control?",
-          "Can I love Jesus and still be tired of the institution?"
-        ]
-      },
-      de: {
-        tab: "Kirchenverletzung",
-        verse: "„Der Herr ist nahe denen, die zerbrochenen Herzens sind.“ — Psalm 34,19",
-        pills: [
-          "Die Kirche hat mich verletzt — darf ich Abstand nehmen?",
-          "Wie trenne ich echten Glauben von religiösem Druck?",
-          "Kann man Jesus lieben und von der Institution erschöpft sein?"
-        ]
-      }
+      ro: { tab: "Relații & limite", verse: "Apropierea sănătoasă lasă loc și pentru limite.", pills: ["Cum stabilesc limite fără să rănesc inutil?", "Cum repar o relație după o neînțelegere?", "Cum ascult pe cineva cu care nu sunt de acord?"] },
+      en: { tab: "Relationships & boundaries", verse: "Healthy closeness leaves room for boundaries.", pills: ["How do I set boundaries without causing unnecessary harm?", "How can I repair a relationship after a misunderstanding?", "How do I listen to someone I disagree with?"] },
+      de: { tab: "Beziehungen & Grenzen", verse: "Gesunde Nähe lässt auch Raum für Grenzen.", pills: ["Wie setze ich Grenzen, ohne unnötig zu verletzen?", "Wie kann ich eine Beziehung nach einem Missverständnis reparieren?", "Wie höre ich jemandem zu, dem ich widerspreche?"] }
     },
     doubt: {
-      ro: {
-        tab: "Îndoială",
-        verse: "„Cred, Doamne! Ajută necredinței mele!” — Marcu 9:24",
-        pills: [
-          "De ce pare uneori că Dumnezeu tace?",
-          "Este îndoiala un păcat sau semn de onestitate?",
-          "Cum rămân un om bun dacă nu am toate răspunsurile?"
-        ]
-      },
-      en: {
-        tab: "Doubt",
-        verse: "“I do believe; help me overcome my unbelief!” — Mark 9:24",
-        pills: [
-          "Why does Heaven sometimes feel on Do Not Disturb?",
-          "Is doubt a sin or proof that my mind is awake?",
-          "How do I live honestly without pretending certainty?"
-        ]
-      },
-      de: {
-        tab: "Zweifel",
-        verse: "„Ich glaube; hilf meinem Unglauben!“ — Markus 9,24",
-        pills: [
-          "Warum steht der Himmel manchmal auf «Nicht stören»?",
-          "Ist Zweifel Sünde oder ein Zeichen von Ehrlichkeit?",
-          "Wie lebe ich ehrlich, ohne Gewissheit vorzuspielen?"
-        ]
-      }
+      ro: { tab: "Sens & curiozitate", verse: "Nu toate întrebările au nevoie de un răspuns imediat.", pills: ["Ce face ca o viață să aibă sens?", "Cum rămân curios fără să am toate răspunsurile?", "Putem fi în dezacord și totuși să ne înțelegem?"] },
+      en: { tab: "Meaning & curiosity", verse: "Not every question needs an immediate answer.", pills: ["What makes a life meaningful?", "How can I stay curious without having every answer?", "Can we disagree and still understand each other?"] },
+      de: { tab: "Sinn & Neugier", verse: "Nicht jede Frage braucht sofort eine Antwort.", pills: ["Was macht ein Leben sinnvoll?", "Wie bleibe ich neugierig, ohne alle Antworten zu haben?", "Können wir uneinig sein und uns trotzdem verstehen?"] }
     },
     grief: {
-      ro: {
-        tab: "Doliu",
-        verse: "„Isus plângea.” — Ioan 11:35",
-        pills: [
-          "Trec prin doliu și frazele de consolare mă dor.",
-          "De ce nu pot să mă rog când pierd pe cineva drag?",
-          "Ce versete chiar alină fără să minimalizeze durerea?"
-        ]
-      },
-      en: {
-        tab: "Grief",
-        verse: "“Jesus wept.” — John 11:35",
-        pills: [
-          "I'm grieving and religious clichés make it worse.",
-          "Why can't I find words to pray after a loss?",
-          "Which verses comfort without minimizing real pain?"
-        ]
-      },
-      de: {
-        tab: "Trauer",
-        verse: "„Und Jesus weinte.“ — Johannes 11,35",
-        pills: [
-          "Ich trauere und fromme Floskeln schmerzen nur noch mehr.",
-          "Warum fehlen mir nach einem Verlust die Worte zum Beten?",
-          "Welche Verse trösten, ohne den Schmerz kleinzureden?"
-        ]
-      }
+      ro: { tab: "Schimbare & pierdere", verse: "Uneori, prezența contează mai mult decât cuvintele.", pills: ["Cum vorbesc cu cineva care trece printr-o pierdere?", "Ce fac când viața se schimbă prea repede?", "Cum găsesc cuvinte când nu știu ce să spun?"] },
+      en: { tab: "Change & loss", verse: "Sometimes presence matters more than words.", pills: ["How can I talk with someone going through a loss?", "What can I do when life changes too quickly?", "How do I find words when I don't know what to say?"] },
+      de: { tab: "Wandel & Verlust", verse: "Manchmal zählt Dasein mehr als Worte.", pills: ["Wie spreche ich mit jemandem, der einen Verlust erlebt?", "Was hilft, wenn sich das Leben zu schnell verändert?", "Wie finde ich Worte, wenn ich nicht weiß, was ich sagen soll?"] }
     },
     forgiveness: {
-      ro: {
-        tab: "Iertare",
-        verse: "„Păzește-ți inima mai mult decât orice.” — Proverbe 4:23",
-        pills: [
-          "Dacă iert pe cineva, trebuie să-l primesc înapoi?",
-          "Care e diferența dintre iertare și limite sănătoase?",
-          "Cum las jos amărăciunea fără să neg ce s-a întâmplat?"
-        ]
-      },
-      en: {
-        tab: "Forgiveness",
-        verse: "“Above all else, guard your heart.” — Proverbs 4:23",
-        pills: [
-          "If I forgive someone, do I have to let them back in?",
-          "What's the difference between forgiveness and boundaries?",
-          "How do I let go of bitterness without denying the harm?"
-        ]
-      },
-      de: {
-        tab: "Vergebung",
-        verse: "„Behüte dein Herz mit allem Fleiß.“ — Sprüche 4,23",
-        pills: [
-          "Muss ich jemanden wieder in mein Leben lassen, wenn ich vergebe?",
-          "Was unterscheidet echte Vergebung von gesunden Grenzen?",
-          "Wie lasse ich Bitterkeit los, ohne das Unrecht zu leugnen?"
-        ]
-      }
+      ro: { tab: "Iertare & responsabilitate", verse: "Înțelegerea nu înseamnă să renunți la propriile limite.", pills: ["Pot ierta și totuși să spun nu?", "Cum îmi asum o greșeală fără să mă definesc prin ea?", "Cum reconstruim încrederea după ce a fost pierdută?"] },
+      en: { tab: "Forgiveness & responsibility", verse: "Understanding does not mean giving up your boundaries.", pills: ["Can I forgive and still say no?", "How do I own a mistake without defining myself by it?", "How can trust be rebuilt after it has been lost?"] },
+      de: { tab: "Vergebung & Verantwortung", verse: "Verständnis bedeutet nicht, eigene Grenzen aufzugeben.", pills: ["Kann ich vergeben und trotzdem Nein sagen?", "Wie stehe ich zu einem Fehler, ohne mich darüber zu definieren?", "Wie lässt sich verlorenes Vertrauen wieder aufbauen?"] }
     },
     purpose: {
-      ro: {
-        tab: "Sens & Muncă",
-        verse: "„Adu-ți aminte de ziua de odihnă.” — Exodul 20:8",
-        pills: [
-          "Sunt în burnout — ce spune Biblia despre odihnă?",
-          "Cum iau o decizie grea fără frică de greșeală?",
-          "Cum îmi păstrez umorul într-o lume epuizată?"
-        ]
-      },
-      en: {
-        tab: "Purpose & Rest",
-        verse: "“Remember the Sabbath day.” — Exodus 20:8",
-        pills: [
-          "I'm burned out — what does Scripture say about real rest?",
-          "How do I make a hard life decision without guilt?",
-          "How do I keep humor and meaning in a noisy world?"
-        ]
-      },
-      de: {
-        tab: "Sinn & Ruhe",
-        verse: "„Gedenke des Sabbattags.“ — 2. Mose 20,8",
-        pills: [
-          "Ich bin im Burnout — was sagt die Bibel über echte Ruhe?",
-          "Wie treffe ich eine schwere Entscheidung ohne Angst?",
-          "Wie bewahre ich Humor und Sinn in einer lauten Welt?"
-        ]
-      }
+      ro: { tab: "Creativitate & sens", verse: "Frumusețea apare adesea acolo unde îi facem loc.", pills: ["Cum păstrez creativitatea într-o viață aglomerată?", "Ce lucru frumos am trecut cu vederea astăzi?", "Cum găsesc un echilibru între muncă și viață?"] },
+      en: { tab: "Creativity & meaning", verse: "Beauty often appears where we make room for it.", pills: ["How do I keep creativity alive in a busy life?", "What beautiful thing might I have overlooked today?", "How do I find a healthier balance between work and life?"] },
+      de: { tab: "Kreativität & Sinn", verse: "Schönheit zeigt sich oft dort, wo wir ihr Raum geben.", pills: ["Wie halte ich Kreativität in einem vollen Alltag lebendig?", "Welche schöne Sache habe ich heute vielleicht übersehen?", "Wie finde ich eine gesündere Balance zwischen Arbeit und Leben?"] }
     }
   };
 
@@ -265,7 +121,7 @@
   }
   const BLOG_HUB = {
     ro: {
-      nav:"Blog", eyebrow:"Blogul „Let’s Talk About the Soul”",
+      nav:"Blog", eyebrow:"Blogul „Let's Talk About the Soul”",
       title:"Noutăți, ghiduri și idei pentru o credință trăită cu onestitate",
       sub:"Din culisele proiectului, explicații despre aplicație și reflecții despre întrebările care ne însoțesc în viața de zi cu zi. Fără predici prefabricate. Cu loc pentru curiozitate.",
       all:"Toate", categories:[{id:"updates",label:"Noutăți"},{id:"guides",label:"Ghiduri de utilizare"},{id:"ideas",label:"Idei & reflecții"},{id:"community",label:"Comunitate"}],
@@ -281,7 +137,7 @@
       ]
     },
     en: {
-      nav:"Blog", eyebrow:"The “Let’s Talk About the Soul” Blog",
+      nav:"Blog", eyebrow:"The “Let's Talk About the Soul” Blog",
       title:"Updates, practical guides, and ideas for an honest spiritual life",
       sub:"Notes from behind the project, app walkthroughs, and reflections on the questions that follow us through everyday life. No ready-made sermons. Room for curiosity.",
       all:"All posts", categories:[{id:"updates",label:"Updates"},{id:"guides",label:"App guides"},{id:"ideas",label:"Ideas & reflections"},{id:"community",label:"Community"}],
@@ -297,7 +153,7 @@
       ]
     },
     de: {
-      nav:"Blog", eyebrow:"Der Blog von „Let’s Talk About the Soul”",
+      nav:"Blog", eyebrow:"Der Blog von „Let's Talk About the Soul”",
       title:"Neuigkeiten, praktische Leitfäden und Gedanken für einen ehrlichen Glauben",
       sub:"Einblicke in das Projekt, Erklärungen zur App und Gedanken zu Fragen, die uns im Alltag begleiten. Keine fertigen Predigten. Raum für Neugier.",
       all:"Alle Beiträge", categories:[{id:"updates",label:"Neuigkeiten"},{id:"guides",label:"App-Leitfäden"},{id:"ideas",label:"Gedanken & Reflexionen"},{id:"community",label:"Community"}],
@@ -393,11 +249,11 @@
       heroCta: "Începe gratuit →",
       heroMicro: "Fără reclame. Fără presiune. Fără vinovăție — doar conversații oneste, accesibile 24/7.",
       missionTitle: "Misiunea noastră — fără spectacol",
-      missionSub: "Am creat \"Let’s Talk About the Soul\" pentru oamenii care încă mai caută sens, pace și adevăr, dar s-au săturat de predici rigide și răspunsuri prefabricate.",
-      missionBridge: "Vezi \"Let’s Talk About the Soul\" în acțiune — începe gratuit →",
+      missionSub: "Am creat \"Let's Talk About the Soul\" pentru oamenii care încă mai caută sens, pace și adevăr, dar s-au săturat de predici rigide și răspunsuri prefabricate.",
+      missionBridge: "Vezi \"Let's Talk About the Soul\" în acțiune — începe gratuit →",
       hubTitle: "Crești în liniște și onestitate cu fiecare atingere",
       hubSub: "Tot ce ai nevoie pentru un ritm zilnic de 3 minute — într-o singură aplicație curată, fără zgomot.",
-      featTitle: "Descoperă funcțiile \"Let’s Talk About the Soul\"",
+      featTitle: "Descoperă funcțiile \"Let's Talk About the Soul\"",
       featSub: "Combinăm simplitatea aplicațiilor moderne de Bible Chat cu vocea onestă și căldura unui teolog real.",
       featBridge: "Primește răspunsuri la cele mai grele întrebări →",
       lessonsTitle: "Explorează lecțiile & ghidurile lui Constantin",
@@ -419,7 +275,7 @@
       finalTitle: "Gata să ai un spațiu sincer de liniște în buzunar?",
       finalSub: "Răspunde la 2 întrebări scurte și primești pe loc planul tău personalizat.",
       finalCta: "Începe gratuit →",
-      faqTitle: "Întrebări frecvente — \"Let’s Talk About the Soul\"",
+      faqTitle: "Întrebări frecvente — \"Let's Talk About the Soul\"",
       newsTitle: "Primește zilnic 1 gând sincer de 2 minute pe email",
       newsSub: "Gratuit, fără spam. Include ghidul nostru de 7 zile pentru liniște fără vinovăție.",
       newsBtn: "Abonează-te",
@@ -447,11 +303,11 @@
       heroCta: "Get started →",
       heroMicro: "No ads. No pressure. No guilt — just honest conversations, available 24/7.",
       missionTitle: "A place for honest conversations",
-      missionSub: "\"Let’s Talk About the Soul\" is a welcoming place to think out loud, ask honest questions, share perspectives, and connect without preaching or judgment.",
+      missionSub: "\"Let's Talk About the Soul\" is a welcoming place to think out loud, ask honest questions, share perspectives, and connect without preaching or judgment.",
       missionBridge: "Join the conversation — start here →",
       hubTitle: "A little more room for meaningful conversation",
       hubSub: "A simple, welcoming space to explore ideas, exchange perspectives, and talk about what matters.",
-      featTitle: "Discover Let’s Talk About the Soul",
+      featTitle: "Discover Let's Talk About the Soul",
       featSub: "Thoughtful AI conversations, personal notes, and a human voice behind the project.",
       featBridge: "Bring your questions to the conversation →",
       lessonsTitle: "Explore ideas and perspectives",
@@ -473,7 +329,7 @@
       finalTitle: "Ready for a more meaningful conversation?",
       finalSub: "Bring your questions, curiosity, and perspective. There is room for all three.",
       finalCta: "Get started →",
-      faqTitle: "Let’s Talk About the Soul — FAQ",
+      faqTitle: "Let's Talk About the Soul — FAQ",
       newsTitle: "Stay connected with the conversation",
       newsSub: "Occasional reflections on life, meaning, culture, and the questions worth sharing.",
       newsBtn: "Subscribe on Substack ↗",
@@ -501,11 +357,11 @@
       heroCta: "Kostenlos starten →",
       heroMicro: "Keine Werbung. Kein Druck. Keine Schuld — nur ehrliche Gespräche rund um die Uhr.",
       missionTitle: "Unsere Mission — ohne Inszenierung",
-      missionSub: "\"Let’s Talk About the Soul\" entstand für nachdenkliche Menschen, die Sinn und Frieden suchen, aber genug von starren Predigten haben.",
-      missionBridge: "\"Let’s Talk About the Soul\" in Aktion sehen — kostenlos starten →",
+      missionSub: "\"Let's Talk About the Soul\" entstand für nachdenkliche Menschen, die Sinn und Frieden suchen, aber genug von starren Predigten haben.",
+      missionBridge: "\"Let's Talk About the Soul\" in Aktion sehen — kostenlos starten →",
       hubTitle: "Wachse in Ruhe und Ehrlichkeit mit jedem Klick",
       hubSub: "Alles für deinen ruhigen 3-Minuten-Tagesrhythmus in einer klaren, werbefreien App.",
-      featTitle: "Entdecke die Top-Funktionen von \"Let’s Talk About the Soul\"",
+      featTitle: "Entdecke die Top-Funktionen von \"Let's Talk About the Soul\"",
       featSub: "Moderne Bible-Chat-Einfachheit verbunden mit der Wärme eines echten Theologen.",
       featBridge: "Erhalte Antworten auf deine tiefsten Fragen →",
       lessonsTitle: "Entdecke Constantins Ratgeber & Impulse",
@@ -527,7 +383,7 @@
       finalTitle: "Bereit für einen ehrlichen Ort der Ruhe in deiner Tasche?",
       finalSub: "Beantworte 2 kurze Fragen und starte sofort deinen persönlichen Plan.",
       finalCta: "Kostenlos starten →",
-      faqTitle: "Let’s Talk About the Soul — FAQ",
+      faqTitle: "Let's Talk About the Soul — FAQ",
       newsTitle: "Erhalte jeden Morgen 1 ehrlichen 2-Minuten-Impuls",
       newsSub: "Kostenlos, kein Spam. Inklusive 7-Tage-Ruhe-Guide.",
       newsBtn: "Abonnieren",
@@ -734,7 +590,7 @@
       ],
       lensEyebrow: "Experiențe pe teme reale",
       lensSub: "Alege o lentilă tematică, descoperă versetul ancoră și intră cu 1 clic în conversație direct pe întrebarea ta.",
-      lensBadge: "\"Let’s Talk About the Soul\" · Lentilă activă",
+      lensBadge: "\"Let's Talk About the Soul\" · Lentilă activă",
       libEyebrow: "Biblioteca editorială",
       libReadTime: "4 min citire",
       libReadLink: "Citește →",
@@ -827,7 +683,7 @@
       ],
       lensEyebrow: "Interactive topic lenses",
       lensSub: "Choose a lens, read the anchor verse, and jump straight into an honest chat on your exact question.",
-      lensBadge: "\"Let’s Talk About the Soul\" · Active Lens",
+      lensBadge: "\"Let's Talk About the Soul\" · Active Lens",
       libEyebrow: "Editorial Library",
       libReadTime: "4 min read",
       libReadLink: "Read →",
@@ -920,7 +776,7 @@
       ],
       lensEyebrow: "Interaktive Themen-Linsen",
       lensSub: "Wähle eine Linse, lies den Ankervers und starte mit 1 Klick direkt in den ehrlichen Chat.",
-      lensBadge: "\"Let’s Talk About the Soul\" · Aktive Linse",
+      lensBadge: "\"Let's Talk About the Soul\" · Aktive Linse",
       libEyebrow: "Redaktionelle Bibliothek",
       libReadTime: "4 Min. Lesezeit",
       libReadLink: "Lesen →",
@@ -1357,7 +1213,7 @@
     if (!track) return;
     const full = getFullDict();
     const items = (full && full.dynamic && full.dynamic.marqueeItems) || [
-      "✦ 24/7 fără predici", "✦ Zero vinovăție", "✦ \"Let’s Talk About the Soul\"", "✦ \"What Remains Sacred\""
+      "✦ 24/7 fără predici", "✦ Zero vinovăție", "✦ \"Let's Talk About the Soul\"", "✦ \"What Remains Sacred\""
     ];
     const doubled = items.concat(items, items, items);
     track.innerHTML = doubled.map((txt) => `<span class="tbc-marquee-item">${escHtml(txt)}</span>`).join("");
