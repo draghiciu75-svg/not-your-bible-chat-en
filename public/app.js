@@ -1,4 +1,4 @@
-// Not Your Bible Chat — 6-Section Editorial Dashboard (Home, Chat, Explore, Spiritual Plans, Journal, Profile).
+// Let’s Talk About the Soul — 6-Section Editorial Dashboard (Home, Chat, Explore, Spiritual Plans, Journal, Profile).
 // Zero framework; all dynamic text & AI output rendered safely via DOM nodes (zero untrusted innerHTML).
 import { BIBLE_BOOKS } from "./bible-books.js";
 import { BIBLE_TABS, BIBLE_VERSIONS, COMMENTS } from "./bible-data.js";
@@ -57,7 +57,7 @@ const T = {
     certRankLbl: "Honorary title",
     certPng: "Download PNG",
     certShare: "Copy Stories text",
-    certIssuedBy: "Issued by Not Your Bible Chat · Not Your Church",
+    certIssuedBy: "Issued by Let’s Talk About the Soul · What Remains Sacred",
     certPngSaved: "Certificate PNG downloaded ✓",
     communitySub: "Human community & 1-on-1 sessions",
     exSearch: "Search verses, books, or topics…", all: "All", noResults: "Nothing found. Try another keyword.",
@@ -152,7 +152,7 @@ const T = {
     certRankLbl: "Titlu onorific",
     certPng: "Descarcă PNG",
     certShare: "Copiază text Stories",
-    certIssuedBy: "Emis de Not Your Bible Chat · Not Your Church",
+    certIssuedBy: "Emis de Let’s Talk About the Soul · What Remains Sacred",
     certPngSaved: "Certificatul PNG a fost descărcat ✓",
     communitySub: "Comunitate umană & sesiuni 1-la-1",
     exSearch: "Caută versete, cărți sau teme…", all: "Toate", noResults: "Nimic găsit. Încearcă alt cuvânt.",
@@ -247,7 +247,7 @@ const T = {
     certRankLbl: "Ehrentitel",
     certPng: "PNG herunterladen",
     certShare: "Text für Stories kopieren",
-    certIssuedBy: "Ausgestellt von Not Your Bible Chat · Not Your Church",
+    certIssuedBy: "Ausgestellt von Let’s Talk About the Soul · What Remains Sacred",
     certPngSaved: "Zertifikat als PNG gespeichert ✓",
     communitySub: "Echte Community & 1-zu-1-Gespräche",
     exSearch: "Verse, Bücher oder Themen suchen…", all: "Alle", noResults: "Nichts gefunden. Versuche ein anderes Wort.",
@@ -1051,7 +1051,7 @@ function renderHome() {
   listenBtn.onclick = () => speakText(`${v[lang]}. ${v.ref[lang]}. ${v.note?.[lang] || ""}`);
   const copyBtn = Object.assign(document.createElement("button"), { type: "button", className: "votd-icon", textContent: x.copy });
   copyBtn.onclick = async () => {
-    const share = `“${v[lang]}” — ${v.ref[lang]}${v.note?.[lang] ? `\n\n${v.note[lang]}` : ""}\n\nNot Your Bible Chat`;
+    const share = `“${v[lang]}” — ${v.ref[lang]}${v.note?.[lang] ? `\n\n${v.note[lang]}` : ""}\n\nLet’s Talk About the Soul`;
     try { await navigator.clipboard.writeText(share); toast(x.copied, "ok", 1800); } catch {}
   };
   const nextBtn = Object.assign(document.createElement("button"), { type: "button", className: "votd-icon", textContent: `↻ ${x.nextVerse}` });
@@ -1324,7 +1324,7 @@ function createMsgActions(getText, withTime = true) {
   shareBtn.onclick = async () => {
     const txt = getText();
     try {
-      if (navigator.share) { await navigator.share({ title: "Not Your Bible Chat", text: txt }); return; }
+      if (navigator.share) { await navigator.share({ title: "Let’s Talk About the Soul", text: txt }); return; }
       await navigator.clipboard.writeText(txt);
       toast(t().copied, "ok", 1800);
     } catch {}
@@ -1710,7 +1710,7 @@ function renderExplore() {
     const nextO = Object.assign(document.createElement("button"), { type: "button", className: "btn sm", textContent: `↻ ${x.oracleNext}` });
     nextO.onclick = () => { oracleIdx = (oracleIdx + 1) % ORACLE_THOUGHTS.length; renderExplore(); };
     const copyO = Object.assign(document.createElement("button"), { type: "button", className: "btn ghost sm", textContent: x.copy });
-    copyO.onclick = async () => { try { await navigator.clipboard.writeText(`“${thought}”\n— Not Your Bible Chat`); toast(x.copied, "ok", 1800); } catch {} };
+    copyO.onclick = async () => { try { await navigator.clipboard.writeText(`“${thought}”\n— Let’s Talk About the Soul`); toast(x.copied, "ok", 1800); } catch {} };
     const askO = Object.assign(document.createElement("button"), { type: "button", className: "btn ghost sm", textContent: x.explain });
     askO.onclick = () => askInChat(thought);
     oActs.append(nextO, copyO, askO);
@@ -2328,14 +2328,14 @@ function downloadMarkdown(filename, content) {
 }
 function exportChat() {
   if (!history.length) return;
-  const md = ["# Not Your Bible Chat", "", ...history.map((m) => `### ${m.role === "user" ? "You" : "Not Your Bible Chat"}\n\n${m.content}\n`)].join("\n");
+  const md = ["# Let’s Talk About the Soul", "", ...history.map((m) => `### ${m.role === "user" ? "You" : "Let’s Talk About the Soul"}\n\n${m.content}\n`)].join("\n");
   downloadMarkdown(`not-your-bible-chat-${ymd()}.md`, md);
 }
 function exportJournal() {
   if (!journal.length) return;
   const x = t();
   const md = [
-    "# Not Your Bible Chat — Journal",
+    "# Let’s Talk About the Soul — Journal",
     "",
     ...journal.map((n) => {
       const cat = x.jCats[n.cat || "journal"] || x.jCats.journal;
@@ -2487,7 +2487,7 @@ function renderProfile() {
     { label: "988", sub: "US & Canada (24/7)", href: "tel:988" },
     { label: "0800 111 0 111", sub: "DE · TelefonSeelsorge", href: "tel:08001110111" },
     { label: "findahelpline.com", sub: "Worldwide free lines", href: "https://findahelpline.com", ext: true },
-    { label: "Not your church ↗", sub: x.communitySub, href: "https://draghiciu75-svg.github.io/not-your-church-en/", ext: true },
+    { label: "What Remains Sacred ↗", sub: x.communitySub, href: "https://draghiciu75-svg.github.io/not-your-church/", ext: true },
   ];
   $("prHelpLinks").replaceChildren(...helpItems.map((h) => {
     const a = Object.assign(document.createElement("a"), { className: "help-link", href: h.href });
