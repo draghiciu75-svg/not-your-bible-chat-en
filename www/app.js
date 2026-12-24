@@ -1194,8 +1194,8 @@
 
   /* ==================== CHAT ENGINE ==================== */
   function hasUnlimitedAI() {
-    if (serverStatus.loaded) return Boolean(serverStatus.plan === "premium" || adminUnlocked || settings.geminiKey);
-    return Boolean(supporter.active || adminUnlocked || settings.geminiKey);
+    if (serverStatus.loaded) return Boolean(serverStatus.plan === "premium" || adminUnlocked);
+    return Boolean(supporter.active || adminUnlocked);
   }
 
   function remainingFreeAI() {
@@ -1215,7 +1215,7 @@
       pill.textContent = t.quotaAdmin;
       pill.className = "quota-pill pro";
     } else if (!LIVE_CLOUD_BACKEND_ENABLED) {
-      pill.textContent = settings.geminiKey ? "Free · Local + Personal Gemini" : "100% Free · Local-Only";
+      pill.textContent = "Personal conversation · Human reply";
       pill.className = "quota-pill pro";
     } else if (isNativeApp()) {
       pill.textContent = "✓ AI Live 24/7";
@@ -3101,10 +3101,8 @@
 
   // Local settings
   byId("aiModeSelect").value = settings.aiMode;
-  byId("geminiKeyInput").value = settings.geminiKey || "";
   byId("btnSaveSettings").addEventListener("click", () => {
     settings.aiMode = byId("aiModeSelect").value;
-    settings.geminiKey = byId("geminiKeyInput").value.trim();
     store.set("nybc_settings", settings);
     updateSupporterUI();
     byId("settingsStatus").textContent = "✓ Settings saved!";
