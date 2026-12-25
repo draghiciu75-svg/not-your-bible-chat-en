@@ -3074,6 +3074,7 @@
 
   // Sync server status & check Stripe return query params (?session_id=...)
   (async function checkSubscriptionReturn() {
+    if (!LIVE_CLOUD_BACKEND_ENABLED) return;
     await syncServerStatus();
     const params = new URLSearchParams(location.search);
     const sessionId = params.get("session_id") || "";
