@@ -725,3 +725,39 @@ body.mode-landing,
   #landingShell .tbc-nav-center { display: flex !important; }
   #landingShell .tbc-mob-toggle { display: none !important; }
 }
+
+/* ===== Landing attractiveness polish (thebiblechat.com model — content unchanged) ===== */
+body.mode-landing .tbc-hero {
+  background: linear-gradient(180deg, var(--nybc-bg-warm) 0%, var(--nybc-bg) 100%);
+}
+body.mode-landing .tbc-hero h1 {
+  font-size: clamp(2.3rem, 4.8vw, 3.8rem);
+}
+body.mode-landing .nybc-mission,
+body.mode-landing #tbcHub {
+  background: var(--nybc-bg-warm);
+}
+body.mode-landing .nybc-verse,
+body.mode-landing .nybc-hub-card,
+body.mode-landing .nybc-proof-card {
+  box-shadow: var(--nybc-shadow-sm);
+}
+body.mode-landing .nybc-verse:hover,
+body.mode-landing .nybc-verse:focus-visible,
+body.mode-landing .nybc-hub-card:hover,
+body.mode-landing .nybc-hub-card:focus-visible,
+body.mode-landing .nybc-proof-card:hover,
+body.mode-landing .nybc-proof-card:focus-visible {
+  border-color: var(--nybc-brass);
+  box-shadow: var(--nybc-shadow-lg);
+}
+body.mode-landing .tbc-btn-gold,
+body.mode-landing .tbc-btn-dark {
+  border-radius: 12px;
+  transition: transform .2s var(--nybc-ease), box-shadow .2s var(--nybc-ease);
+}
+body.mode-landing .tbc-btn-gold:hover,
+body.mode-landing .tbc-btn-dark:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--nybc-shadow-md);
+}
