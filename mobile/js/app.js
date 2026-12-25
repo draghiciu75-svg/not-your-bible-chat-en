@@ -3,6 +3,7 @@
 "use strict";
 
 const API = String(window.NYBC_API || "https://not-your-bible-chat.netlify.app").replace(/\/+$/, "");
+const LIVE_CLOUD_BACKEND_ENABLED = false;
 // Legacy server route /api/chat is retained for compatibility but this app never calls it; messages go to Constantin through Formspree.
 const SITE = "https://draghiciu75-svg.github.io/not-your-bible-chat-en";
 const FREE_DAILY = 5;
@@ -170,6 +171,7 @@ function syncMsgCopy(reason) {
 let mobSyncEpoch = 0;
 
 async function pullCloudSync() {
+  if (!LIVE_CLOUD_BACKEND_ENABLED) return { ok: false, reason: "disabled" };
   if (S.cloudSyncPaused) { syncState.status = "paused"; return { ok: false, reason: "paused" }; }
   if (!S.supporter || !S.token) { syncState.status = "auth"; if ($("#tabbar") && cur === "me") renderMe(); return { ok: false, reason: "auth" }; }
   if (!navigator.onLine) { syncState.status = "offline"; if ($("#tabbar") && cur === "me") renderMe(); return { ok: false, reason: "offline" }; }
@@ -577,6 +579,7 @@ const canAsk = () => (serverSt.loaded ? serverSt.remaining > 0 : (S.supporter ||
 const bump = () => { if (S.supporter) return; S.usage = { d: ymd(), n: usageToday() + 1 }; };
 
 async function syncStatus(forceNew = false) {
+  if (!LIVE_CLOUD_BACKEND_ENABLED) return null;
   if (statusPromise && !forceNew) return statusPromise;
   statusPromise = (async () => {
     try {
@@ -617,9 +620,9 @@ async function apiHeaders() {
 
 function crisisText() {
   return ({
-    ro: "Îmi pare sincer rău că treci prin asta. Nu ești singur și meriți sprijin uman real chiar acum, nu un răspuns AI.\n\n• România și UE: 112 (urgențe) sau TelVerde Antisuicid 0800 801 200 (apel gratuit)\n• SUA și Canada: 988 (24/7)\n• Germania: TelefonSeelsorge 0800 111 0 111 (gratuit, 24/7)\n• Internațional: https://findahelpline.com\n\nTe rog sună una dintre aceste linii sau scrie unui om de încredere chiar acum.",
-    de: "Es tut mir sehr leid, dass du so etwas Schweres durchmachst. Du bist nicht allein. Bitte wende dich jetzt an echte menschliche Hilfe, nicht an eine KI:\n\n• Deutschland: TelefonSeelsorge 0800 111 0 111 (kostenlos, 24/7)\n• EU / Notfall: 112\n• USA und Kanada: 988 (24/7)\n• Weltweit: https://findahelpline.com\n\nBitte ruf jetzt dort an oder kontaktiere jemanden, dem du vertraust.",
-    en: "I'm deeply sorry you're carrying this right now. You are not alone, and you deserve real human care immediately, not an AI answer.\n\n• US & Canada: call or text 988 (24/7)\n• EU & Romania: 112 (emergency) or 0800 801 200\n• Germany: TelefonSeelsorge 0800 111 0 111 (24/7)\n• Worldwide: https://findahelpline.com\n\nPlease reach out to one of these lines or someone you trust right now.",
+    ro: "Îmi pare sincer rău că treci prin asta. Nu ești singur și meriți sprijin uman real chiar acum.\n\n• România și UE: 112 (urgențe) sau TelVerde Antisuicid 0800 801 200 (apel gratuit)\n• SUA și Canada: 988 (24/7)\n• Germania: TelefonSeelsorge 0800 111 0 111 (gratuit, 24/7)\n• Internațional: https://findahelpline.com\n\nTe rog sună una dintre aceste linii sau scrie unui om de încredere chiar acum.",
+    de: "Es tut mir sehr leid, dass du so etwas Schweres durchmachst. Du bist nicht allein. Bitte wende dich jetzt an echte menschliche Hilfe:\n\n• Deutschland: TelefonSeelsorge 0800 111 0 111 (kostenlos, 24/7)\n• EU / Notfall: 112\n• USA und Kanada: 988 (24/7)\n• Weltweit: https://findahelpline.com\n\nBitte ruf jetzt dort an oder kontaktiere jemanden, dem du vertraust.",
+    en: "I'm deeply sorry you're carrying this right now. You are not alone, and you deserve real human care immediately.\n\n• US & Canada: call or text 988 (24/7)\n• EU & Romania: 112 (emergency) or 0800 801 200\n• Germany: TelefonSeelsorge 0800 111 0 111 (24/7)\n• Worldwide: https://findahelpline.com\n\nPlease reach out to one of these lines or someone you trust right now.",
   })[S.lang];
 }
 const HARMLESS_IDIOMS = [
@@ -899,7 +902,8 @@ async function checkout() {
   } catch (_) {}
   toast(t().err);
 }
-async function checkReturn() { // back from Stripe on web
+async function checkReturn() { // legacy Stripe return (disabled)
+  if (!LIVE_CLOUD_BACKEND_ENABLED) return;
   const p = new URLSearchParams(location.search);
   const sid = p.get("session_id");
   if (!sid) return;

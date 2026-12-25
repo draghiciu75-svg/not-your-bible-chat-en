@@ -2,85 +2,26 @@
 
 English-language community conversation space and mobile app (Web / PWA + Capacitor Android & iOS), built by Constantin Daniel Ziegler (M.A. Theology · 20+ years counseling) as the companion app to [What Remains Sacred (EN)](https://draghiciu75-svg.github.io/not-your-church/).
 
-- **Live Website (GitHub Pages):** https://draghiciu75-svg.github.io/not-your-bible-chat-en/
-- **Web App:** https://draghiciu75-svg.github.io/not-your-bible-chat-en/?app=1
-- **Admin Studio (Live GitHub CMS):** https://draghiciu75-svg.github.io/not-your-bible-chat-en/?app=1&tab=admin
+- **Live Website (GitHub Pages):** [https://draghiciu75-svg.github.io/not-your-bible-chat-en/](https://draghiciu75-svg.github.io/not-your-bible-chat-en/)
+- **Web App:** [https://draghiciu75-svg.github.io/not-your-bible-chat-en/?app=1](https://draghiciu75-svg.github.io/not-your-bible-chat-en/?app=1)
+- **Admin Studio (Live GitHub CMS):** [https://draghiciu75-svg.github.io/not-your-bible-chat-en/?app=1&tab=admin](https://draghiciu75-svg.github.io/not-your-bible-chat-en/?app=1&tab=admin)
 - **Mobile Package ID:** `app.notyourchurch.biblechat.en`
 
 ## How It Works
-- **Current conversation model:** Private contact form → Formspree → Constantin's inbox → personal email reply. No AI chat, automated replies, public posting, or visitor-to-visitor messaging in the current app.
-- **Premium tier:** Weekly / Monthly / Annual Stripe subscription ($5 / $20 / $200 USD or EUR), up to 100 AI messages/day, plus cross-device Cloud Sync (last 40 chat messages, up to 200 journal entries, personal progress and reading streak) with GDPR self-service deletion.
-- **Passwordless access:** each device receives a signed anonymous token (`x-nybc-token`). Premium access restores across devices via single-use **email magic link** (15 min TTL, sent only to active subscribers) or backup **restore code** (`NYBC-XXXX-XXXX-XXXX`, tied to subscription period, max 5 devices).
-- **Crisis safety:** explicit first-person self-harm / suicide phrasing is intercepted locally and on the server with immediate crisis resources (988 US/CA, 112 EU, findahelpline.com) — zero AI call, zero quota consumed — while general informational questions receive normal, compassionate answers.
-- **Legacy services:** the Netlify AI chat endpoint and Anthropic configuration remain as legacy backend code; current Web, PWA and mobile interfaces no longer call that endpoint.
+- **Conversation model:** Private contact form → Formspree → Constantin's inbox → personal email reply. No AI chat, no automated replies, no public posting, no visitor-to-visitor messaging.
+- **What visitors get:** Daily reflections, themed verses, guided plans, private local journal, Bible/Doctrine lessons, and the ability to write directly to Constantin and receive a personal reply.
+- **Crisis safety:** Explicit first-person self-harm / suicide phrasing is intercepted with immediate crisis resources (988 US/CA, 112 EU, findahelpline.com). This is not an emergency service.
+- **Legacy code:** Older AI chat endpoints, Anthropic configuration, Stripe billing and cloud-sync functions remain in the repository for technical history only.
 
 ## Repository Structure
 ```text
 www/                     English-only landing page, Blog/Podcast, Offers, Web App & GitHub Admin Studio (deployed to GitHub Pages)
 public/                  Netlify PWA surface (index.html, app.js, styles.css, dashboard-data.js, sw.js)
-mobile/                  Capacitor mobile app web bundle (Android & iOS, appId: app.notyourchurch.biblechat.en)
-shared/                  Single source of truth for brand tokens (brand-tokens.css) and legal pages (privacy.html, terms.html)
-netlify/functions/       Preserved backend: status, legacy chat endpoint, checkout, claim, webhook, portal, restore, login-request, login-verify, sync, metrics, notes
-lib/                     common.mjs (limits, CORS, tokens, Stripe) · safety.mjs (crisis detection & AI safety prompt)
+mobile/                  Capacitor mobile app web bundle (Android & iOS)
+shared/                  Single source of truth for brand tokens and legal pages
+netlify/functions/       Preserved backend (legacy only)
+lib/                     Shared helpers (legacy only)
 scripts/                 sync-surfaces.mjs · check-content.mjs · check-store.mjs · check-launch.mjs · inject-ios-privacy.py
-tests/                   backend.test.mjs (46 automated tests) · e2e-browser.mjs (Playwright + Core Web Vitals)
-CONTENT-GUIDE.md         Step-by-step guide for editing and adding content via Admin Studio or GitHub
+tests/                   Automated tests
+CONTENT-GUIDE.md         How to edit content via Admin Studio or GitHub
 ```
-
-## Commercial Launch Checklist (English / USD & EUR)
-
-### Legacy AI backend (not used by current app interface)
-- The Anthropic integration is retained for technical history only. The current visitor experience does not send messages to Anthropic or any other AI provider.
-
-
-### 2. Stripe (Start in Test Mode)
-1. In **Stripe Dashboard → Product catalog**, create a **Premium** product with **3 recurring prices** in **USD** (or EUR): Weekly ($5), Monthly ($20), Annual ($200). Copy the 3 `price_...` IDs.
-2. Enable **Settings → Billing → Customer portal** (required for self-service subscription cancellation).
-3. Add a webhook endpoint under **Developers → Webhooks**: `https://<your-backend>/api/webhook` listening to `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `invoice.paid`, `invoice.payment_failed`. Copy the signing secret (`whsec_...`).
-4. Enable **Stripe Tax** (`STRIPE_TAX_ENABLED=1`) and complete business/tax details.
-
-### 3. Resend (Magic-Link Email)
-1. Verify your domain at https://resend.com/domains (SPF/DKIM records).
-2. Create an API key (`re_...`) and set an English sender address, e.g. `Let's Talk About the Soul <hello@yourdomain.com>` (`EMAIL_FROM`).
-
-### 4. Netlify Environment Variables
-| Variable | Value |
-| --- | --- |
-| `ANTHROPIC_API_KEY` | Anthropic API key |
-| `TOKEN_SECRET` | Random 64-char hex (`openssl rand -hex 32`) — do not rotate after launch |
-| `STRIPE_SECRET_KEY` | `sk_test_...` (Test) → `sk_live_...` (Live) |
-| `STRIPE_WEBHOOK_SECRET` | `whsec_...` |
-| `PRICE_WEEKLY` / `PRICE_MONTHLY` / `PRICE_YEARLY` | Stripe `price_...` IDs |
-| `STRIPE_TAX_ENABLED` | `1` when Stripe Tax is configured |
-| `RESEND_API_KEY` | `re_...` |
-| `EMAIL_FROM` | `Let's Talk About the Soul <hello@yourdomain.com>` |
-| `SITE_URL` | `https://<your-netlify-domain>` (no trailing slash) |
-| Optional | `FREE_DAILY` (5), `PREMIUM_DAILY` (100), `FREE_IP_DAILY` (30), `ANTHROPIC_MODEL` |
-
-### 5. Mandatory Pre-Launch Verification (Test Mode)
-1. Send 5 messages → verify paywall appears.
-2. Complete test checkout (Stripe test card `4242 4242 4242 4242`) → verify Premium unlocks (100/day) and restore code appears.
-3. Open a fresh browser → test both **email magic link** and **restore code**.
-4. Open **Manage subscription** → cancel in Customer Portal → verify webhook updates status.
-5. Submit the direct contact form and verify that the message is delivered to the site owner's inbox.
-6. Fill in real business/operator details, tax ID, address, and GDPR contact email in `shared/privacy.html` and `shared/terms.html`, then run `npm run sync:surfaces` and `npm run check:launch:strict`.
-
-## Local Commands & Tests
-```bash
-npm install
-npm test                      # 46 backend, security, Cloud Sync, GDPR & crisis safety tests
-npm run test:e2e              # Playwright browser E2E (375/768/1024/1440px, CWV CLS<0.10, Sync, Offline)
-npm run sync:surfaces:check   # Verify zero drift across shared/, public/, www/, and mobile/
-npm run check:content         # Validate www/cloud-content.json schema
-npm run check:store           # Verify Android API 35 & Apple iOS PrivacyInfo store readiness
-npm run check:launch:strict   # Strict pre-launch gate (fails on any [TODO_LAUNCH] or missing env var)
-npm run dev:mock              # Local mock server (http://localhost:8899)
-```
-
-## Deep-Links from What Remains Sacred (EN)
-Link directly into a topic conversation in English:
-`https://draghiciu75-svg.github.io/not-your-bible-chat-en/?topic=hurt&lang=en`
-- Supported topics: `doubt`, `hurt`, `hell`, `psalm`, `pray`
-
-## License
-MIT — see [LICENSE](./LICENSE).

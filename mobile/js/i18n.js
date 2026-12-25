@@ -134,11 +134,11 @@ window.T = {
   },
 };
 
-// Stripe price: single annual plan ($50 / year with 7-day free trial)
+// Free human-only edition (no active paid plan)
 window.PRICES = {
-  ro: { cur: "USD", annual: "$50" },
-  en: { cur: "USD", annual: "$50" },
-  de: { cur: "USD", annual: "$50" },
+  ro: { cur: "USD", annual: "" },
+  en: { cur: "USD", annual: "" },
+  de: { cur: "USD", annual: "" },
 };
 
 // Placeholder gradients for topic cards
