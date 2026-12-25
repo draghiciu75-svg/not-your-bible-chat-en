@@ -4,7 +4,7 @@ import { BIBLE_BOOKS } from "./bible-books.js";
 import { BIBLE_TABS, BIBLE_VERSIONS, COMMENTS } from "./bible-data.js";
 import { VERSES, MOODS, DAILY_REFLECTIONS, PLANS, TABOO_QAS, TRIVIA, JOURNAL_PROMPTS, ORACLE_THOUGHTS, CERTIFICATE_TITLES, CHARACTERS } from "./dashboard-data.js";
 
-/* ---------- Displayed Pricing (Single Annual Plan: 7-day free trial, then $50 / year) ---------- */
+/* ---------- Displayed Pricing (Free Human-Only Edition) ---------- */
 const PRICES = {
   yearly: { amount: { en: "", ro: "", de: "" }, per: { en: "/ year", ro: "/ an", de: "/ Jahr" } },
 };
