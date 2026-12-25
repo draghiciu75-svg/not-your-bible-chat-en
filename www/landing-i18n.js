@@ -230,7 +230,7 @@
     },
 
     en: {
-      docTitle: "\"Let’s Talk About the Soul\" — Daily Peace & 24/7 Honest Bible Chat Without Sermons",
+      docTitle: "\"Let’s Talk About the Soul\" — Daily Peace & Honest Conversations Without Sermons",
       nav: {
         mission: "Mission",
         hub: "Daily Rhythm",
@@ -387,7 +387,7 @@
       newsPh: "your.email@example.com",
       newsBtnIcon: "Subscribe on Substack ↗",
       footer: {
-        tagline: "3-minute daily reflections, emotion-based verses, and 24/7 Bible chat without sermons — created by Constantin Ziegler (M.A. Theology · 20+ years experience).",
+        tagline: "3-minute daily reflections, emotion-based verses, and personal replies without sermons — created by Constantin Ziegler (M.A. Theology · 20+ years experience).",
         col1: "App",
         c1l1: "Get started free (Onboarding)",
         c1l2: "Open app",

@@ -1247,7 +1247,7 @@
           title: "\"Let’s Talk About the Soul\" — About & Settings",
           sub: "Built out of passion, not for profit — 20+ years of hands-on counseling & honest theology.",
           mTitle: "Built out of passion & 20+ years of human counseling",
-          mDesc: "Created by Constantin Daniel Ziegler (M.A. Theology, Friedensau · 20+ years counseling) as an honest, compassionate alternative to rigid religious institutions. This mobile edition gives you open access to 24/7 AI chat, daily reflections, guided plans, and your private journal — completely ad-free."
+          mDesc: "Created by Constantin Daniel Ziegler (M.A. Theology, Friedensau · 20+ years counseling) as an honest, compassionate alternative to rigid religious institutions. This mobile edition gives you private messages to Constantin, daily reflections, guided plans, and your private journal — completely ad-free."
         },
         de: {
           nav: "Community",

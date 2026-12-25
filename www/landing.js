@@ -301,7 +301,7 @@
       laurelMain: "20+ yrs · M.A. Theology",
       laurelSub: "Constantin Ziegler · Zero ads",
       heroCta: "Get started →",
-      heroMicro: "No ads. No pressure. No guilt — just honest conversations, available 24/7.",
+      heroMicro: "No ads. No pressure. No guilt — just honest conversations.",
       missionTitle: "A place for honest conversations",
       missionSub: "\"Let's Talk About the Soul\" is a welcoming place to think out loud, ask honest questions, share perspectives, and connect without preaching or judgment.",
       missionBridge: "Join the conversation — start here →",
@@ -540,7 +540,7 @@
         "Mesaje private către Constantin · răspunsuri personale",
         "Privat, fără vinovăție · Web, iOS & Android"
       ],
-      deviceStatus: "Online 24/7 · Live Demo",
+      deviceStatus: "Example · not a live chat",
       tonePlayful: "😏 Irony",
       toneGentle: "🤍 Blând",
       devicePromptsLbl: "Testează o întrebare reală chiar aici:",
@@ -629,11 +629,11 @@
     en: {
       heroSecondary: "Open Chat Directly ↗",
       heroTrust: [
-        "3 tones: Self-Irony · Gentle · Counseling",
+        "3-minute daily reflections",
         "Private messages to Constantin · personal replies",
         "Web app — add to iPhone & Android home screen"
       ],
-      deviceStatus: "Online 24/7 · Live Demo",
+      deviceStatus: "Example · not a live chat",
       tonePlayful: "😏 Witty",
       toneGentle: "🤍 Gentle",
       devicePromptsLbl: "Tap a real question to test right here:",
@@ -643,18 +643,18 @@
       aiTagPlayful: "WITTY & SELF-IRONIC MODE",
       aiTagGentle: "GENTLE COUNSELING MODE",
       featEyebrow: "Complete product experience",
-      f1Num: "01 · 24/7 TABOO-FREE BIBLE CHAT",
+      f1Num: "01 · PRIVATE QUESTIONS, PERSONAL REPLIES",
       f2Num: "02 · INTERACTIVE BIBLE QUIZ",
       f3Num: "03 · MOOD VERSES & 3-MIN DAILY RHYTHM",
       f4Num: "04 · PRIVATE JOURNAL & REAL THEOLOGIAN",
-      f1Cta: "Open 24/7 Chat →",
+      f1Cta: "Write to Constantin →",
       f2Cta: "Play Full Quiz in App →",
       f3Cta: "Open Today's Reflection →",
       f4Cta: "Open Private Journal →",
       f1Bullets: [
-        "Pick your tone: Warm Self-Irony, Gentle Counseling, or Theological Stand-up",
-        "Available instantly in English",
-        "Automatic crisis safety detection with real emergency helplines"
+        "Write in your own words, at your own pace",
+        "Constantin replies personally by email",
+        "Not an emergency service: in a crisis, call 988 or 112"
       ],
       f2Bullets: [
         "Short, curious questions with instant insight after every answer",
