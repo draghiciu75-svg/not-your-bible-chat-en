@@ -1,4 +1,4 @@
-// Editorial thematic banners & trilingual video player for Not Your Bible Chat (RO / EN / DE)
+// Editorial thematic banners & trilingual video player for Let’s Talk About the Soul (RO / EN / DE)
 (() => {
   const localPhoto = (name) => new URL(`./img/editorial/${name}.webp`, document.baseURI).href;
   const BANNERS = {

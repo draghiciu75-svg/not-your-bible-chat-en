@@ -15,7 +15,7 @@ const warn = (msg) => { warnings++; console.log("  [WARN] " + msg); };
 const fail = (msg) => { failures++; console.log("  [FAIL] " + msg); };
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
 
-console.log("\n=== Not Your Bible Chat · Launch Readiness Check (Human-Only) ===\n");
+console.log("\n=== Let’s Talk About the Soul · Launch Readiness Check (Human-Only) ===\n");
 
 console.log("1. Legal & GDPR pages:");
 for (const rel of ["public/privacy.html", "public/terms.html", "www/privacy.html", "www/terms.html"]) {
@@ -66,7 +66,7 @@ console.log("\n6. Store-uri mobile & marcă:");
 const capCfg = JSON.parse(read("capacitor.config.json"));
 if (capCfg.appId && capCfg.webDir === "mobile") ok("Capacitor configurat: appId=" + capCfg.appId + ", webDir=" + capCfg.webDir);
 else fail("capacitor.config.json incomplet");
-warn("Brand check: verifică riscul de confuzie al numelui Not Your Bible Chat față de marca Bible Chat înainte de publicarea în App Store / Google Play");
+warn("Brand check: verifică riscul de confuzie al numelui Let’s Talk About the Soul față de marca Bible Chat înainte de publicarea în App Store / Google Play");
 
 console.log("\nRezumat: " + failures + " eșecuri critice, " + warnings + " avertisment(e) pre-lansare.");
 if (failures > 0 || (STRICT && warnings > 0)) process.exit(1);

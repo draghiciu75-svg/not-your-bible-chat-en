@@ -5,7 +5,7 @@ import {
 
 const COPY = {
   en: {
-    subject: "Your sign-in link — Not Your Bible Chat",
+    subject: "Your sign-in link — Let’s Talk About the Soul",
     heading: "Restore your Premium access",
     intro: "Tap the button below to sign in on this device and restore your Premium subscription. No password needed.",
     cta: "Restore Premium Access",
@@ -13,7 +13,7 @@ const COPY = {
     text: (url) => `Tap the link to sign in and restore your Premium access:\n\n${url}\n\nThe link works once and expires in 15 minutes. If you didn't ask for it, just ignore this email.`,
   },
   ro: {
-    subject: "Linkul tău de autentificare — Not Your Bible Chat",
+    subject: "Linkul tău de autentificare — Let’s Talk About the Soul",
     heading: "Recuperează accesul Premium",
     intro: "Apasă butonul de mai jos ca să te autentifici pe acest dispozitiv și să-ți recuperezi abonamentul Premium. Nu ai nevoie de parolă.",
     cta: "Restaurează accesul Premium",
@@ -21,7 +21,7 @@ const COPY = {
     text: (url) => `Apasă linkul ca să te autentifici și să-ți recuperezi accesul Premium:\n\n${url}\n\nLinkul funcționează o singură dată și expiră în 15 minute. Dacă nu l-ai cerut tu, ignoră acest email.`,
   },
   de: {
-    subject: "Dein Anmeldelink — Not Your Bible Chat",
+    subject: "Dein Anmeldelink — Let’s Talk About the Soul",
     heading: "Premium-Zugang wiederherstellen",
     intro: "Tippe unten auf den Button, um dich auf diesem Gerät anzumelden und dein Premium-Abo wiederherzustellen. Kein Passwort nötig.",
     cta: "Premium wiederherstellen",

@@ -599,7 +599,7 @@ test("pagini legale public/: EN-only cu sincronizare cloud și subprocesatori", 
   assert.match(terms, /988/);
 });
 
-test("Not your church integration: deep-links (church_hurt/hell_fear/prayer_mute/confusing_verse), Oracle, Certificat & Eco Candle", async () => {
+test("What Remains Sacred integration: deep-links (church_hurt/hell_fear/prayer_mute/confusing_verse), Oracle, Certificat & Eco Candle", async () => {
   const fs = await import("node:fs");
   const data = await import("../public/dashboard-data.js");
   assert.ok(Array.isArray(data.ORACLE_THOUGHTS) && data.ORACLE_THOUGHTS.length >= 8);

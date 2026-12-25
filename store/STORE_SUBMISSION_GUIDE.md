@@ -1,6 +1,6 @@
 # Ghid Publicare Android (Google Play) & Apple (App Store)
 
-Aplicația mobilă **Not Your Bible Chat** (`app.notyourchurch.biblechat`) este pregătită tehnic cu **Capacitor 7** și pipeline automat GitHub Actions care generează pachetele native (`.apk`, `.aab` și `.ipa` / proiect Xcode) direct din cloud — nu ai nevoie de Android Studio sau Xcode instalate local pe Mac pentru build.
+Aplicația mobilă **Let’s Talk About the Soul** (`app.notyourchurch.biblechat`) este pregătită tehnic cu **Capacitor 7** și pipeline automat GitHub Actions care generează pachetele native (`.apk`, `.aab` și `.ipa` / proiect Xcode) direct din cloud — nu ai nevoie de Android Studio sau Xcode instalate local pe Mac pentru build.
 
 ---
 
@@ -74,4 +74,4 @@ Din [Apple Developer Portal](https://developer.apple.com) & [App Store Connect](
 ## 5. Ultimele 2 verificări de business înainte de „Submit for Review”
 
 1. **Datele juridice PFA:** completează cele 8 marcaje `[TODO_LAUNCH: ...]` din `shared/privacy.html` și `shared/terms.html`, apoi rulează `npm run sync:surfaces` și `npm run check:launch:strict`.
-2. **Denumirea în magazine:** verifică riscul de confuzie al mărcii „Not Your Bible Chat” față de „Bible Chat” înainte de depunerea publică în App Store și Google Play.
+2. **Denumirea în magazine:** verifică riscul de confuzie al mărcii „Let’s Talk About the Soul” față de „Bible Chat” înainte de depunerea publică în App Store și Google Play.

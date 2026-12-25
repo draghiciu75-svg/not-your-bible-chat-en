@@ -1,4 +1,4 @@
-# Content Editing Guide — Not Your Bible Chat (English Edition)
+# Content Editing Guide — Let’s Talk About the Soul (English Edition)
 
 Edit or add content in **two simple ways** without touching application code:
 

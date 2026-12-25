@@ -1,4 +1,4 @@
-// Trilingual editorial content for the 6-section Not Your Bible Chat dashboard (EN / RO / DE).
+// Trilingual editorial content for the 6-section Let’s Talk About the Soul dashboard (EN / RO / DE).
 
 export const VERSES = [
   {

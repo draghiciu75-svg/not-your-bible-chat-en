@@ -210,7 +210,7 @@ export default async (req: Request, context: Context) => {
         params.set("line_items[0][price_data][recurring][interval]", "month");
         params.set(
           "line_items[0][price_data][product_data][name]",
-          `Not Your Bible Chat Supporter (${plan.label})`
+          `Let’s Talk About the Soul Supporter (${plan.label})`
         );
         params.set(
           "line_items[0][price_data][product_data][description]",

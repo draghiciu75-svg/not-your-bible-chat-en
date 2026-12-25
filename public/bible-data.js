@@ -1,4 +1,4 @@
-// Not Your Bible Chat — Bible commentary data (RO / EN / DE).
+// Let’s Talk About the Soul — Bible commentary data (RO / EN / DE).
 export const BIBLE_TABS = [
   { id: "c1", label: { ro: "Comentariu 1", en: "Commentary 1", de: "Kommentar 1" } },
   { id: "c2", label: { ro: "Comentariu 2", en: "Commentary 2", de: "Kommentar 2" } },

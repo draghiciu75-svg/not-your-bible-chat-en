@@ -13,7 +13,7 @@ process.env.SITE_URL = "http://localhost:8899";
 process.env.PRICE_YEARLY = process.env.PRICE_MONTHLY = process.env.PRICE_WEEKLY = "price_x";
 process.env.FREE_DAILY = "3";
 process.env.RESEND_API_KEY = "x";
-process.env.EMAIL_FROM = "Not Your Bible Chat <hi@example.test>";
+process.env.EMAIL_FROM = "Let’s Talk About the Soul <hi@example.test>";
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const realFetch = globalThis.fetch;

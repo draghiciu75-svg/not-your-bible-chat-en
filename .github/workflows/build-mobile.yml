@@ -175,7 +175,7 @@ jobs:
           /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${VERSION_NAME}" "$PLIST" || /usr/libexec/PlistBuddy -c "Add :CFBundleShortVersionString string ${VERSION_NAME}" "$PLIST"
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${VERSION_CODE}" "$PLIST" || /usr/libexec/PlistBuddy -c "Add :CFBundleVersion string ${VERSION_CODE}" "$PLIST"
           /usr/libexec/PlistBuddy -c "Set :ITSAppUsesNonExemptEncryption false" "$PLIST" || /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" "$PLIST"
-          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Not Your Bible Chat" "$PLIST" || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string Not Your Bible Chat" "$PLIST"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleDisplayName Let’s Talk About the Soul" "$PLIST" || /usr/libexec/PlistBuddy -c "Add :CFBundleDisplayName string Let’s Talk About the Soul" "$PLIST"
           /usr/libexec/PlistBuddy -c "Delete :CFBundleLocalizations" "$PLIST" 2>/dev/null || true
           /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations array" "$PLIST"
           /usr/libexec/PlistBuddy -c "Add :CFBundleLocalizations:0 string en" "$PLIST"

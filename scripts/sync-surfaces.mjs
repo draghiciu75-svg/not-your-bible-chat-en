@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Single Source of Truth synchronizer for Not Your Bible Chat.
+ * Single Source of Truth synchronizer for Let’s Talk About the Soul.
  * Keeps shared brand tokens, self-hosted fonts, and content in lockstep across
  * public/ (Netlify PWA), www/ (GitHub Pages landing + web), and mobile/ (Capacitor).
  *
