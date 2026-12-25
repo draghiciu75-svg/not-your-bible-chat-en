@@ -486,6 +486,24 @@
     }
   }
 
+  /* "Write to Constantin" links: the form lives inside the app view, so open the app first. */
+  function openContactForm() {
+    showMode("app");
+    const nav = document.querySelector('.side-nav-btn[data-tab="chat"]');
+    if (nav) nav.click();
+    $("tbcMobDrawer")?.classList.remove("open");
+    $("tbcMobToggle")?.setAttribute("aria-expanded", "false");
+    document.body.style.overflow = "";
+    setTimeout(() => $("directContactForm")?.scrollIntoView({ block: "center" }), 150);
+  }
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest?.('a[href="#view-chat"]');
+    if (!link || !document.body.classList.contains("mode-landing")) return;
+    e.preventDefault();
+    openContactForm();
+  });
+  if (location.hash === "#view-chat") window.addEventListener("load", openContactForm);
+
   function enterAppWithPrompt(promptText, jumpTab) {
     closeOnboarding();
     try {
