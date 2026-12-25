@@ -885,7 +885,7 @@
     ctx.fillText("20+ YRS COUNSELING · 5 LEI / 1 € / 1 $", 100, 1236);
     ctx.fillStyle = "rgba(255,255,255,0.65)";
     ctx.font = "500 22px monospace";
-    ctx.fillText("draghiciu75-svg.github.io/not-your-bible-chat", 100, 1272);
+    ctx.fillText("draghiciu75-svg.github.io/not-your-bible-chat-en", 100, 1272);
 
     const link = document.createElement("a");
     link.download = "not-your-bible-chat-story.png";
