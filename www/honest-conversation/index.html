@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Honest Conversation — 30 Minutes. One Honest Question.</title>
+  <meta name="description" content="A live, one-to-one, non-clinical conversation with Constantin about faith, doubt, meaning, spirituality, and the things that still matter to you.">
+  <link rel="canonical" href="https://draghiciu75-svg.github.io/not-your-bible-chat-en/honest-conversation/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Honest Conversation">
+  <meta property="og:description" content="30 minutes. One honest question. No ready-made answers.">
+  <meta property="og:url" content="https://draghiciu75-svg.github.io/not-your-bible-chat-en/honest-conversation/">
+  <meta name="theme-color" content="#f8f6f2">
+  <style>
+    :root {
+      --bg: #f8f6f2;
+      --surface: #ffffff;
+      --muted: #f1ede6;
+      --ink: #1f2428;
+      --secondary: #4a525a;
+      --border: #ddd6ca;
+      --pine: #2e5047;
+      --pine-soft: #e9f0ed;
+      --amber-bg: #f4eedb;
+      --amber-text: #57461d;
+      --amber-border: #dfd2ad;
+      --serif: Georgia, "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: var(--pine);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      opacity: 0.82;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    .site-header {
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.01em;
+    }
+
+    .header-link {
+      font-size: 0.875rem;
+      color: var(--secondary);
+      text-decoration: none;
+    }
+
+    .header-link:hover {
+      color: var(--pine);
+      text-decoration: underline;
+    }
+
+    main {
+      flex: 1;
+      padding: 56px 0 72px;
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .pill-pine {
+      background: var(--pine-soft);
+      color: var(--pine);
+    }
+
+    .pill-amber {
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+
+    .hero {
+      padding-bottom: 42px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(2.15rem, 5vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 18px 0 12px;
+      color: var(--ink);
+    }
+
+    .tagline {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.8vw, 1.55rem);
+      line-height: 1.35;
+      color: var(--pine);
+      margin: 0 0 24px;
+    }
+
+    .lead-copy p {
+      font-size: 1.0625rem;
+      color: var(--secondary);
+      margin: 0 0 16px;
+    }
+
+    .lead-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    section {
+      margin-top: 48px;
+    }
+
+    h2 {
+      font-family: var(--serif);
+      font-size: 1.65rem;
+      line-height: 1.25;
+      margin: 0 0 18px;
+      color: var(--ink);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 30px;
+      box-shadow: 0 1px 2px rgba(31, 36, 40, 0.04);
+    }
+
+    .card p {
+      margin: 0 0 14px;
+      color: var(--secondary);
+    }
+
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 700px) {
+      .grid-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card h3 {
+      font-family: var(--serif);
+      font-size: 1.15rem;
+      margin: 0 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink);
+    }
+
+    .card h3.is-heading {
+      color: var(--pine);
+    }
+
+    .card ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--secondary);
+    }
+
+    .card li {
+      margin-bottom: 10px;
+    }
+
+    .card li:last-child {
+      margin-bottom: 0;
+    }
+
+    .status-card {
+      background: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 30px;
+    }
+
+    .status-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .status-head h2 {
+      margin: 0;
+      font-size: 1.45rem;
+    }
+
+    .status-card p {
+      margin: 0 0 12px;
+      color: var(--secondary);
+    }
+
+    .status-note {
+      font-size: 0.9rem;
+      padding-top: 14px;
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--secondary);
+    }
+
+    .crisis-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--pine);
+      border-radius: 12px;
+      padding: 22px 26px;
+      font-size: 0.96rem;
+      color: var(--secondary);
+    }
+
+    .crisis-card p {
+      margin: 0 0 10px;
+    }
+
+    .crisis-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .reading-links {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .reading-link {
+      display: block;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: var(--serif);
+      font-size: 1rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .reading-link:hover {
+      border-color: var(--pine);
+      opacity: 1;
+    }
+
+    .reading-link span {
+      display: block;
+      font-family: var(--sans);
+      font-size: 0.78rem;
+      color: var(--pine);
+      margin-top: 2px;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--muted);
+      padding: 28px 0;
+      font-size: 0.86rem;
+      color: var(--secondary);
+      text-align: center;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    .site-footer a {
+      color: var(--secondary);
+    }
+
+    .site-footer a:hover {
+      color: var(--pine);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">The Honest Conversation</a>
+      <a class="header-link" href="https://draghiciu75-svg.github.io/not-your-church/" rel="noopener noreferrer">&larr; What Remains Sacred</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+
+      <!-- HERO -->
+      <div class="hero">
+        <span class="pill pill-pine">1-on-1 &middot; Non-Clinical &middot; Adults 18+</span>
+        <h1>The Honest Conversation</h1>
+        <p class="tagline">30 minutes. One honest question. No ready-made answers.</p>
+
+        <div class="lead-copy">
+          <p>A live, one-to-one conversation with Constantin about faith, doubt, meaning, spirituality, and the things that still matter to you.</p>
+          <p>Bring one question &mdash; even one you haven&rsquo;t quite found the right words for yet. In 30 focused minutes, we explore it together through religious, spiritual, philosophical, and secular perspectives. There is room to think out loud, question assumptions, look from more than one angle, and, when it feels right, share a little dry humor.</p>
+          <p>You don&rsquo;t need to prepare an argument, defend a position, or arrive with an answer. This isn&rsquo;t an argument against religion, and it isn&rsquo;t an attempt to persuade you to believe, stop believing, or adopt a particular worldview &mdash; just an open space to explore a meaningful question without being pushed toward a predetermined conclusion.</p>
+        </div>
+      </div>
+
+      <!-- ABOUT CONSTANTIN -->
+      <section aria-labelledby="about-heading">
+        <h2 id="about-heading">About Constantin</h2>
+        <div class="card">
+          <p>I&rsquo;m Constantin. My perspective has been shaped by experience in both religious and non-religious settings. Through writing, reflection, and conversation, I explore questions of faith, doubt, meaning, and what makes life worth taking seriously.</p>
+        </div>
+      </section>
+
+      <!-- WHAT IT IS / ISN'T -->
+      <section aria-labelledby="scope-heading">
+        <h2 id="scope-heading">What this conversation is &mdash; and isn&rsquo;t</h2>
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="is-heading">What it is</h3>
+            <ul>
+              <li>A live, one-to-one, non-clinical conversation lasting 30 minutes, for adults 18 and older, focused on one question or subject.</li>
+              <li>An opportunity to consider spiritual, theological, philosophical, and secular perspectives without being pushed toward a predetermined conclusion.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>What it isn&rsquo;t</h3>
+            <ul>
+              <li>Psychotherapy, clinical counseling, diagnosis, or medical advice.</li>
+              <li>Crisis intervention or emergency support.</li>
+              <li>Religious instruction, preaching, or an attempt to convert you in either direction.</li>
+              <li>A promise to resolve a complex personal situation in 30 minutes.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- CLEAR BOUNDARIES -->
+      <section aria-labelledby="boundaries-heading">
+        <h2 id="boundaries-heading">A focused conversation, with clear boundaries</h2>
+        <div class="card">
+          <p><strong>The conversation is designed to be complete in itself.</strong></p>
+          <p>It does not include:</p>
+          <ul>
+            <li>A written summary or notes package.</li>
+            <li>Ongoing personal email correspondence.</li>
+            <li>A follow-up session.</li>
+            <li>Bundled sessions or a subscription.</li>
+            <li>Recordings, transcripts, AI notetakers, or third-party guests.</li>
+            <li>Testimonials or public use of participants&rsquo; stories.</li>
+          </ul>
+          <p style="font-size:0.9rem; margin-top:16px; padding-top:14px; border-top:1px solid var(--border);">As a participation rule, the host does not record, transcribe, or use AI notetaking tools, and participants agree not to record, transcribe, or introduce AI bots or other people into the call.</p>
+        </div>
+      </section>
+
+      <!-- EMERGENCY / CRISIS -->
+      <section aria-labelledby="safety-heading">
+        <h2 id="safety-heading" class="sr-only">Emergency and crisis support</h2>
+        <div class="crisis-card">
+          <p><strong>Not an emergency or crisis service.</strong> If a situation of immediate physical danger or medical emergency arises, the conversation may be stopped and you will be directed to contact your local emergency number.</p>
+          <p><strong>US &amp; Canada:</strong> Emergency services: <strong>911</strong> &middot; Emotional or suicidal crisis support: <strong>988</strong>.<br>
+          <strong>European Union:</strong> Emergency services: <strong>112</strong>.</p>
+        </div>
+      </section>
+
+      <!-- CURRENT STATUS (ETAPA 1B — STATIC, BOOKINGS NOT OPEN YET) -->
+      <section aria-labelledby="status-heading">
+        <div class="status-card">
+          <div class="status-head">
+            <h2 id="status-heading">Current status</h2>
+            <span class="pill pill-amber">Pre-Launch &middot; Preparing Pilot</span>
+          </div>
+          <p>The Honest Conversation is currently being prepared. A limited number of free 30-minute pilot conversations will be announced when ready.</p>
+          <p>This page is for information only. It does not accept booking requests, collect personal messages, or process payments.</p>
+          <p class="status-note">The Honest Conversation is a one-to-one service offered through <strong>Let&rsquo;s Talk About the Soul</strong>, a project of <a href="https://draghiciu75-svg.github.io/not-your-church/" rel="noopener noreferrer">What Remains Sacred</a>.</p>
+        </div>
+      </section>
+
+      <!-- READING IN THE MEANTIME -->
+      <section aria-labelledby="read-heading">
+        <h2 id="read-heading">Read while you wait</h2>
+        <p style="color:var(--secondary); margin:0 0 8px;">Three essays from <em>What Remains Sacred</em> that reflect the spirit of these conversations:</p>
+        <div class="reading-links">
+          <a class="reading-link" href="https://draghiciu75-svg.github.io/not-your-church/article.html?slug=what-remains-sacred-when-certainty-fades" rel="noopener noreferrer">
+            What Remains Sacred When Certainty Fades?
+            <span>Read on What Remains Sacred &rarr;</span>
+          </a>
+          <a class="reading-link" href="https://draghiciu75-svg.github.io/not-your-church/article.html?slug=between-two-languages" rel="noopener noreferrer">
+            Between Two Languages: Talking About Faith and Doubt Without Picking a Trench
+            <span>Read on What Remains Sacred &rarr;</span>
+          </a>
+          <a class="reading-link" href="https://draghiciu75-svg.github.io/not-your-church/article.html?slug=why-humor-might-be-an-honest-spiritual-habit" rel="noopener noreferrer">
+            Why Humor Might Be One of the Most Honest Spiritual Habits We Have
+            <span>Read on What Remains Sacred &rarr;</span>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>The Honest Conversation &middot; Offered through Let&rsquo;s Talk About the Soul, a project of What Remains Sacred.</div>
+      <div class="footer-links">
+        <a href="https://draghiciu75-svg.github.io/not-your-church/" rel="noopener noreferrer">What Remains Sacred</a>
+        <a href="../">Let&rsquo;s Talk About the Soul</a>
+        <a href="../privacy.html">Privacy Notice</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
